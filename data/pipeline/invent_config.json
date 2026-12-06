@@ -1,0 +1,21 @@
+{
+ "domains": [
+  "writing_editing_communication",
+  "culture",
+  "travel",
+  "cooking",
+  "history",
+  "science",
+  "career_workplace",
+  "personal_growth",
+  "parenting_family",
+  "social",
+  "how_to",
+  "entertainment",
+  "sports",
+  "technology",
+  "geography",
+  "animal_nature"
+ ],
+ "dataset_prompt": "Diverse everyday requests a general user would send to an AI assistant: emails, letters, short essays, stories, explanations, product descriptions, travel plans, poems, summaries, advice, recipes, speeches and social media posts. Each prompt is a self-contained instruction in plain English, one to three sentences, with no formatting, length, language or style requirements. Topics span daily life, work, school, family, food, health, science, history, technology, travel, sports, nature and local community life."
+}

@@ -1,0 +1,594 @@
+{
+  "models": {
+    "models": [
+      {
+        "id": "google/gemma-3-4b-pt",
+        "display_name": "Gemma 3 4B PT",
+        "api_model_size": "4B",
+        "context_length": 131072.0,
+        "methods": [
+          "sft"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "4B"
+      },
+      {
+        "id": "google/gemma-4-31B-it",
+        "display_name": "Gemma 4 (31B Instruct)",
+        "api_model_size": "31B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "31B"
+      },
+      {
+        "id": "google/gemma-4-31B-it-VLM",
+        "display_name": "Gemma 4 (31B) VLM",
+        "api_model_size": "31B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "31B"
+      },
+      {
+        "id": "openai/gpt-oss-120b",
+        "display_name": "gpt-oss (120B)",
+        "api_model_size": "120B",
+        "context_length": 131072.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "120B"
+      },
+      {
+        "id": "openai/gpt-oss-20b",
+        "display_name": "gpt-oss (20B)",
+        "api_model_size": "20B",
+        "context_length": 131072.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "20B"
+      },
+      {
+        "id": "meta-llama/Llama-3.3-70B-Instruct-Reference",
+        "display_name": "Llama 3.3 (70B Instruct)",
+        "api_model_size": "70B",
+        "context_length": 131072.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "70B"
+      },
+      {
+        "id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+        "display_name": "Llama 4 Scout (17B-16E Instruct)",
+        "api_model_size": "109B",
+        "context_length": 10485760.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "109B"
+      },
+      {
+        "id": "mistralai/Mixtral-8x7B-Instruct-v0.1",
+        "display_name": "Mixtral 8x7B Instruct (v0.1)",
+        "api_model_size": "46.7B",
+        "context_length": 32768.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "46.7B"
+      },
+      {
+        "id": "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16",
+        "display_name": "NVIDIA Nemotron 3 Nano Omni 30B A3B Reasoning BF16",
+        "api_model_size": "30B",
+        "context_length": 131072.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "30B"
+      },
+      {
+        "id": "nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16",
+        "display_name": "NVIDIA Nemotron 3 Super 120B A12B BF16",
+        "api_model_size": "120B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "120B"
+      },
+      {
+        "id": "Qwen/Qwen3-4B-Base",
+        "display_name": "Qwen3 4B Base",
+        "api_model_size": "4B",
+        "context_length": 32768.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "4B"
+      },
+      {
+        "id": "Qwen/Qwen3.5-122B-A10B",
+        "display_name": "Qwen3.5 122B A10B",
+        "api_model_size": "122B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "122B"
+      },
+      {
+        "id": "Qwen/Qwen3.5-2B",
+        "display_name": "Qwen3.5 2B",
+        "api_model_size": "2B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "2B"
+      },
+      {
+        "id": "Qwen/Qwen3.5-4B",
+        "display_name": "Qwen3.5 4B",
+        "api_model_size": "4B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "4B"
+      },
+      {
+        "id": "Qwen/Qwen3.5-9B",
+        "display_name": "Qwen 3.5 (9B)",
+        "api_model_size": "9B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": false,
+        "model_size": "9B"
+      },
+      {
+        "id": "Qwen/Qwen3.6-27B",
+        "display_name": "Qwen3.6 27B",
+        "api_model_size": "27B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora",
+          "full"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "27B"
+      },
+      {
+        "id": "Qwen/Qwen3.6-35B-A3B",
+        "display_name": "Qwen3.6 35B A3B",
+        "api_model_size": "35B",
+        "context_length": 262144.0,
+        "methods": [
+          "sft",
+          "dpo"
+        ],
+        "training_types": [
+          "lora"
+        ],
+        "train_with_reasoning": true,
+        "model_size": "35B"
+      }
+    ]
+  },
+  "translate": {
+    "ar": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "bn": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "cs": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "de": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "el": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "es": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "fr": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "he": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "hu": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "id": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "it": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ja": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "kk": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ko": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ms": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ne": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "nl": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "pl": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "pt": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ro": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ru": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "sw": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "th": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "tr": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "uk": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ur": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "vi": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "yo": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "zh": {
+      "ok": true,
+      "credits": 1.0,
+      "rows": 20.0
+    }
+  },
+  "localize": {
+    "ar": {
+      "ok": true,
+      "country": "SA",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "bn": {
+      "ok": true,
+      "country": "BD",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "cs": {
+      "ok": true,
+      "country": "CZ",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "de": {
+      "ok": true,
+      "country": "DE",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "el": {
+      "ok": true,
+      "country": "GR",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "es": {
+      "ok": true,
+      "country": "ES",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "fr": {
+      "ok": true,
+      "country": "FR",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "he": {
+      "ok": false,
+      "tried": [
+        "IL"
+      ],
+      "error": "BadRequestError: Error code: 400 - {'statusCode': 400, 'error': 'Bad Request', 'message': 'Unsupported language_expansion.pairs entries: [\"IL:he\"]. Each pair must match a supported country/language combination.'}"
+    },
+    "hu": {
+      "ok": true,
+      "country": "HU",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "id": {
+      "ok": true,
+      "country": "ID",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "it": {
+      "ok": true,
+      "country": "IT",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ja": {
+      "ok": true,
+      "country": "JP",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "kk": {
+      "ok": true,
+      "country": "KZ",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ko": {
+      "ok": true,
+      "country": "KR",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ms": {
+      "ok": true,
+      "country": "MY",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ne": {
+      "ok": false,
+      "tried": [
+        "NP"
+      ],
+      "error": "BadRequestError: Error code: 400 - {'statusCode': 400, 'error': 'Bad Request', 'message': 'Unsupported language_expansion.pairs entries: [\"NP:ne\"]. Each pair must match a supported country/language combination.'}"
+    },
+    "nl": {
+      "ok": true,
+      "country": "NL",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "pl": {
+      "ok": true,
+      "country": "PL",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "pt": {
+      "ok": true,
+      "country": "BR",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ro": {
+      "ok": true,
+      "country": "RO",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ru": {
+      "ok": true,
+      "country": "RU",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "sw": {
+      "ok": true,
+      "country": "KE",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "th": {
+      "ok": true,
+      "country": "TH",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "tr": {
+      "ok": true,
+      "country": "TR",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "uk": {
+      "ok": true,
+      "country": "UA",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "ur": {
+      "ok": true,
+      "country": "PK",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "vi": {
+      "ok": true,
+      "country": "VN",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "yo": {
+      "ok": true,
+      "country": "NG",
+      "credits": 1.0,
+      "rows": 20.0
+    },
+    "zh": {
+      "ok": true,
+      "country": "CN",
+      "credits": 1.0,
+      "rows": 20.0
+    }
+  },
+  "dataset_id": "d932c81e-dc3a-4d29-891b-7403b0435c8e"
+}

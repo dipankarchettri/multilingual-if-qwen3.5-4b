@@ -1,0 +1,23 @@
+# environments and caches
+.venv-*/
+__pycache__/
+*.pyc
+
+# trained adapters (released on Hugging Face instead; about 80 MB each)
+models/
+
+# generated data (released as a Hugging Face dataset); small id/config files stay tracked
+data/pipeline/*.jsonl
+data/train/*.jsonl
+data/train/*.csv
+data/distill/
+
+# raw model responses and logs (large); summaries and comparisons stay tracked
+results/**/*.jsonl
+results/*.jsonl
+results/*.log
+results/**/*.log
+
+# not part of this project (other idea): keep out of git
+idea-2-cve-cvss4-triage.md
+tools/

@@ -1,0 +1,157 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "lora": "models/qwen35-4b-mif-localize",
+    "lora_rank": 16,
+    "files": [
+      "en",
+      "sw",
+      "yo_local",
+      "ja",
+      "ur"
+    ],
+    "limit": 30,
+    "n_prompts": 150,
+    "skipped_malformed": {},
+    "sampling": {
+      "temperature": 0.0,
+      "max_tokens": 3072,
+      "seed": 0
+    },
+    "max_model_len": 8192,
+    "dtype": "bfloat16",
+    "language_model_only": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "batch_invariant": false,
+    "vllm": "0.19.1",
+    "python": "3.12.3",
+    "created": "2026-12-06T15:12:11",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  },
+  "per_file": {
+    "en": {
+      "prompt_strict": 0.9,
+      "inst_strict": 0.9433962264150944,
+      "prompt_loose": 0.9333333333333333,
+      "inst_loose": 0.9622641509433962,
+      "n": 30,
+      "truncated": 0.06666666666666667,
+      "looped": 0.03333333333333333,
+      "families_strict": {
+        "change_case": 0.875,
+        "combination": 1.0,
+        "detectable_content": 1.0,
+        "detectable_format": 1.0,
+        "keywords": 0.75,
+        "language": 1.0,
+        "length_constraints": 1.0,
+        "punctuation": 1.0,
+        "startend": 1.0
+      }
+    },
+    "ja": {
+      "prompt_strict": 0.6666666666666666,
+      "inst_strict": 0.8333333333333334,
+      "prompt_loose": 0.7,
+      "inst_loose": 0.85,
+      "n": 30,
+      "truncated": 0.2,
+      "looped": 0.16666666666666666,
+      "families_strict": {
+        "combination": 0.0,
+        "detectable_format": 0.9,
+        "language": 0.9667,
+        "length_constraints": 0.5,
+        "punctuation": 1.0,
+        "startend": 1.0
+      }
+    },
+    "sw": {
+      "prompt_strict": 0.6666666666666666,
+      "inst_strict": 0.8333333333333334,
+      "prompt_loose": 0.7333333333333333,
+      "inst_loose": 0.8666666666666667,
+      "n": 30,
+      "truncated": 0.4,
+      "looped": 0.3,
+      "families_strict": {
+        "combination": 0.5,
+        "detectable_content": 1.0,
+        "detectable_format": 0.8889,
+        "language": 1.0,
+        "length_constraints": 0.6667,
+        "punctuation": 0.6667,
+        "startend": 0.0
+      }
+    },
+    "ur": {
+      "prompt_strict": 0.43333333333333335,
+      "inst_strict": 0.7285714285714285,
+      "prompt_loose": 0.43333333333333335,
+      "inst_loose": 0.7285714285714285,
+      "n": 30,
+      "truncated": 0.3,
+      "looped": 0.16666666666666666,
+      "families_strict": {
+        "change_case": 0.6667,
+        "combination": 0.0,
+        "detectable_content": 1.0,
+        "detectable_format": 0.9091,
+        "language": 0.7667,
+        "length_constraints": 0.4167,
+        "punctuation": 1.0,
+        "startend": 1.0
+      }
+    },
+    "yo_local": {
+      "prompt_strict": 0.4,
+      "inst_strict": 0.5660377358490566,
+      "prompt_loose": 0.4,
+      "inst_loose": 0.5660377358490566,
+      "n": 30,
+      "truncated": 0.3333333333333333,
+      "looped": 0.26666666666666666,
+      "families_strict": {
+        "change_case": 0.25,
+        "combination": 0.8,
+        "detectable_content": 0.0,
+        "detectable_format": 0.5,
+        "keywords": 0.75,
+        "language": 0.5556,
+        "length_constraints": 0.8,
+        "punctuation": 0.75,
+        "startend": 0.3333
+      }
+    }
+  },
+  "aggregate": {
+    "primary_files": [
+      "ja",
+      "sw",
+      "ur",
+      "yo_local"
+    ],
+    "avg_excl_en": {
+      "prompt_strict": 0.5416666666666666,
+      "prompt_loose": 0.5666666666666667,
+      "inst_strict": 0.7403189577717879,
+      "inst_loose": 0.752818957771788,
+      "truncated": 0.30833333333333335,
+      "looped": 0.22499999999999998
+    },
+    "en": {
+      "prompt_strict": 0.9,
+      "prompt_loose": 0.9333333333333333,
+      "inst_strict": 0.9433962264150944,
+      "inst_loose": 0.9622641509433962,
+      "truncated": 0.06666666666666667,
+      "looped": 0.03333333333333333
+    },
+    "local_minus_mt_prompt_strict": {}
+  }
+}

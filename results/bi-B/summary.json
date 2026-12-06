@@ -1,0 +1,107 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "lora": null,
+    "lora_rank": null,
+    "files": [
+      "sw",
+      "yo_local",
+      "kk"
+    ],
+    "limit": 20,
+    "n_prompts": 60,
+    "skipped_malformed": {},
+    "sampling": {
+      "temperature": 0.0,
+      "max_tokens": 3072,
+      "seed": 0
+    },
+    "max_model_len": 8192,
+    "dtype": "bfloat16",
+    "language_model_only": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "batch_invariant": true,
+    "vllm": "0.19.1",
+    "python": "3.12.3",
+    "created": "2026-12-04T22:32:02",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  },
+  "per_file": {
+    "kk": {
+      "prompt_strict": 0.6,
+      "inst_strict": 0.6,
+      "prompt_loose": 0.6,
+      "inst_loose": 0.6,
+      "n": 20,
+      "truncated": 0.05,
+      "looped": 0.0,
+      "families_strict": {
+        "combination": 0.5,
+        "detectable_content": 0.0,
+        "detectable_format": 0.7143,
+        "length_constraints": 1.0,
+        "punctuation": 0.5,
+        "startend": 0.0
+      }
+    },
+    "sw": {
+      "prompt_strict": 0.55,
+      "inst_strict": 0.775,
+      "prompt_loose": 0.65,
+      "inst_loose": 0.825,
+      "n": 20,
+      "truncated": 0.3,
+      "looped": 0.2,
+      "families_strict": {
+        "combination": 0.5,
+        "detectable_format": 0.7143,
+        "language": 0.95,
+        "length_constraints": 0.8333,
+        "punctuation": 0.5,
+        "startend": 0.0
+      }
+    },
+    "yo_local": {
+      "prompt_strict": 0.3,
+      "inst_strict": 0.4444444444444444,
+      "prompt_loose": 0.3,
+      "inst_loose": 0.4444444444444444,
+      "n": 20,
+      "truncated": 0.2,
+      "looped": 0.05,
+      "families_strict": {
+        "change_case": 0.2857,
+        "combination": 0.0,
+        "detectable_content": 1.0,
+        "detectable_format": 0.5,
+        "keywords": 0.0,
+        "language": 0.5714,
+        "length_constraints": 1.0,
+        "punctuation": 0.25,
+        "startend": 0.0
+      }
+    }
+  },
+  "aggregate": {
+    "primary_files": [
+      "kk",
+      "sw",
+      "yo_local"
+    ],
+    "avg_excl_en": {
+      "prompt_strict": 0.48333333333333334,
+      "prompt_loose": 0.5166666666666667,
+      "inst_strict": 0.6064814814814815,
+      "inst_loose": 0.6231481481481481,
+      "truncated": 0.18333333333333335,
+      "looped": 0.08333333333333333
+    },
+    "en": null,
+    "local_minus_mt_prompt_strict": {}
+  }
+}

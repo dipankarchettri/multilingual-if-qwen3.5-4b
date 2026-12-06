@@ -1,0 +1,22 @@
+{
+  "source_dataset": "cda1fccd-8655-4252-bed6-a6b3943ecbac",
+  "localized_dataset": "b918522d-6111-4bad-8082-a17ca8ca1cad",
+  "rows_returned": 10,
+  "columns_returned": [
+    "enhanced_completion",
+    "enhanced_prompt",
+    "original_completion",
+    "original_prompt",
+    "target_language",
+    "target_language_code",
+    "translation_join_id"
+  ],
+  "extra_columns_kept": [],
+  "numbers_present": {
+    "3": true,
+    "2": true,
+    "40": true
+  },
+  "credits_reported": 1.0,
+  "file": "/home/sietllm/Desktop/projxdip/adaptive/results/preflight_live_localized.jsonl"
+}

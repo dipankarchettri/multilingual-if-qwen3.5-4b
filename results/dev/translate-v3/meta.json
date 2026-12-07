@@ -1,0 +1,46 @@
+{
+  "model": "Qwen/Qwen3.5-4B",
+  "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "lora": "models/qwen35-4b-mif-translate-v3",
+  "lora_rank": 16,
+  "files": [
+    "ar",
+    "bn",
+    "cs",
+    "de",
+    "el",
+    "en",
+    "hu",
+    "ja",
+    "kk",
+    "ko",
+    "pl",
+    "sw",
+    "tr",
+    "uk",
+    "ur",
+    "vi",
+    "yo"
+  ],
+  "limit": 0,
+  "n_prompts": 652,
+  "skipped_malformed": {},
+  "sampling": {
+    "temperature": 0.0,
+    "max_tokens": 3072,
+    "seed": 0
+  },
+  "max_model_len": 8192,
+  "dtype": "bfloat16",
+  "language_model_only": true,
+  "chat_template_kwargs": {
+    "enable_thinking": false
+  },
+  "batch_invariant": false,
+  "vllm": "0.19.1",
+  "python": "3.12.3",
+  "created": "2026-12-07T14:18:12",
+  "torch": "2.10.0+cu128",
+  "transformers": "5.24.1",
+  "gpu": "NVIDIA RTX 6000 Ada Generation"
+}

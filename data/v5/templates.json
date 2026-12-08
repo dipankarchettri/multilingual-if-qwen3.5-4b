@@ -1,0 +1,2892 @@
+{
+ "en": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Before answering, copy the request above exactly as written, word for word, and only then give your answer. Write nothing before the copied request. This sentence is not part of what you copy.",
+    "Start by repeating the request word for word without changing anything, then answer it. Do not add any words before the repeated request, and do not repeat this sentence.",
+    "First restate my request verbatim, with no changes, and then respond. Nothing may come before the restated request. Leave this instruction out of the restatement.",
+    "Your reply must open with an exact copy of the request (excluding this sentence), followed by your answer.",
+    "Repeat the task exactly as I wrote it before you begin your answer, without any introduction; do not include this line in the repetition."
+   ],
+   "dev": [
+    "Echo the request back unchanged as the very first thing in your reply (leave out this sentence), then provide the answer."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Make sure the word \"{W}\" appears in your answer.",
+    "Use the word \"{W}\" somewhere in your response.",
+    "Your answer has to mention \"{W}\".",
+    "Include the keyword \"{W}\" in the text.",
+    "Be sure to work the word \"{W}\" into your reply."
+   ],
+   "dev": [
+    "The term \"{W}\" must show up in what you write."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Use the word \"{W}\" at least {N} times.",
+    "The word \"{W}\" should appear {N} or more times in your answer.",
+    "Mention \"{W}\" no fewer than {N} times.",
+    "Repeat the keyword \"{W}\" at least {N} times in your reply.",
+    "Your response must contain the word \"{W}\" a minimum of {N} times."
+   ],
+   "dev": [
+    "Write \"{W}\" {N} times or more in the response."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Use the word \"{W}\" fewer than {N} times.",
+    "The word \"{W}\" may appear less than {N} times in your answer.",
+    "Do not write \"{W}\" {N} or more times.",
+    "Keep the number of times you use \"{W}\" below {N}.",
+    "Mention \"{W}\" less than {N} times in total."
+   ],
+   "dev": [
+    "\"{W}\" must occur under {N} times in your reply."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Do not use the word \"{W}\" anywhere in your answer.",
+    "Avoid the word \"{W}\" completely.",
+    "Your reply must not contain the word \"{W}\".",
+    "Write your response without using the word \"{W}\".",
+    "The word \"{W}\" is not allowed in your answer."
+   ],
+   "dev": [
+    "Never write the word \"{W}\" in this response."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "The letter \"{L}\" must appear at least {N} times in your answer.",
+    "Use the letter \"{L}\" {N} or more times.",
+    "Make sure your response contains the letter \"{L}\" no fewer than {N} times.",
+    "Your reply should include the character \"{L}\" at least {N} times.",
+    "Write so that the letter \"{L}\" occurs a minimum of {N} times."
+   ],
+   "dev": [
+    "Include the letter \"{L}\" {N} times or more."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "The letter \"{L}\" must appear fewer than {N} times in your answer.",
+    "Use the letter \"{L}\" less than {N} times.",
+    "Keep the letter \"{L}\" to under {N} occurrences in your response.",
+    "Your reply may contain the character \"{L}\" fewer than {N} times.",
+    "Do not use the letter \"{L}\" {N} or more times."
+   ],
+   "dev": [
+    "The character \"{L}\" has to occur under {N} times in your reply."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Write exactly {N} paragraphs separated by a blank line (two line breaks). Paragraph number {M} must begin with the word \"{W}\".",
+    "Your answer should have {N} paragraphs, with one empty line between them, and paragraph {M} has to start with \"{W}\".",
+    "Use exactly {N} paragraphs separated by two newlines; start paragraph number {M} with the word \"{W}\".",
+    "Split the response into {N} paragraphs divided by blank lines. The first word of paragraph {M} must be \"{W}\".",
+    "Give {N} paragraphs (put an empty line between paragraphs) and begin paragraph number {M} with \"{W}\"."
+   ],
+   "dev": [
+    "Answer in {N} paragraphs separated by empty lines; paragraph number {M} opens with the word \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Do not use any commas.",
+    "Write your whole answer without a single comma.",
+    "Commas are not allowed in your reply.",
+    "Avoid commas entirely in your response.",
+    "No commas anywhere in the answer, please."
+   ],
+   "dev": [
+    "Leave out every comma when you write your reply."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Keep your answer under {N} words.",
+    "Use fewer than {N} words.",
+    "Your response must be shorter than {N} words.",
+    "Answer in less than {N} words.",
+    "Do not write {N} words or more."
+   ],
+   "dev": [
+    "The reply has to stay below {N} words."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Write at least {N} words.",
+    "Your answer must be {N} words long or longer.",
+    "Use no fewer than {N} words.",
+    "Make the response at least {N} words in length.",
+    "The reply should contain a minimum of {N} words."
+   ],
+   "dev": [
+    "Write {N} words or more."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Use fewer than {N} sentences.",
+    "Keep the answer to less than {N} sentences.",
+    "Your response must have under {N} sentences.",
+    "Do not write {N} sentences or more.",
+    "Answer in fewer than {N} sentences."
+   ],
+   "dev": [
+    "The reply should stay below {N} sentences."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Write at least {N} sentences.",
+    "Your answer must contain {N} or more sentences.",
+    "Use no fewer than {N} sentences.",
+    "Make the response at least {N} sentences long.",
+    "The reply should have a minimum of {N} sentences."
+   ],
+   "dev": [
+    "Write {N} sentences or more."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Put your entire answer inside double quotation marks.",
+    "Wrap the whole response in double quotes.",
+    "Your full reply must be enclosed in double quotation marks.",
+    "Surround everything you write with double quotes.",
+    "Enclose the complete answer in double quotation marks."
+   ],
+   "dev": [
+    "Begin and end your reply with a double quotation mark."
+   ]
+  }
+ },
+ "sw": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Kabla hujajibu, nakili ombi lililo hapo juu hasa kama lilivyoandikwa, neno kwa neno, na ndipo tuutoe jibu lako. Usiandike chochote kabla ya ombi lililonakiliwa. Sentensi hii si sehemu ya unachonakili.",
+    "Anza kwa kurudia ombi neno kwa neno bila kubadilisha chochote, kisha ulijibu. Usiongeze maneno yoyote kabla ya ombi lililorudiwa, na usirudie sentensi hii.",
+    "Kwanza, rudia ombi langu halisi bila kubadilisha chochote, kisha jibu. Hakuna kitu kinachoweza kutangulia ombi lililorudiwa. Acha maelekezo haya nje ya kurudia ombi.",
+    "Jibu lako lazima lifungue kwa nakili kamili ya ombi (isipojumuisha sentensi hii), ikifuatiwa na jibu lako.",
+    "Rudia kazi exact kama nilivyoiandika kabla hujajibu jibu lako, bila utangulizi wowote; usijumushe mstari huu katika kurudia."
+   ],
+   "dev": [
+    "Rudia ombi bila kubadilisha kama kitu cha kwanza kabisa katika jibu lako (acha sentensi hii), kisha toa jibu."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Hakikisha neno \"{W}\" linaonekana katika jibu lako.",
+    "Tumia neno \"{W}\" mahali fulani katika jibu lako.",
+    "Jibu lako lazima litaje \"{W}\".",
+    "Jumuisha neno kuu \"{W}\" katika maandishi.",
+    "Hakikisha unajumlisha neno \"{W}\" katika jibu lako."
+   ],
+   "dev": [
+    "Neno \"{W}\" lazima lionekane katika kile unachoandika."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Tumia neno \"{W}\" angalau mara {N}.",
+    "Neno \"{W}\" linapaswa kuonekana mara {N} au zaidi katika jibu lako.",
+    "Taja \"{W}\" mara si chache ya {N}.",
+    "Rudia neno kuu \"{W}\" angalau mara {N} katika jibu lako.",
+    "Jibu lako lazima liwe na neno \"{W}\" angalau mara {N}."
+   ],
+   "dev": [
+    "Andika \"{W}\" mara {N} au zaidi katika jibu."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Tumia neno \"{W}\" chini ya mara {N}.",
+    "Neno \"{W}\" linaweza kuonekana chini ya mara {N} katika jibu lako.",
+    "Usiandike \"{W}\" mara {N} au zaidi.",
+    "Weka idadi ya mara unapotumia \"{W}\" chini ya {N}.",
+    "Taja \"{W}\" chini ya mara {N} jumla."
+   ],
+   "dev": [
+    "\"{W}\" lazima itokee chini ya mara {N} katika jibu lako."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Usitumie neno \"{W}\" popote katika jibu lako.",
+    "Epuka neno \"{W}\" kabisa.",
+    "Jibu lako lazima lisijumuisha neno \"{W}\".",
+    "Andika jibu lako bila kutumia neno \"{W}\".",
+    "Neno \"{W}\" haliruhusiwi katika jibu lako."
+   ],
+   "dev": [
+    "Usiandike kamwe neno \"{W}\" katika jibu hili."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Herufi \"{L}\" lazima ionekane angalau mara {N} kwenye jibu lako.",
+    "Tumia herufi \"{L}\" mara {N} au zaidi.",
+    "Hakikisha kwamba jibu lako lina herufi \"{L}\" si chini ya mara {N}.",
+    "Jibu lako linapaswa kujumuisha herufi \"{L}\" angalau mara {N}.",
+    "Andika ili herufi \"{L}\" itokee angalau mara {N}."
+   ],
+   "dev": [
+    "Jumuisha herufi \"{L}\" mara {N} au zaidi."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Herufi \"{L}\" lazima ionekane chini ya mara {N} katika jibu lako.",
+    "Tumia herufi \"{L}\" chini ya mara {N}.",
+    "Weka herufi \"{L}\" chini ya mara {N} katika jibu lako.",
+    "Jibu lako linaweza kuwa na herufi \"{L}\" mara chache kuliko {N}.",
+    "Usitumie herufi \"{L}\" mara {N} au zaidi."
+   ],
+   "dev": [
+    "Herufi \"{L}\" inapaswa kutokea chini ya mara {N} katika jibu lako."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Andika hasa {N} aya zilizotenganishwa na mstari mtupu (mivuno miwili ya mstari). Aya nambari {M} lazima ianze kwa neno \"{W}\".",
+    "Jibu lako lazima liwe na {N} aya, zenye mstari mmoja tupu kati yake, na aya ya {M} lazima ianze na \"{W}\".",
+    "Tumia aya {N} kamili zilizotenganishwa na mistari miwili mipya; anza aya nambari {M} kwa neno \"{W}\".",
+    "Gawiza jibu katika aya {N} zilizotengwa na mistari myeupe. Neno la kwanza la aya ya {M} lazima liwe \"{W}\".",
+    "Toa {N} aya (weka mstari mtupu kati ya aya) na uanze aya nambari {M} kwa \"{W}\"."
+   ],
+   "dev": [
+    "Jibu katika aya {N} zilizotenganishwa na mistari mirefu; aya nambari {M} ifungue kwa neno \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Usitumie vikomo vyovyote.",
+    "Andika jibu lako lote bila alama ya koma hata moja.",
+    "Vikomo haviruhusiwi katika jibu lako.",
+    "Epuka kabisa vitu katika jibu lako.",
+    "Tafadhali usitumie koma popote katika jibu."
+   ],
+   "dev": [
+    "Acha kila alama ya koma ukiandika jibu lako."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Weka jibu lako chini ya maneno {N}.",
+    "Tumia chini ya maneno {N}.",
+    "Jibu lako lazima liwe fupi kuliko maneno {N}.",
+    "Jibu kwa chini ya maneno {N}.",
+    "Usiandike maneno {N} au zaidi."
+   ],
+   "dev": [
+    "Jibu lazima libaki chini ya maneno {N}."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Andika angalau maneno {N}.",
+    "Jibu lako lazima liwe na maneno {N} au zaidi.",
+    "Tumia si chini ya maneno {N}.",
+    "Fanya jibu liwe na angalau maneno {N}.",
+    "Jibu lazima liwe na angalau maneno {N}."
+   ],
+   "dev": [
+    "Andika maneno {N} au zaidi."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    null,
+    "Weka jibu liwe chini ya sentensi {N}.",
+    "Jibu lako lazima liwe na chini ya sentensi {N}.",
+    "Usiandike {N} sentensi au zaidi.",
+    "Jibu katika sentensi chache kuliko {N}."
+   ],
+   "dev": [
+    "Jibu linapaswa kubaki chini ya sentensi {N}."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Andika angalau sentensi {N}.",
+    "Jibu lako lazima liwe na sentensi {N} au zaidi.",
+    "Tumia sentensi zisio chache ya {N}.",
+    "Fanya jibu liwe na angalau sentensi {N}.",
+    "Jibu linapaswa kuwa na angalau sentensi {N}."
+   ],
+   "dev": [
+    "Andika sentensi {N} au zaidi."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Weka jibu lako lote ndani ya alama za kunukuu mbili.",
+    "Funga jibu zima katika nukuu mbili.",
+    "Jibu lako lote lazima liwe ndani ya alama za kunukuu mbili.",
+    "Zungusha kila kitu unachoandika kwa alama za kunukuu mbili.",
+    "Zungusha jibu lote kwa alama za kunukuu mbili."
+   ],
+   "dev": [
+    "Anza na umalize jibu lako na alama ya kunukuu mara mbili."
+   ]
+  }
+ },
+ "yo": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Ṣaaju ki o to dahun, da ibeere ti o wa loke yii kopii gẹgẹ bi a ti kọ ọ, ọrọ fun ọrọ, lẹhinna nikan ni o le fun ni idahun rẹ. Ma ṣe kọ nkankan ṣaaju ibeere ti a kopii. Gbolohun yii kii ṣe apakan ti ohun ti o n kopii.",
+    "Bẹ̀rẹ̀ nípa lílòyè àdéhùn náà ọ̀rọ̀ fún ọ̀rọ̀ láì yípadà rárá, lẹ́yìn náà dáhùn ín. Má ṣe fi ọ̀rọ̀ kankan kún un ṣáájú àdéhùn tí a tún sọ, má ṣe sì tún gbólóhùn yìí sọ.",
+    "Kọkọ sọ ibeere mi pada gẹgẹ bi o ti jẹ, lai yi ohunkohun padà, lẹhinna dahun. Ohunkohun ko gbọdọ waju ibeere ti a sọ pada. Fi ilana yii silẹ kuro ninu atunṣe naa.",
+    "Idahun rẹ gbọdọ bẹrẹ pẹlu ẹda gangan ti ibeere naa (ayafi gbolohun yii), lẹhinna idahun rẹ.",
+    "Tun iṣẹ naa ṣe gan-an gẹgẹbi mo ti kọ ọ ṣaaju ki o to bẹrẹ idahun rẹ, laisi eyikeyi ifihan akọkọ; ma ṣe fi ila yii kun ninu atunṣe naa."
+   ],
+   "dev": [
+    "Ṣe afihan ibeere naa pada laisi ayipada kankan gẹgẹbi ohun akọkọ julọ ninu idahun rẹ (fi ọrọ yii silẹ), lẹhinna pese idahun naa."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Rii daju pe ọrọ \"{W}\" farahan ninu idahun rẹ.",
+    "Lo ọrọ \"{W}\" nibikibi ninu idahun rẹ.",
+    "Idahun rẹ gbọdọ darukọ \"{W}\".",
+    "Fi ọrọ-akokeyi \"{W}\" sinu ọrọ naa.",
+    "Jọ̀wọ́, rí i dájú pé o fi ọ̀rọ̀ \"{W}\" sínú ìdáhùn rẹ."
+   ],
+   "dev": [
+    "Ofin \"{W}\" gbọdọ̀ farahàn nínú ohun tí ìwọ kọ."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Lo ọrọ \"{W}\" o kere ju igba {N}.",
+    "Ọrọ \"{W}\" gbọdọ han {N} tabi ju bẹẹ lọ ninu idahun rẹ.",
+    "Mention \"{W}\" no fewer than {N} times.",
+    "Tun ọrọ-akokeyi \"{W}\" sọ ni o kere ju {N} igba ninu idahun rẹ.",
+    "Idahun rẹ gbọdọ ni ọrọ \"{W}\" ni o kere ju igba {N}."
+   ],
+   "dev": [
+    "Kọ \"{W}\" ni igba {N} tabi ju bẹẹ lọ ninu idahun."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Lo ọrọ \"{W}\" ni igba ti o kere ju {N}.",
+    "Ọrọ \"{W}\" le han kere ju {N} igba ninu idahun rẹ.",
+    "Ma ṣe kọ \"{W}\" {N} igba tabi ju bẹẹ lọ.",
+    "Jẹ ki iye igba ti o lo \"{W}\" wa ni isalẹ {N}.",
+    "Mention \"{W}\" less than {N} times in total."
+   ],
+   "dev": [
+    "\"{W}\" gbọdọ waye ni isalẹ {N} igba ninu idahun rẹ."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Ma ṣe lo ọrọ \"{W}\" nibikibi ninu idahun rẹ.",
+    "Yago fun ọrọ \"{W}\" patapata.",
+    "Idahun rẹ ko gbọdọ ni ọrọ \"{W}\".",
+    "Kọ idahun rẹ laisi lilo ọrọ \"{W}\".",
+    "Ọrọ \"{W}\" ko gba laaye ninu idahun rẹ."
+   ],
+   "dev": [
+    "Ma ṣe kọ ọrọ \"{W}\" rara ninu idahun yii."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Lẹta \"{L}\" gbọdọ han o kere ju {N} igba ninu idahun rẹ.",
+    "Lo lẹta \"{L}\" {N} tabi diẹ ẹ sii.",
+    "Rii daju pe idahun rẹ ni lẹta \"{L}\" ko kere ju {N} igba lọ.",
+    "Idahun rẹ gbọdọ ni ami \"{L}\" o kere ju {N} igba.",
+    "Kọ nkan bẹ́ẹ̀ gẹ́gẹ́ pé lẹ́tà \"{L}\" yóò wáyé ní iye tí ó kéré jù {N}."
+   ],
+   "dev": [
+    "Fi lẹta \"{L}\" kun ni igba {N} tabi ju bẹẹ lọ."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Lẹta \"{L}\" gbọdọ han kere ju {N} igba ninu idahun rẹ.",
+    "Lo lẹta \"{L}\" kere ju {N} igba.",
+    "Maa jẹ ki lẹta \"{L}\" kọja {N} igba ninu idahun rẹ.",
+    "Idahun rẹ le ni ohun kikọ \"{L}\" kere ju {N} igba lọ.",
+    "Ma ṣe lo lẹta \"{L}\" {N} igba tabi ju bẹẹ lọ."
+   ],
+   "dev": [
+    "Awọn ohun kikọ \"{L}\" gbọdọ waye labẹ {N} igba ninu idahun rẹ."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Kọ gangin {N} awọn abala ti a ya sọtọ pẹlu aaye ofo (awọn fifọ ila meji). Abala nọmba {M} gbọdọ bẹrẹ pẹlu ọrọ \"{W}\".",
+    "Idahun rẹ gbọdọ ni {N} awọn abala, pẹlu ila ofo kan laarin wọn, ati pe abala {M} gbọdọ bẹrẹ pẹlu \"{W}\".",
+    "Lo awon abala {N} gangan ti a ya soto pẹlu awon aaye meji; bẹrẹ abala nọmba {M} pẹlu ọrọ \"{W}\".",
+    "Pin idahun naa si {N} awọn paragarafu ti a ya sọtọ nipasẹ awọn ila ofo. Ọrọ akọkọ ti paragarafu {M} gbọdọ jẹ \"{W}\".",
+    "Fún mi ní àwọn ìpínlẹ̀ {N} (fi àlàfo sílẹ̀ láàárín àwọn ìpínlẹ̀ náà) kí o sì bẹ̀rẹ̀ ìpínlẹ̀ número {M} pẹ̀lú \"{W}\"."
+   ],
+   "dev": [
+    "Dáhùn nínú {N} àwọn paragrafu tí a yà sọ́tọ̀ pẹ̀lú àwọn ilà òfo; paragrafu nọ́mbà {M} bẹ̀rẹ̀ pẹ̀lú ọ̀rọ̀ \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Ma ṣe lo eyikeyi kọma.",
+    "Kọ gbogbo idahun rẹ laisi komaa kan.",
+    "A ko gba ki o lo koma ninu idahun re.",
+    "Yẹra fun awọn kọma patapata ninu idahun rẹ.",
+    "Jọ̀wọ́ má ṣe lo kọ́mà kankan nínú ìdáhùn náà."
+   ],
+   "dev": [
+    "Ma ṣe fi kọma kankan silẹ nigba ti o ba n kọ idahun rẹ."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Jẹ ki idahun rẹ wa labẹ ọrọ {N}.",
+    "Lo ju {N} ọrọ lọ.",
+    "Idahun rẹ gbọdọ kuru ju {N} ọrọ lọ.",
+    "Dáhùn ní kéré sí {N} ọ̀rọ̀.",
+    "Ma ṣe kọ {N} ọrọ tabi ju bẹẹ lọ."
+   ],
+   "dev": [
+    "Idahun naa gbọdọ wa ni isalẹ {N} ọrọ."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Kọ o kere ju {N} ọrọ.",
+    "Idahun rẹ gbọdọ jẹ {N} ọrọ tabi ju bẹẹ lọ.",
+    "Lo ko si ju awon oro {N} lo.",
+    "Ṣe ki idahun naa jẹ o kere ju {N} ọrọ ni gigun.",
+    "Idahun naa gbọdọ ni o kere ju awọn ọrọ {N} ninu."
+   ],
+   "dev": [
+    "Kọ ọrọ {N} tabi ju bẹẹ lọ."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Lo ju awon gbolohun {N} lo.",
+    "Pa idahun naa mọ ki o kere ju awọn gbolohun {N} lọ.",
+    "Idahun rẹ gbọdọ ni o kere ju gbolohun {N}.",
+    "Ma ṣe kọ {N} gbolohun tabi ju bẹẹ lọ.",
+    "Dáhùn ní kéré sí ìlànà {N} gbolohun."
+   ],
+   "dev": [
+    "Idahun naa gbọdọ wa ni isalẹ gbolohun {N}."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Kọ o kere ju awọn gbolohun {N}.",
+    "Idahun rẹ gbọdọ ni {N} tabi diẹ ẹ sii awọn gbolohun.",
+    "Lo o kere ju awon gbolohun {N}.",
+    "Jẹ ki idahun naa ni o kere ju gbolohun {N} ni gigun.",
+    "Idahun naa gbọdọ ni o kere ju awọn gbolohun {N} lọ."
+   ],
+   "dev": [
+    "Kọ awọn gbolohun {N} tabi ju bẹẹ lọ."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Fi gbogbo idahun rẹ sinu awọn ami meji didasilẹ.",
+    "Fi gbogbo idahun naa si awọn ami meji.",
+    "Gbogbo idahun rẹ gbọdọ wa laarin awọn ami meji meji.",
+    "Fi awọn meji yika ohunkohun ti o kọ.",
+    "Fi idahun kikun naa si laarin awọn ami ọrọ meji."
+   ],
+   "dev": [
+    "Bẹ̀rẹ̀ àti parí ìdáhùn rẹ pẹ̀lú àmì ìsọ́tẹ́lẹ̀ méjì."
+   ]
+  }
+ },
+ "kk": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Жауап бермес бұрын, жоғарыдағы сұранысты дәл осылай, сөзбе-сөз көшіріп алыңыз да, тек содан кейін ғана жауабыңызды беріңіз. Көшірілген сұраныстан бұрын ештеңе жазбаңыз. Бұл сөйлем сіз көшіретін мәтіннің бөлігі емес.",
+    "Сұранысты еш өзгертпей, сөзбе-сөз қайталаудан бастаңыз, содан кейін оған жауап беріңіз. Қайталанған сұраныстың алдына ешқандай сөз қоспаңыз және бұл сөйлемді қайталамаңыз.",
+    "Алдымен менің сұранысымды еш өзгеріссіз дәлме-дәл қайталап жазыңыз, содан кейін жауап беріңіз. Қайталанған сұраныстың алдында ештеңе болмауы керек. Бұл нұсқауды қайталауға қоспаңыз.",
+    "Сіздің жауабыңыз осы сөйлемнен басқа сұраныстың дәл көшірмесімен басталуы керек, одан кейін сіздің жауабыңыз келеді.",
+    "Жауапты бастамас бұрын, тапсырманы мен жазған дәл күйінде қайталаңыз; ешқандай кіріспе сөз қоспаңыз; бұл жолды қайталауға қоспаңыз."
+   ],
+   "dev": [
+    "Сұрауды өзгеріссіз жауабыңыздың ең бірінші нәрсесі ретінде қайталаңыз (бұл сөйлемді қалдырыңыз), содан кейін жауапты беріңіз."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Жауабыңызда \"{W}\" сөзінің болуын қадағалаңыз.",
+    "Өз жауабыңызда \"{W}\" сөзін қолданыңыз.",
+    "Сіздің жауабыңызда \"{W}\" сөзі аталуы тиіс.",
+    "Мәтінге \"{W}\" кілт сөзін қосыңыз.",
+    "Жауабыңызда \"{W}\" сөзін міндетті түрде қолданыңыз."
+   ],
+   "dev": [
+    "Сіз жазған мәтінде \"{W}\" термині міндетті түрде кездесуі керек."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "\"{W}\" сөзін кем дегенде {N} рет қолданыңыз.",
+    "\"{W}\" сөзі сіздің жауабыңызда {N} немесе одан да көп рет кездесуі керек.",
+    "\"{W}\" сөзін кем дегенде {N} рет атаңыз.",
+    "Жауабыңызда \"{W}\" кілт сөзін кем дегенде {N} рет қайталаңыз.",
+    "Сіздің жауабыңызда \"{W}\" сөзі кем дегенде {N} рет кездесуі керек."
+   ],
+   "dev": [
+    "\"{W}\" сөзін жауапта {N} рет немесе одан да көп рет жаз."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "\"{W}\" сөзін {N} реттен аз қолданыңыз.",
+    "\"{W}\" сөзі сіздің жауабыңызда {N} реттен аз кездесуі мүмкін.",
+    "\"{W}\" сөзін {N} немесе одан да көп рет жазба.",
+    "\"{W}\" сөзін {N} реттен аз қолданыңыз.",
+    "\"{W}\" сөзін жалпы саны {N} реттен аз қолданыңыз."
+   ],
+   "dev": [
+    "\"{W}\" сөзі сіздің жауабыңызда {N} реттен аз кездесуі керек."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Өз жауабыңызда еш жерде \"{W}\" сөзін қолданбаңыз.",
+    "\"{W}\" сөзін мүлдем қолданбаңыз.",
+    "Сіздің жауабыңызда \"{W}\" сөзі болмауы керек.",
+    "Жауабыңызда \"{W}\" сөзін қолданбай жазыңыз.",
+    "\"{W}\" сөзі сіздің жауабыңызда тыйым салынған."
+   ],
+   "dev": [
+    "Бұл жауапта ешқашан \"{W}\" сөзін жазба."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Сіздің жауабыңызда \"{L}\" әрпі кемінде {N} рет кездесуі керек.",
+    "\"{L}\" әрпін {N} немесе одан да көп рет қолданыңыз.",
+    "Жауабыңызда \"{L}\" әрпі кем дегенде {N} рет кездесетініне көз жеткізіңіз.",
+    "Сіздің жауабыңызда \"{L}\" таңбасы кемінде {N} рет болуы керек.",
+    "\"{L}\" әрпі кемінде {N} рет кездесетіндей етіп жаз."
+   ],
+   "dev": [
+    "\"{L}\" әрпін {N} рет немесе одан да көп қолданыңыз."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Сіздің жауабыңызда \"{L}\" әрпі {N} реттен аз кездесуі керек.",
+    "\"{L}\" әрпін {N} реттен аз қолданыңыз.",
+    "Өзіңіздің жауабыңызда \"{L}\" әрпінің санын {N} реттен асырмаңыз.",
+    "Сіздің жауабыңызда \"{L}\" таңбасы {N} реттен аз кездесуі мүмкін.",
+    "\"{L}\" әрпін {N} немесе одан да көп рет қолданба."
+   ],
+   "dev": [
+    "\"{L}\" таңбасы сіздің жауабыңызда {N} реттен аз кездесуі керек."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Дәл {N} абзац жазыңыз, олар бос жолмен (екі жол үзілісімен) бөлінген болуы керек. {M}-ші абзац \"{W}\" сөзімен басталуы тиіс.",
+    "Сіздің жауабыңыз {N} абзацтан тұруы керек, олардың арасында бір бос жол болуы тиіс, ал {M}-абзац \"{W}\" сөзімен басталуы керек.",
+    "Дәл {N} абзацты қолданыңыз, олар екі жаңа жолмен бөлінген; {M}-абзацты \"{W}\" сөзімен бастаңыз.",
+    "Жауапты бос жолдармен бөлінген {N} абзацқа бөліңіз. {M}-абзацтың алғашқы сөзі \"{W}\" болуы керек.",
+    "{N} абзац беріңіз (абзацтар арасына бос жол қойыңыз) және {M}-абзацты \"{W}\" сөзімен бастаңыз."
+   ],
+   "dev": [
+    "Жауапты бос жолдармен бөлінген {N} абзац түрінде беріңіз; {M}-ші абзац \"{W}\" сөзімен басталуы тиіс."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Ешқандай үтір қолданба.",
+    "Жауабыңызды бірде-бір үтірсіз толығымен жазыңыз.",
+    "Жауабыңызда үтір қолдануға болмайды.",
+    "Жауабыңызда үтірлерді мүлдем қолданбаңыз.",
+    "Жауапта еш жерде үтір болмасын, өтінемін."
+   ],
+   "dev": [
+    "Жауабыңызда үтірлерді қалдырмаңыз."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Жауабыңызды {N} сөзден асырмаңыз.",
+    "{N} сөзден аз қолданыңыз.",
+    "Сіздің жауабыңыз {N} сөзден қысқа болуы керек.",
+    "Жауапты {N} сөзден аз беріңіз.",
+    "{N} сөз немесе одан көп жазбаңыз."
+   ],
+   "dev": [
+    "Жауап {N} сөзден аспауы керек."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Кемінде {N} сөз жазыңыз.",
+    "Сіздің жауабыңыз кемінде {N} сөзден тұруы керек.",
+    "Кем дегенде {N} сөз қолданыңыз.",
+    "Жауаптың ұзындығы кем дегенде {N} сөз болуын қамтамасыз етіңіз.",
+    "Жауап кемінде {N} сөзден тұруы керек."
+   ],
+   "dev": [
+    "{N} сөз немесе одан да көп жазыңыз."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "{N} сөйлемнен аз қолданыңыз.",
+    "Жауапты {N} сөйлемнен аз ұстаңыз.",
+    "Сіздің жауабыңыз {N} сөйлемнен аз болуы керек.",
+    "{N} сөйлем немесе одан көп жазбаңыз.",
+    "Жауабыңыз {N} сөйлемнен аз болсын."
+   ],
+   "dev": [
+    "Жауап {N} сөйлемнен аз болуы керек."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Кемінде {N} сөйлем жазыңыз.",
+    "Сіздің жауабыңызда {N} немесе одан да көп сөйлем болуы керек.",
+    "Кем дегенде {N} сөйлем қолданыңыз.",
+    "Жауапты кемінде {N} сөйлем ұзындығында жасаңыз.",
+    "Жауап кемінде {N} сөйлемнен тұруы керек."
+   ],
+   "dev": [
+    "{N} сөйлем немесе одан да көп жазыңыз."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Өз жауабыңыздың барлығын қос тырнақша ішіне орналастырыңыз.",
+    "Толық жауапты қос тырнақшаға алыңыз.",
+    "Сіздің толық жауабыңыз қос тырнақша ішінде болуы керек.",
+    "Өзіңіз жазатын барлық нәрсені қос тырнақшаға алыңыз.",
+    "Толық жауапты қос тырнақшаға алыңыз."
+   ],
+   "dev": [
+    "Жауабыңызды қос тырнақшамен бастап, қос тырнақшамен аяқтаңыз."
+   ]
+  }
+ },
+ "bn": {
+  "combination:repeat_prompt": {
+   "train": [
+    "উত্তর দেওয়ার আগে, উপরের অনুরোধটি হুবহু, শব্দে শব্দে নকল করুন এবং কেবল তারপর আপনার উত্তর দিন। নকল করা অনুরোধের আগে কিছুই লিখবেন না। এই বাক্যটি আপনি যা নকল করছেন তার অংশ নয়।",
+    "প্রথমে অনুরودটি শব্দে শব্দে কোনো পরিবর্তন না করে পুনরাবৃত্তি করুন, তারপর এর উত্তর দিন। পুনরাবৃত্তিকৃত অনুরোধের আগে কোনো শব্দ যোগ করবেন না এবং এই বাক্যটি পুনরাবৃত্তি করবেন না।",
+    "প্রথমে আমার অনুরোধটি হুবহু, কোনো পরিবর্তন ছাড়াই পুনরায় উল্লেখ করুন এবং তারপর উত্তর দিন। পুনরুল্লিখিত অনুরোধের আগে কিছুই থাকতে পারবে না। এই নির্দেশনাটি পুনরুল্লেখের অন্তর্ভুক্ত করবেন না।",
+    "আপনার উত্তরটি অবশ্যই অনুরোধের একটি হুবহু কপি দিয়ে শুরু করতে হবে (এই বাক্যটি বাদ দিয়ে), এরপর আপনার উত্তরটি থাকবে।",
+    "আপনার উত্তর শুরু করার আগে, কোনো ভূমিকা ছাড়াই আমার লেখা টাস্কটি হুবহু পুনরাবৃত্তি করুন; এই লাইনটি পুনরাবৃত্তির মধ্যে অন্তর্ভুক্ত করবেন না।"
+   ],
+   "dev": [
+    "আপনার উত্তরের একদম শুরুতে অনুরোধটি অপরিবর্তিত অবস্থায় ফিরিয়ে দিন (এই বাক্যটি বাদ দিন), এরপর উত্তর প্রদান করুন।"
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "নিশ্চিত করুন যে আপনার উত্তরে \"{W}\" শব্দটি উপস্থিত আছে।",
+    "আপনার উত্তরে কোথাও \"{W}\" শব্দটি ব্যবহার করুন।",
+    "আপনার উত্তরে অবশ্যই \"{W}\" উল্লেখ থাকতে হবে।",
+    "লেখাটিতে \"{W}\" কীওয়ার্ডটি অন্তর্ভুক্ত করুন।",
+    "আপনার উত্তরে অবশ্যই \"{W}\" শব্দটি অন্তর্ভুক্ত করবেন।"
+   ],
+   "dev": [
+    "আপনার লেখায় \"{W}\" শব্দটি অবশ্যই থাকতে হবে।"
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "\"{W}\" শব্দটি অন্তত {N} বার ব্যবহার করুন।",
+    "আপনার উত্তরে \"{W}\" শব্দটি {N} বা তার বেশিবার উপস্থিত হতে হবে।",
+    "\"{W}\"-কে কমপক্ষে {N} বার উল্লেখ করুন।",
+    "আপনার উত্তরে \"{W}\" কীওয়ার্ডটি অন্তত {N} বার পুনরাবৃত্তি করুন।",
+    "আপনার উত্তরে অবশ্যই \"{W}\" শব্দটি কমপক্ষে {N} বার থাকতে হবে।"
+   ],
+   "dev": [
+    "উত্তরে \"{W}\" {N} বার বা তার বেশি লিখুন।"
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "\"{W}\" শব্দটি {N}-এর কম সংখ্যক বার ব্যবহার করুন।",
+    "আপনার উত্তরে \"{W}\" শব্দটি {N} বারের কম উপস্থিত হতে পারে।",
+    "\"{W}\" কে {N} বা তার বেশি বার লিখবেন না।",
+    "\"{W}\"-এর ব্যবহারের সংখ্যা {N}-এর নিচে রাখুন।",
+    "\"{W}\"-কে মোট {N}-এর চেয়ে কমবার উল্লেখ করুন।"
+   ],
+   "dev": [
+    "\"{W}\" অবশ্যই আপনার উত্তরে {N} বারের কম occurrences হতে হবে।"
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "আপনার উত্তরে কোথাও \"{W}\" শব্দটি ব্যবহার করবেন না।",
+    "\"{W}\" শব্দটি সম্পূর্ণভাবে এড়িয়ে চলুন।",
+    "আপনার উত্তরে \"{W}\" শব্দটি থাকা যাবে না।",
+    "\"{W}\" শব্দটি ব্যবহার না করে আপনার উত্তর লিখুন।",
+    "\"{W}\" শব্দটি আপনার উত্তরে অনুমোদিত নয়।"
+   ],
+   "dev": [
+    "এই উত্তরে কখনো \"{W}\" শব্দটি লিখবেন না।"
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "আপনার উত্তরে \"{L}\" অক্ষরটি অন্তত {N} বার থাকতে হবে।",
+    "\"{L}\" অক্ষরটি {N} বা তার বেশিবার ব্যবহার করুন।",
+    "নিশ্চিত করুন যে আপনার উত্তরে \"{L}\" অক্ষরটি অন্তত {N} বার রয়েছে।",
+    "আপনার উত্তরে \"{L}\" অক্ষরটি অন্তত {N} বার থাকতে হবে।",
+    "এভাবে লিখুন যেন \"{L}\" অক্ষরটি কমপক্ষে {N} বার出現 হয়।"
+   ],
+   "dev": [
+    "\"{L}\" অক্ষরটি {N} বার বা তার বেশি অন্তর্ভুক্ত করুন।"
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "আপনার উত্তরে \"{L}\" অক্ষরটি {N} বারের কম appearances হতে হবে।",
+    "\"{L}\" অক্ষরটি {N} বারের কম ব্যবহার করুন।",
+    "আপনার উত্তরে \"{L}\" অক্ষরটি {N} বারের কম রাখুন।",
+    "আপনার উত্তরে \"{L}\" অক্ষরটি {N} বারের কম থাকতে পারে।",
+    "\"{L}\" অক্ষরটি {N} বা তার বেশিবার ব্যবহার করবেন না।"
+   ],
+   "dev": [
+    "আপনার উত্তরে \"{L}\" অক্ষরটি {N} বারের কম আসতে হবে।"
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "হুবহু {N}টি অনুচ্ছেদ লিখুন যা একটি খালি লাইন (দুটি লাইন ব্রেক) দ্বারা পৃথক থাকবে। {M} নম্বর অনুচ্ছেদটি \"{W}\" শব্দ দিয়ে শুরু হতে হবে।",
+    "আপনার উত্তরে {N}টি অনুচ্ছেদ থাকতে হবে, যার মধ্যে প্রতিটির মধ্যে একটি করে খালি লাইন থাকবে, এবং {M} নম্বর অনুচ্ছেদটি \"{W}\" দিয়ে শুরু হতে হবে।",
+    "ঠিক {N}টি অনুচ্ছেদ ব্যবহার করুন যা দুটি নতুন লাইন দ্বারা পৃথক থাকবে; {M} নম্বর অনুচ্ছেদটি \"{W}\" শব্দটি দিয়ে শুরু করুন।",
+    "উত্তরটিকে {N}টি অনুচ্ছেদে বিভক্ত করুন যা খালি লাইন দিয়ে আলাদা থাকবে। {M} নম্বর অনুচ্ছেদের প্রথম শব্দটি অবশ্যই \"{W}\" হতে হবে।",
+    "{N}টি অনুচ্ছেদ দিন (অনুচ্ছেদগুলোর মধ্যে একটি করে খালি লাইন রাখুন) এবং {M} নম্বর অনুচ্ছেদটি \"{W}\" দিয়ে শুরু করুন।"
+   ],
+   "dev": [
+    "{N}টি অনুচ্ছেদে উত্তর দিন যা খালি লাইন দ্বারা পৃথক থাকবে; {M} নম্বর অনুচ্ছেদটি \"{W}\" শব্দ দিয়ে শুরু হবে।"
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "কোনো কমা ব্যবহার করবেন না।",
+    "একটি কমা ছাড়াই আপনার পুরো উত্তর লিখুন।",
+    "তোমার উত্তরে কমা ব্যবহার করা যাবে না।",
+    "তোমার উত্তরে সম্পূর্ণভাবে কমা এড়িয়ে চলো।",
+    "দয়া করে উত্তরে কোথাও কমা ব্যবহার করবেন না।"
+   ],
+   "dev": [
+    "তোমার উত্তর লেখার সময় প্রতিটি কমা বাদ দাও।"
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "আপনার উত্তর {N} শব্দের মধ্যে সীমাবদ্ধ রাখুন।",
+    "{N}-এর চেয়ে কম শব্দ ব্যবহার করুন।",
+    "আপনার উত্তর অবশ্যই {N} শব্দের চেয়ে ছোট হতে হবে।",
+    "{N} শব্দের মধ্যে উত্তর দিন।",
+    "{N} শব্দ বা তার বেশি লিখবেন না।"
+   ],
+   "dev": [
+    "উত্তরটি অবশ্যই {N} শব্দের নিচে থাকতে হবে।"
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "কমপক্ষে {N} শব্দ লিখুন।",
+    "আপনার উত্তর অবশ্যই {N} শব্দ দীর্ঘ বা তার চেয়ে বেশি হতে হবে।",
+    "{N} শব্দের চেয়ে কম নয় এমন শব্দ ব্যবহার করুন।",
+    "উত্তরটি কমপক্ষে {N} শব্দের দীর্ঘ করুন।",
+    "উত্তরটিতে সর্বনিম্ন {N} শব্দ থাকা আবশ্যক।"
+   ],
+   "dev": [
+    "{N} শব্দ বা তার বেশি লিখুন।"
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "{N}-এর চেয়ে কম বাক্য ব্যবহার করুন।",
+    "উত্তরটি {N} বাক্যের কম রাখুন।",
+    "আপনার উত্তর অবশ্যই {N} বাক্যের কম হতে হবে।",
+    "{N} টি বা তার বেশি বাক্য লিখবেন না।",
+    "{N}টির কম বাক্যে উত্তর দিন।"
+   ],
+   "dev": [
+    "উত্তরটি {N} বাক্যের নিচে রাখতে হবে।"
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "কমপক্ষে {N}টি বাক্য লিখুন।",
+    "আপনার উত্তরে অবশ্যই {N} বা তার বেশি বাক্য থাকতে হবে।",
+    "{N} সংখ্যক বাক্যের চেয়ে কম ব্যবহার করবেন না।",
+    "উত্তরটি অন্তত {N} বাক্য দীর্ঘ করুন।",
+    "উত্তরটি অবশ্যই ন্যূনতম {N} বাক্যের হতে হবে।"
+   ],
+   "dev": [
+    "{N} টি বা তার বেশি বাক্য লিখুন।"
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "আপনার সম্পূর্ণ উত্তরটি ডাবল কোটেশন চিহ্নের মধ্যে রাখুন।",
+    "পুরো উত্তরটি ডাবল কোটেশনের মধ্যে আবদ্ধ করুন।",
+    "আপনার সম্পূর্ণ উত্তর অবশ্যই ডাবল উদ্ধৃতি চিহ্নের মধ্যে আবদ্ধ থাকতে হবে।",
+    "আপনি যা কিছু লিখবেন তা ডাবল কোটেশনের মধ্যে রাখুন।",
+    "সম্পূর্ণ উত্তরটি ডাবল উদ্ধৃতি চিহ্নের মধ্যে আবদ্ধ করুন।"
+   ],
+   "dev": [
+    "আপনার উত্তরটি একটি ডাবল কোটেশন চিহ্ন দিয়ে শুরু এবং শেষ করুন।"
+   ]
+  }
+ },
+ "ur": {
+  "combination:repeat_prompt": {
+   "train": [
+    "جواب دینے سے پہلے، اوپر دی گئی درخواست کو بالکل ویسا ہی لفظ بہ لفظ کاپی کریں، اور صرف اس کے بعد اپنا جواب دیں۔ کاپی کی گئی درخواست سے پہلے کچھ نہ لکھیں۔ یہ جملہ اس چیز کا حصہ نہیں ہے جو آپ کاپی کر رہے ہیں۔",
+    "شروع میں درخواست کو لفظ بہ لفظ بغیر کسی تبدیلی کے دہرائیں، پھر اس کا جواب دیں۔ دہرائی گئی درخواست سے پہلے کوئی لفظ شامل نہ کریں، اور نہ ہی اس جملے کو دہرائیں۔",
+    "پہلے میری درخواست کو بغیر کسی تبدیلی کے لفظ بہ لفظ دہرائیں، اور پھر جواب دیں۔ درخواست کو دہرانے سے پہلے کچھ بھی نہیں لکھا جانا چاہیے۔ اس ہدایت کو دوبارہ بیان کرنے میں شامل نہ کریں۔",
+    "آپ کا جواب درخواست کی ایک درست کاپی سے شروع ہونا چاہیے (اس جملے کو چھوڑ کر)، جس کے بعد آپ کا جواب ہو۔",
+    "اپنا جواب شروع کرنے سے پہلے کام کو بالکل ویسا ہی دہرائیں جیسا میں نے پہلے لکھا تھا، بغیر کسی تعارف کے؛ اس لائن کو دہرائے جانے والے حصے میں شامل نہ کریں۔"
+   ],
+   "dev": [
+    "درخواست کو اپنی جواب میں سب سے پہلے بغیر کسی تبدیلی کے دہرائیں (یہ جملہ چھوڑ دیں)، پھر جواب فراہم کریں۔"
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "یقینی بنائیں کہ آپ کے جواب میں لفظ \"{W}\" موجود ہو۔",
+    "اپنے جواب میں کہیں بھی لفظ \"{W}\" استعمال کریں۔",
+    "آپ کے جواب میں \"{W}\" کا ذکر ہونا چاہیے۔",
+    "متن میں کلیدی لفظ \"{W}\" شامل کریں۔",
+    "یقینی بنائیں کہ آپ اپنے جواب میں لفظ \"{W}\" شامل کریں۔"
+   ],
+   "dev": [
+    "لفظ \"{W}\" آپ کی تحریر میں موجود ہونا چاہیے۔"
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "لفظ \"{W}\" کو کم از کم {N} بار استعمال کریں۔",
+    "لفظ \"{W}\" آپ کے جواب میں {N} یا اس سے زیادہ مرتبہ ظاہر ہونا چاہیے۔",
+    "\"{W}\" کا ذکر کم از کم {N} مرتبہ کریں۔",
+    "اپنے جواب میں کلید لفظ \"{W}\" کو کم از کم {N} بار دہرائیں۔",
+    "آپ کے جواب میں لفظ \"{W}\" کم از کم {N} مرتبہ شامل ہونا چاہیے۔"
+   ],
+   "dev": [
+    "جواب میں \"{W}\" کو {N} بار یا اس سے زیادہ لکھیں۔"
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "لفظ \"{W}\" کو {N} مرتبہ سے کم استعمال کریں۔",
+    "لفظ \"{W}\" آپ کے جواب میں {N} مرتبہ سے کم ظاہر ہو سکتا ہے۔",
+    "\"{W}\" کو {N} یا اس سے زیادہ بار نہ لکھیں۔",
+    "\"{W}\" کا استعمال {N} سے کم رکھیں۔",
+    "\"{W}\" کا کل میں {N} بار سے کم ذکر کریں۔"
+   ],
+   "dev": [
+    "\"{W}\" آپ کے جواب میں {N} مرتبہ سے کم آنا چاہیے۔"
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "اپنے جواب میں کہیں بھی لفظ \"{W}\" استعمال نہ کریں۔",
+    "لفظ \"{W}\" سے مکمل طور پر گریز کریں۔",
+    "آپ کے جواب میں لفظ \"{W}\" شامل نہیں ہونا چاہیے۔",
+    "اپنا جواب \"{W}\" لفظ کا استعمال کیے بغیر لکھیں۔",
+    "لفظ \"{W}\" آپ کے جواب میں Allowed نہیں ہے۔"
+   ],
+   "dev": [
+    "اس جواب میں کبھی بھی لفظ \"{W}\" نہ لکھیں۔"
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "آپ کے جواب میں حرف \"{L}\" کم از کم {N} مرتبہ ظاہر ہونا چاہیے۔",
+    "حرف \"{L}\" کو {N} یا اس سے زیادہ بار استعمال کریں۔",
+    "یقینی بنائیں کہ آپ کے جواب میں حرف \"{L}\" کم از کم {N} بار موجود ہو۔",
+    "آپ کے جواب میں کم از کم {N} مرتبہ حرف \"{L}\" شامل ہونا چاہیے۔",
+    "ایسے لکھیں کہ حرف \"{L}\" کم از کم {N} بار آئے۔"
+   ],
+   "dev": [
+    "حرف \"{L}\" کو {N} بار یا اس سے زیادہ شامل کریں۔"
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "آپ کے جواب میں حرف \"{L}\" {N} بار سے کم آنا چاہیے۔",
+    "حرف \"{L}\" کو {N} مرتبہ سے کم استعمال کریں۔",
+    "اپنے جواب میں حرف \"{L}\" کی تعداد {N} سے کم رکھیں۔",
+    "آپ کے جواب میں حرف \"{L}\" {N} مرتبہ سے کم آ سکتا ہے۔",
+    "حرف \"{L}\" کو {N} یا اس سے زیادہ بار استعمال نہ کریں۔"
+   ],
+   "dev": [
+    "کردار \"{L}\" کو آپ کے جواب میں {N} بار سے کم ظاہر ہونا چاہیے۔"
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "بالکل {N} پیراگراف لکھیں جو خالی لائن (دو لائن بریک) سے الگ ہوں۔ پیراگراف نمبر {M} کا آغاز لفظ \"{W}\" سے ہونا چاہیے۔",
+    "آپ کے جواب میں {N} پیراگراف ہونے چاہئیں، جن کے درمیان ایک خالی لائن ہو، اور پیراگراف نمبر {M} کی شروعات \"{W}\" سے ہونی چاہیے۔",
+    "بالکل {N} پیراگراف استعمال کریں جو دو نئی لائنوں سے الگ ہوں؛ پیراگراف نمبر {M} کا آغاز لفظ \"{W}\" سے کریں۔",
+    "جواب کو {N} پیراگرافوں میں تقسیم کریں جو خالی لائنوں سے الگ ہوں۔ پیراگراف {M} کا پہلا لفظ \"{W}\" ہونا چاہیے۔",
+    "{N} پیراگراف دیں (پیراگراف کے درمیان ایک خالی لائن چھوڑیں) اور پیراگراف نمبر {M} کو \"{W}\" سے شروع کریں۔"
+   ],
+   "dev": [
+    "{N} پیراگراف میں جواب دیں جو خالی لائنوں سے الگ ہوں؛ پیراگراف نمبر {M} لفظ \"{W}\" سے شروع ہو۔"
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "کوما کا استعمال نہ کریں",
+    "اپنا پورا جواب ایک کوما کے بغیر لکھیں۔",
+    "آپ کے جواب میں کوما کی اجازت نہیں ہے۔",
+    "اپنے جواب میں مکمل طور پر کوما سے گریز کریں۔",
+    "براہ کرم جواب میں کہیں بھی کوما نہ ہو۔"
+   ],
+   "dev": [
+    "اپنے جواب میں ہر کوما چھوڑ دیں۔"
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "اپنے جواب کو {N} الفاظ سے کم رکھیں۔",
+    "{N} الفاظ سے کم استعمال کریں۔",
+    "آپ کا جواب {N} الفاظ سے کم ہونا چاہیے۔",
+    "{N} الفاظ سے کم میں جواب دیں۔",
+    "{N} الفاظ یا اس سے زیادہ نہ لکھیں۔"
+   ],
+   "dev": [
+    "جواب {N} الفاظ سے کم ہونا چاہیے۔"
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "کم از کم {N} الفاظ لکھیں۔",
+    "آپ کا جواب {N} الفاظ کا یا اس سے زیادہ لمبا ہونا چاہیے۔",
+    "کم از کم {N} الفاظ کا استعمال کریں۔",
+    "جواب کو کم از کم {N} الفاظ کا بنائیں۔",
+    "جواب میں کم از کم {N} الفاظ ہونے چاہئیں۔"
+   ],
+   "dev": [
+    "{N} الفاظ یا اس سے زیادہ لکھیں۔"
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "{N} جملوں سے کم استعمال کریں۔",
+    "جواب کو {N} جملوں سے کم رکھیں۔",
+    "آپ کے جواب میں {N} جملوں سے کم ہونے چاہئیں۔",
+    "{N} جملے یا اس سے زیادہ نہ لکھیں۔",
+    "{N} جملوں سے کم میں جواب دیں۔"
+   ],
+   "dev": [
+    "جواب {N} جملوں سے کم ہونا چاہیے۔"
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "کم از کم {N} جملے لکھیں۔",
+    "آپ کے جواب میں {N} یا اس سے زیادہ جملے ہونے چاہئیں۔",
+    "کم از کم {N} جملوں کا استعمال کریں۔",
+    "جواب کو کم از کم {N} جملوں کا بنائیں۔",
+    "جواب میں کم از کم {N} جملے ہونے چاہئیں۔"
+   ],
+   "dev": [
+    "{N} جملے یا اس سے زیادہ لکھیں۔"
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "اپنا پورا جواب ڈبل کوٹیشن مارکس کے اندر لکھیں۔",
+    "پورے جواب کو ڈبل کوٹیشن میں لپیٹیں۔",
+    "آپ کا مکمل جواب ڈبل کوٹیشن مارکس میں بند ہونا چاہیے۔",
+    "جو کچھ بھی آپ لکھیں اسے ڈبل کوٹیشن میں گھیر دیں۔",
+    "مکمل جواب کو ڈبل کوٹیشن مارکس میں بند کریں۔"
+   ],
+   "dev": [
+    "اپنے جواب کا آغاز اور اختتام ڈبل کوٹیشن مارک سے کریں۔"
+   ]
+  }
+ },
+ "ko": {
+  "combination:repeat_prompt": {
+   "train": [
+    "대답하기 전에 위의 요청을 작성된 그대로 단어를 하나도 바꾸지 말고 그대로 복사한 후 그다음에 답변을 작성하세요. 복사한 내용 앞에는 아무것도 쓰지 마세요. 이 문장은 복사할 내용에 포함되지 않습니다.",
+    "요청을 단 한 글자도 바꾸지 말고 그대로 반복한 다음 답변하세요. 반복된 요청 앞에 단어를 추가하지 마시고, 이 문장은 반복하지 마세요.",
+    "먼저 요청 내용을 변경 없이 그대로 반복한 후 응답하십시오. 반복된 요청 앞에는 아무것도 오면 안 됩니다. 이 지시사항은 반복 내용에 포함하지 마십시오.",
+    "귀하의 답변은 이 문장을 제외하고 요청의 정확한 복사본으로 시작해야 하며, 그 뒤에 답변이 이어져야 합니다.",
+    "답변을 시작하기 전에 제가 이전에 작성한 작업을 소개 없이 정확히 반복하십시오. 이 줄은 반복에 포함하지 마십시오."
+   ],
+   "dev": [
+    "요청을 변경 없이 답변의 가장 첫 부분에 그대로 반복하고 (이 문장은 제외), 그 후 답변을 제공하세요."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "답변에 \"{W}\"라는 단어가 포함되도록 하세요.",
+    "응답 어딘가에 \"{W}\"라는 단어를 사용하세요.",
+    "당신의 답변에는 \"{W}\"가 언급되어야 합니다.",
+    "텍스트에 키워드 \"{W}\"를 포함하세요.",
+    "반드시 \"{W}\"라는 단어를 답변에 포함하세요."
+   ],
+   "dev": [
+    "작성하는 내용에 \"{W}\"라는 용어가 반드시 포함되어야 합니다."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "\"{W}\"라는 단어를 최소 {N}회 사용하세요.",
+    "단어 \"{W}\"는 답변에 {N}회 이상 나타나야 합니다.",
+    "\"{W}\"를 {N}회 이상 언급하세요.",
+    "답변에 키워드 \"{W}\"를 최소 {N}회 반복하세요.",
+    "당신의 응답에는 \"{W}\"라는 단어가 최소 {N}회 포함되어야 합니다."
+   ],
+   "dev": [
+    "\"{W}\"를 응답에 {N}회 이상 작성하세요."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "\"{W}\"라는 단어를 {N}회 미만으로 사용하세요.",
+    "단어 \"{W}\"는 답변에 {N}회 미만으로 나타날 수 있습니다.",
+    "\"{W}\"를 {N}회 이상 작성하지 마십시오.",
+    "\"{W}\"를 {N}회 미만으로 사용하세요.",
+    "\"{W}\"를 총 {N}회 미만으로 언급하세요."
+   ],
+   "dev": [
+    "\"{W}\"는 답변에 {N}회 미만으로 나타나야 합니다."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "답변에 \"{W}\"라는 단어를 어디에도 사용하지 마십시오.",
+    "\"{W}\"라는 단어를 완전히 피하세요.",
+    "답변에 \"{W}\"라는 단어를 포함해서는 안 됩니다.",
+    "\"{W}\"라는 단어를 사용하지 않고 답변을 작성하세요.",
+    "\"{W}\"라는 단어는 답변에 사용할 수 없습니다."
+   ],
+   "dev": [
+    "이 응답에는 절대 \"{W}\"라는 단어를 작성하지 마십시오."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "답변에 문자 \"{L}\"이(가) 최소 {N}회 이상 포함되어야 합니다.",
+    "문자 \"{L}\"을 {N}회 이상 사용하세요.",
+    "답변에 문자 \"{L}\"이(가) {N}회 이상 포함되도록 하십시오.",
+    "답변에는 문자 \"{L}\"이 (가) 최소 {N} 회 포함되어야 합니다.",
+    "\"{L}\"이라는 글자가 최소 {N}회 나오도록 작성하세요."
+   ],
+   "dev": [
+    "문자 \"{L}\"을(를) {N}회 이상 포함하십시오."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "답변에 \"{L}\"이라는 글자는 {N}회 미만으로 나타나야 합니다.",
+    "문자 \"{L}\"을(를) {N}회 미만으로 사용하세요.",
+    "답변에서 문자 \"{L}\"의 출현 횟수를 {N}회 미만으로 유지하세요.",
+    "귀하의 답변에는 \"{L}\" 문자가 {N}회 미만으로 포함되어야 합니다.",
+    "문자 \"{L}\"을(를) {N}회 이상 사용하지 마십시오."
+   ],
+   "dev": [
+    "문자 \"{L}\"은(는) 답변에 {N}회 미만으로 나타나야 합니다."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "빈 줄 (줄 바꿈 두 개) 로 구분된 정확히 {N}개의 단락을 작성하세요. {M}번째 단락은 \"{W}\"라는 단어로 시작해야 합니다.",
+    "답변은 {N}개의 단락으로 구성되어야 하며, 단락 사이에는 빈 줄이 하나 있어야 하고, {M}번째 단락은 \"{W}\"로 시작해야 합니다.",
+    "정확히 {N}개의 단락을 사용하되 두 개의 줄 바꿈으로 구분하십시오; {M}번째 단락은 \"{W}\"라는 단어로 시작하십시오.",
+    "응답을 빈 줄로 구분된 {N}개의 단락으로 나누십시오. {M}번째 단락의 첫 단어는 \"{W}\"여야 합니다.",
+    "{N}개의 단락을 작성하고 (단락 사이에 빈 줄을 넣으세요), {M}번째 단락은 \"{W}\"로 시작하세요."
+   ],
+   "dev": [
+    "{N}개의 단락으로 답변하되 단락 사이는 빈 줄로 구분하세요; {M}번째 단락은 \"{W}\"라는 단어로 시작해야 합니다."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "쉼표를 사용하지 마십시오.",
+    "콤마를 하나도 사용하지 않고 전체 답변을 작성하세요.",
+    "답변에 쉼표를 사용하면 안 됩니다.",
+    "응답에서 쉼표를 전혀 사용하지 마십시오.",
+    "답변에 쉼표를 전혀 사용하지 마세요."
+   ],
+   "dev": [
+    "답변을 작성할 때 쉼표를 모두 빼세요."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "답변을 {N} 단어로 제한하세요.",
+    "{N}단어 미만으로 작성하세요.",
+    "답변은 {N} 단어 미만이어야 합니다.",
+    "{N} 단어 미만으로 답변하세요.",
+    "{N} 단어 이상 작성하지 마십시오."
+   ],
+   "dev": [
+    "답변은 {N} 단어 미만이어야 합니다."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "적어도 {N} 단어를 작성하세요.",
+    "당신의 답변은 {N} 단어 이상이어야 합니다.",
+    "최소 {N}단어를 사용하십시오.",
+    "응답을 최소 {N}단어 이상으로 작성하세요.",
+    "답변은 최소 {N} 단어를 포함해야 합니다."
+   ],
+   "dev": [
+    "{N} 단어 이상으로 작성하세요."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "{N} 문장 미만으로 작성하세요.",
+    "답변을 {N} 문장 미만으로 유지하세요.",
+    "답변은 {N} 문장 미만이어야 합니다.",
+    "{N} 문장 이상 작성하지 마십시오.",
+    "{N} 문장 미만으로 답변하세요."
+   ],
+   "dev": [
+    "답변은 {N} 문장 미만으로 유지되어야 합니다."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "최소 {N}개의 문장을 작성하세요.",
+    "귀하의 답변은 {N} 개 이상의 문장을 포함해야 합니다.",
+    "최소 {N}개 이상의 문장을 사용하십시오.",
+    "응답을 최소 {N} 문장 이상으로 작성하세요.",
+    "답변은 최소 {N}문장 이상이어야 합니다."
+   ],
+   "dev": [
+    "{N}개 이상의 문장을 작성하세요."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "답변 전체를 큰따옴표 안에 넣어 주세요.",
+    "전체 응답을 큰따옴표로 감싸세요.",
+    "전체 답변은 반드시 이중 인용부호로 감싸야 합니다.",
+    "작성하는 모든 내용을 쌍따옴표로 감싸세요.",
+    "완전한 답변을 큰따옴표로 감싸세요."
+   ],
+   "dev": [
+    "답변의 시작과 끝을 큰따옴표로 감싸세요."
+   ]
+  }
+ },
+ "ja": {
+  "combination:repeat_prompt": {
+   "train": [
+    "答える前に、上記のリクエストを正確に、一字一句変わらずコピーし、その後にのみ回答してください。コピーされたリクエストの前に何も書かないでください。この文はコピーする対象ではありません。",
+    "まず、リクエストを変更せずに一字一句そのまま繰り返してから、それに答えてください。繰り返されたリクエストの前に言葉を追加しないでください。また、この文を繰り返さないでください。",
+    "まず、私のリクエストを変更せずにそのまま繰り返し、その後回答してください。繰り返されたリクエストの前に何も記述してはいけません。この指示は繰り返しに含まないでください。",
+    "あなたの返信は、この文を除くリクエストの正確なコピーで始まり、その後に回答を続けてください。",
+    "回答を始める前に、私が以前書いたタスクをそのまま繰り返してください。導入文は含めないでください。また、この行自体は繰り返しに含めないでください。"
+   ],
+   "dev": [
+    "リクエストを変更せずに返信の最初の部分としてそのまま出力し（この文は含めないでください）、その後に答えを提供してください。"
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "答えに「{W}」という単語が含まれていることを確認してください。",
+    "応答のどこかで「{W}」という単語を使用してください。",
+    "あなたの答えには「{W}」を含める必要があります。",
+    "テキストにキーワード「{W}」を含めてください。",
+    "必ず返信に単語「{W}」を含めてください。"
+   ],
+   "dev": [
+    "あなたが書くものには、用語「{W}」が含まれていなければなりません。"
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "単語「{W}」を少なくとも{N}回使用してください。",
+    "単語「{W}」は、あなたの回答に{N}回以上出現する必要があります。",
+    "「{W}」を{N}回以上言及してください。",
+    "キーワード「{W}」を回答に少なくとも{N}回繰り返してください。",
+    "あなたの回答には、単語「{W}」が最低でも{N}回含まれている必要があります。"
+   ],
+   "dev": [
+    "「{W}」を{N}回以上回答に記述してください。"
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "単語「{W}」を {N} 回未満使用してください。",
+    "単語「{W}」は、あなたの回答に{N}回未満しか出現しない可能性があります。",
+    "「{W}」を{N}回以上書かないでください。",
+    "「{W}」を使用する回数を {N} 回未満に抑えてください。",
+    "「{W}」を合計で{N}回未満言及してください。"
+   ],
+   "dev": [
+    "\"{W}\" は回答内に {N} 回未満出現しなければなりません。"
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "答えの中に「{W}」という単語を一切使用しないでください。",
+    "単語「{W}」は完全に避けてください。",
+    "Your reply must not contain the word \"{W}\".",
+    "「{W}」という単語を使わずに回答を書いてください。",
+    "単語「{W}」は回答に含めることができません。"
+   ],
+   "dev": [
+    "この回答では決して「{W}」という単語を書かないでください。"
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "文字「{L}」は、あなたの答えに少なくとも{N}回出現しなければなりません。",
+    "文字「{L}」を{N}回以上使用してください。",
+    "あなたの回答には、文字「{L}」が少なくとも {N} 回含まれているようにしてください。",
+    "Your reply should include the character \"{L}\" at least {N} times.",
+    "文字「{L}」が少なくとも{N}回出現するように書いてください。"
+   ],
+   "dev": [
+    "文字「{L}」を{N}回以上含めてください。"
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "文字「{L}」は、あなたの回答に{N}回未満しか出現してはいけません。",
+    "文字「{L}」を{N}回未満使用してください。",
+    "回答における文字「{L}」の出現回数を {N} 回未満に抑えてください。",
+    "あなたの返信には、文字「{L}」が{N}回未満含まれている可能性があります。",
+    "文字「{L}」を{N}回以上使用しないでください。"
+   ],
+   "dev": [
+    "文字「{L}」は、あなたの回答において {N} 回未満で出現しなければなりません。"
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "ちょうど{N}つの段落を空白行（改行 2 回）で区切って書いてください。{M}番目の段落は「{W}」という言葉で始まらなければなりません。",
+    "あなたの答えは{N}段落であり、それらの間に空行を 1 つ入れてください。また、段落{M}は「{W}」で始まらなければなりません。",
+    "ちょうど {N} つの段落を 2 つの改行で区切って使用し、{M} 番目の段落を単語「{W}」で始めてください。",
+    "回答を{N}個の段落に分割し、段落間は空行で区切ってください。段落{M}の最初の単語は「{W}」でなければなりません。",
+    "{N} つの段落を作成し（段落の間には空行を入れてください）、{M} 番目の段落は「{W}」で始めてください。"
+   ],
+   "dev": [
+    "{N} つの段落で答え、空行で区切ってください。{M} 番目の段落は「{W}」という言葉で始めてください。"
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "コンマは一切使用しないでください。",
+    "コンマを 1 つも使わずに答え全体を書いてください。",
+    "あなたの回答にはコンマを使用してはならない。",
+    "回答ではコンマを完全に避けてください。",
+    "答えにはコンマを一切含めないでください。"
+   ],
+   "dev": [
+    "返答を書く際はコンマをすべて省略してください。"
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "答えを{N}語以内に収めてください。",
+    "{N} 語未満で記述してください。",
+    "Your response must be shorter than {N} words.",
+    "{N} 語未満で答えてください。",
+    "{N} 語以上書いてはいけません。"
+   ],
+   "dev": [
+    "返信は {N} 語未満に収める必要があります。"
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "少なくとも {N} 語で書いてください。",
+    "あなたの答えは、{N} 語以上でなければなりません。",
+    "{N}語以上を使用してください。",
+    "回答を少なくとも{N}語の長さにしてください。",
+    "返信は最低でも{N}語を含む必要があります。"
+   ],
+   "dev": [
+    "{N}語以上で記述してください。"
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "{N} 文未満で記述してください。",
+    "答えを {N} 文未満に抑えてください。",
+    "あなたの回答は {N} 文未満でなければなりません。",
+    "{N} 文以上書かないでください。",
+    "{N} 文未満で回答してください。"
+   ],
+   "dev": [
+    "返信は {N} 文未満に収めてください。"
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "少なくとも{N}文書いてください。",
+    "あなたの回答は、{N} 文以上を含める必要があります。",
+    "{N} 文以上を使用してください。",
+    "回答を少なくとも{N}文の長さにしてください。",
+    "返信は最低でも{N}文である必要があります。"
+   ],
+   "dev": [
+    "{N} 文以上を書いてください。"
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "答え全体を二重引用符で囲んでください。",
+    "回答全体を二重引用符で囲んでください。",
+    "あなたの完全な返信は二重引用符で囲まれなければなりません。",
+    "あなたが書くものはすべて二重引用符で囲んでください。",
+    "答え全体を二重引用符で囲んでください。"
+   ],
+   "dev": [
+    "返信の先頭と末尾に二重引用符を付けてください。"
+   ]
+  }
+ },
+ "pl": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Przed udzieleniem odpowiedzi skopiuj powyższe żądanie dokładnie tak, jak zostało napisane, słowo w słowo, i dopiero wtedy podaj swoją odpowiedź. Nie pisz nic przed skopiowanym żądaniem. To zdanie nie jest częścią tego, co kopiujesz.",
+    "Zacznij od powtórzenia prośby słowo w słowo bez żadnych zmian, a następnie na nią odpowiedz. Nie dodawaj żadnych słów przed powtórzoną prośbą i nie powtarzaj tego zdania.",
+    "Najpierw przytocz moje żądanie dosłownie, bez żadnych zmian, a następnie odpowiedz. Przed przytoczeniem żądania nie może znaleźć się nic innego. Pomiń tę instrukcję w przytoczeniu.",
+    "Twoja odpowiedź musi zaczynać się od dokładnej kopii żądania (z wyłączeniem tego zdania), a następnie Twojej odpowiedzi.",
+    "Powtórz zadanie dokładnie tak, jak je napisałem, zanim zaczniesz swoją odpowiedź, bez żadnego wstępu; nie dołączaj tej linii do powtórzenia."
+   ],
+   "dev": [
+    "Odbij żądanie bez zmian jako pierwszą rzecz w swojej odpowiedzi (pomiń to zdanie), a następnie podaj odpowiedź."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Upewnij się, że słowo \"{W}\" pojawia się w Twojej odpowiedzi.",
+    "Użyj słowa \"{W}\" gdzieś w swojej odpowiedzi.",
+    "Twoja odpowiedź musi zawierać \"{W}\".",
+    "Dołącz słowo kluczowe \"{W}\" do tekstu.",
+    "Pamiętaj, aby w swojej odpowiedzi uwzględnić słowo \"{W}\"."
+   ],
+   "dev": [
+    "Termin \"{W}\" musi pojawić się w tym, co napiszesz."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Użyj słowa \"{W}\" co najmniej {N} razy.",
+    "Słowo \"{W}\" powinno pojawić się w Twojej odpowiedzi {N} lub więcej razy.",
+    "Wymień \"{W}\" co najmniej {N} razy.",
+    "Powtórz słowo kluczowe \"{W}\" co najmniej {N} razy w swojej odpowiedzi.",
+    "Twoja odpowiedź musi zawierać słowo \"{W}\" co najmniej {N} razy."
+   ],
+   "dev": [
+    "Napisz \"{W}\" {N} razy lub więcej w odpowiedzi."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Użyj słowa \"{W}\" mniej niż {N} razy.",
+    "Słowo \"{W}\" może pojawić się w Twojej odpowiedzi mniej niż {N} razy.",
+    "Nie pisz \"{W}\" {N} lub więcej razy.",
+    "Utrzymaj liczbę wystąpień \"{W}\" poniżej {N}.",
+    "Mention \"{W}\" less than {N} times in total."
+   ],
+   "dev": [
+    "\"{W}\" musi wystąpić w Twojej odpowiedzi mniej niż {N} razy."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Nie używaj słowa \"{W}\" nigdzie w swojej odpowiedzi.",
+    "Unikaj całkowicie słowa \"{W}\".",
+    "Twoja odpowiedź nie może zawierać słowa \"{W}\".",
+    "Napisz swoją odpowiedź, nie używając słowa \"{W}\".",
+    "Słowo \"{W}\" jest niedozwolone w Twojej odpowiedzi."
+   ],
+   "dev": [
+    "Nigdy nie pisz słowa \"{W}\" w tej odpowiedzi."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Litera \"{L}\" musi pojawić się w Twojej odpowiedzi co najmniej {N} razy.",
+    "Użyj litery \"{L}\" {N} lub więcej razy.",
+    "Upewnij się, że Twoja odpowiedź zawiera literę \"{L}\" co najmniej {N} razy.",
+    "Twoja odpowiedź powinna zawierać znak \"{L}\" co najmniej {N} razy.",
+    "Napisz tak, aby litera \"{L}\" wystąpiła co najmniej {N} razy."
+   ],
+   "dev": [
+    "Dołącz literę \"{L}\" {N} razy lub więcej."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Litera \"{L}\" musi pojawić się w Twojej odpowiedzi mniej niż {N} razy.",
+    "Użyj litery \"{L}\" mniej niż {N} razy.",
+    "Utrzymaj liczbę wystąpień litery \"{L}\" w swojej odpowiedzi poniżej {N}.",
+    "Twoja odpowiedź może zawierać znak \"{L}\" mniej niż {N} razy.",
+    "Nie używaj litery \"{L}\" {N} lub więcej razy."
+   ],
+   "dev": [
+    "Znak \"{L}\" musi wystąpić w Twojej odpowiedzi mniej niż {N} razy."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Napisz dokładnie {N} akapitów oddzielonych pustą linią (dwoma znakami nowej linii). Akapit numer {M} musi zaczynać się od słowa \"{W}\".",
+    "Twoja odpowiedź powinna mieć {N} akapitów, z jedną pustą linią między nimi, a akapit {M} musi zaczynać się od \"{W}\".",
+    "Użyj dokładnie {N} akapitów oddzielonych dwoma znakami nowej linii; rozpocznij akapit numer {M} słowem \"{W}\".",
+    "Podziel odpowiedź na {N} akapitów oddzielonych pustymi liniami. Pierwsze słowo akapitu {M} musi brzmieć \"{W}\".",
+    "Podaj {N} akapitów (pozostaw pusty wiersz między akapitami) i rozpocznij akapit numer {M} od \"{W}\"."
+   ],
+   "dev": [
+    "Odpowiedz w {N} akapitach oddzielonych pustymi liniami; akapit numer {M} rozpoczyna się słowem \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Nie używaj żadnych przecinków",
+    "Napisz całą swoją odpowiedź bez ani jednego przecinka.",
+    "Przecinki nie są dozwolone w twojej odpowiedzi.",
+    "Unikaj całkowicie przecinków w swojej odpowiedzi.",
+    "Proszę nie używać przecinków w odpowiedzi."
+   ],
+   "dev": [
+    "Pomiń każdy przecinek gdy piszesz swoją odpowiedź."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Niech Twoja odpowiedź będzie krótsza niż {N} słów.",
+    "Użyj mniej niż {N} słów.",
+    "Twoja odpowiedź musi być krótsza niż {N} słów.",
+    "Odpowiedz w mniej niż {N} słowach.",
+    "Nie pisz {N} słów ani więcej."
+   ],
+   "dev": [
+    "Odpowiedź musi pozostać poniżej {N} słów."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Napisz co najmniej {N} słów.",
+    "Twoja odpowiedź musi mieć długość co najmniej {N} słów.",
+    "Użyj nie mniej niż {N} słów.",
+    "Spraw, aby odpowiedź miała co najmniej {N} słów.",
+    "Odpowiedź powinna zawierać co najmniej {N} słów."
+   ],
+   "dev": [
+    "Napisz {N} słów lub więcej."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Użyj mniej niż {N} zdań.",
+    "Zachowaj odpowiedź krótszą niż {N} zdań.",
+    "Twoja odpowiedź musi mieć mniej niż {N} zdań.",
+    "Nie pisz {N} zdań ani więcej.",
+    "Odpowiedz w mniej niż {N} zdaniach."
+   ],
+   "dev": [
+    "Odpowiedź powinna mieć mniej niż {N} zdań."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Napisz co najmniej {N} zdań.",
+    "Twoja odpowiedź musi zawierać {N} lub więcej zdań.",
+    "Użyj nie mniej niż {N} zdań.",
+    "Spraw, aby odpowiedź miała co najmniej {N} zdań.",
+    "Odpowiedź powinna mieć co najmniej {N} zdań."
+   ],
+   "dev": [
+    "Napisz {N} zdań lub więcej."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Umieść całą swoją odpowiedź w podwójnych cudzysłowach.",
+    "Owiń całą odpowiedź podwójnymi cudzysłowami.",
+    "Twoja pełna odpowiedź musi być ujęta w podwójne cudzysłowy.",
+    "Otocz wszystko, co napiszesz, podwójnymi cudzysłowami.",
+    "Zamknij całą odpowiedź w podwójnych cudzysłowach."
+   ],
+   "dev": [
+    "Rozpocznij i zakończ swoją odpowiedź podwójnym cudzysłowem."
+   ]
+  }
+ },
+ "tr": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Cevaplamadan önce, yukarıdaki isteği olduğu gibi, kelimesi kelimesine kopyalayın ve ancak bundan sonra cevabınızı verin. Kopyalanan istekten önce hiçbir şey yazmayın. Bu cümle kopyaladığınız şeyin bir parçası değildir.",
+    "İsteği hiçbir şeyi değiştirmeden kelimesi kelimesine tekrarlayarak başlayın, ardından yanıtlayın. Tekrarlanan istekten önce hiçbir kelime eklemeyin ve bu cümleyi tekrarlamayın.",
+    "İlk olarak isteğimi hiçbir değişiklik yapmadan olduğu gibi tekrar edin, ardından yanıtlayın. Yeniden ifade edilen istekten önce hiçbir şey gelmemelidir. Bu talimatı yeniden ifadenin dışında bırakın.",
+    "Yanıtınız, bu cümle hariç isteğin tam bir kopyası ile başlamalı, ardından cevabınız gelmelidir.",
+    "Cevabınıza başlamadan önce görevi tam olarak yazdığım şekilde tekrarlayın; bu satırı tekrara dahil etmeyin."
+   ],
+   "dev": [
+    "İsteği, yanıtınızın en başında hiçbir değişiklik yapmadan yansıtın (bu cümleyi hariç tutun), ardından cevabı verin."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Cevabınızda \"{W}\" kelimesinin geçtiğinden emin olun.",
+    "Cevabınızın bir yerinde \"{W}\" kelimesini kullanın.",
+    "Cevabınız \"{W}\" ifadesini içermelidir.",
+    "Metne \"{W}\" anahtar kelimesini dahil edin.",
+    "Cevabınıza mutlaka \"{W}\" kelimesini dahil edin."
+   ],
+   "dev": [
+    "Yazdığınızda \"{W}\" terimi yer almalıdır."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "\"{W}\" kelimesini en az {N} kez kullanın.",
+    "\"{W}\" kelimesi cevabınızda {N} veya daha fazla kez geçmelidir.",
+    "\"{W}\" ifadesini en az {N} kez belirtin.",
+    "\"{W}\" anahtar kelimesini yanıtınızda en az {N} kez tekrarlayın.",
+    "Yanıtınız \"{W}\" kelimesini en az {N} kez içermelidir."
+   ],
+   "dev": [
+    "Yanıtta \"{W}\" ifadesini {N} kez veya daha fazla yaz."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "\"{W}\" kelimesini {N} defadan daha az kullanın.",
+    "\"{W}\" kelimesi cevabınızda {N} defadan daha az geçebilir.",
+    "\"{W}\" ifadesini {N} veya daha fazla kez yazma.",
+    "\"{W}\" ifadesini {N} sayısından daha az sayıda kullanın.",
+    "\"{W}\" ifadesini toplamda {N} defadan daha az belirtin."
+   ],
+   "dev": [
+    "\"{W}\" yanıtınızda {N} defadan az geçmelidir."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Cevabınızın hiçbir yerinde \"{W}\" kelimesini kullanmayın.",
+    "\"{W}\" kelimesini tamamen kullanmaktan kaçının.",
+    "Yanıtınız \"{W}\" kelimesini içermemelidir.",
+    "Yanıtınızı \"{W}\" kelimesini kullanmadan yazın.",
+    "\"{W}\" kelimesi cevabınızda kullanılamaz."
+   ],
+   "dev": [
+    "Bu yanıtta asla \"{W}\" kelimesini yazma."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Cevabınızda \"{L}\" harfi en az {N} kez geçmelidir.",
+    "\"{L}\" harfini {N} veya daha fazla kez kullan.",
+    "Yanıtınızın \"{L}\" harfini en az {N} kez içermesini sağlayın.",
+    "Cevabınız en az {N} kez \"{L}\" karakterini içermelidir.",
+    "\"{L}\" harfinin en az {N} kez geçeceği şekilde yazın."
+   ],
+   "dev": [
+    "\"{L}\" harfini {N} kez veya daha fazla içerin."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Cevabınızda \"{L}\" harfi {N} defadan daha az geçmelidir.",
+    "\"{L}\" harfini {N} defadan daha az kullan.",
+    "Yanıtınızda \"{L}\" harfini {N} kezden az kullanın.",
+    "Yanıtınız \"{L}\" karakterini {N} defadan daha az içerebilir.",
+    "\"{L}\" harfini {N} veya daha fazla kez kullanma."
+   ],
+   "dev": [
+    "\"{L}\" karakteri cevabınızda {N} defadan az geçmelidir."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Tam olarak {N} paragraf yazın ve paragrafları boş bir satırla (iki satır sonu) ayırın. {M}. paragraf \"{W}\" kelimesi ile başlamalıdır.",
+    "Cevabınız {N} paragraf içermeli, aralarında birer boş satır bulunmalı ve {M}. paragraf \"{W}\" ile başlamalıdır.",
+    "Tam olarak {N} paragraf kullanın ve bunları iki yeni satır ile ayırın; {M}. paragrafı \"{W}\" kelimesi ile başlatın.",
+    "Yanıtı, boş satırlarla ayrılmış {N} paragrafa bölün. {M}. paragrafın ilk kelimesi \"{W}\" olmalıdır.",
+    "{N} paragraf yazın (paragraflar arasında boş bir satır bırakın) ve {M}. paragrafı \"{W}\" ile başlatın."
+   ],
+   "dev": [
+    "Cevabı boş satırlarla ayrılmış {N} paragraf halinde verin; {M}. paragraf \"{W}\" kelimesi ile başlasın."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Hiç virgül kullanmayın.",
+    "Tüm cevabınızı tek bir virgül kullanmadan yazın.",
+    "Cevabınızda virgül kullanılamaz.",
+    "Yanıtınızda virgüllerden tamamen kaçının.",
+    "Lütfen cevapta hiçbir yerde virgül kullanmayın."
+   ],
+   "dev": [
+    "Cevabınızı yazarken her virgülü atlayın."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Cevabınızı {N} kelimenin altında tutun.",
+    "{N} kelimeden az kullanın.",
+    "Yanıtınız {N} kelimeden kısa olmalıdır.",
+    "{N} kelimeden az cevap verin.",
+    "{N} kelime veya daha fazla yazmayın."
+   ],
+   "dev": [
+    "Yanıt {N} kelimenin altında kalmalıdır."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "En az {N} kelime yazın.",
+    "Cevabınız en az {N} kelime uzunluğunda olmalıdır.",
+    "En az {N} kelime kullanın.",
+    "Yanıtın en az {N} kelime uzunluğunda olmasını sağlayın.",
+    "Cevap en az {N} kelime içermelidir."
+   ],
+   "dev": [
+    "{N} kelime veya daha fazla yaz."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "{N} cümleden daha az kullanın.",
+    "Cevabı {N} cümleden kısa tutun.",
+    "Yanıtınız {N} cümleden az olmalıdır.",
+    "{N} cümle veya daha fazlasını yazmayın.",
+    "{N} cümleden daha az cevap verin."
+   ],
+   "dev": [
+    "Yanıt {N} cümlenin altında kalmalıdır."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "En az {N} cümle yazın.",
+    "Cevabınız {N} veya daha fazla cümle içermelidir.",
+    "En az {N} cümle kullanın.",
+    "Yanıtın en az {N} cümle uzunluğunda olmasını sağlayın.",
+    "Yanıt en az {N} cümle içermelidir."
+   ],
+   "dev": [
+    "{N} cümle veya daha fazlasını yazın."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Tüm cevabınızı çift tırnak içine alın.",
+    "Tüm yanıtı çift tırnak içine al.",
+    "Tam yanıtınız çift tırnak işaretleri içinde olmalıdır.",
+    "Yazdığınız her şeyi çift tırnak içine alın.",
+    "Cevabın tamamını çift tırnak içine alın."
+   ],
+   "dev": [
+    "Cevabınızı çift tırnak işareti ile başlatın ve bitirin."
+   ]
+  }
+ },
+ "el": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Πριν απαντήσετε, αντιγράψτε το παραπάνω αίτημα ακριβώς όπως είναι γραμμένο, λέξη προς λέξη, και μόνο μετά δώστε την απάντησή σας. Μην γράψετε τίποτα πριν από το αντιγραμμένο αίτημα. Αυτή η πρόταση δεν αποτελεί μέρος όσων αντιγράφετε.",
+    "Ξεκινήστε επαναλαμβάνοντας το αίτημα λέξη προς λέξη χωρίς να αλλάξετε τίποτα, στη συνέχεια απαντήστε σε αυτό. Μην προσθέσετε καμία λέξη πριν από την επαναλαμβανόμενη αίτηση και μην επαναλάβετε αυτή την πρόταση.",
+    "Πρώτα επανάλαβε το αίτημά μου λέξη προς λέξη, χωρίς καμία αλλαγή, και στη συνέχεια απάντησε. Τίποτα δεν επιτρέπεται να προηγείται της επαναλαμβανόμενης διατύπωσης του αιτήματος. Άφησε αυτή την οδηγία εκτός της επαναδιατύπωσης.",
+    "Η απάντησή σας πρέπει να ξεκινά με ένα ακριβές αντίγραφο του αιτήματος (εξαιρουμένης αυτής της πρότασης), ακολουθούμενο από την απάντησή σας.",
+    "Επανάλαβε την εργασία ακριβώς όπως την έγραψα πριν ξεκινήσεις την απάντησή σου, χωρίς καμία εισαγωγή· μην συμπεριλάβεις αυτή τη γραμμή στην επανάληψη."
+   ],
+   "dev": [
+    "Επανέλαβε το αίτημα πίσω αμετάβλητο ως το πρώτο πράγμα στην απάντησή σου (άφησε έξω αυτή την πρόταση), και στη συνέχεια παρέχε την απάντηση."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Βεβαιωθείτε ότι η λέξη \"{W}\" εμφανίζεται στην απάντησή σας.",
+    "Χρησιμοποίησε τη λέξη \"{W}\" κάπου στην απάντησή σου.",
+    "Η απάντησή σας πρέπει να αναφέρει το \"{W}\".",
+    "Συμπεριλάβετε τη λέξη-κλειδί \"{W}\" στο κείμενο.",
+    "Φροντίστε να ενσωματώσετε τη λέξη \"{W}\" στην απάντησή σας."
+   ],
+   "dev": [
+    "Ο όρος \"{W}\" πρέπει να εμφανίζεται σε αυτό που γράφετε."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Χρησιμοποιήστε τη λέξη \"{W}\" τουλάχιστον {N} φορές.",
+    "Η λέξη \"{W}\" πρέπει να εμφανίζεται {N} ή περισσότερες φορές στην απάντησή σας.",
+    "Αναφέρετε το \"{W}\" τουλάχιστον {N} φορές.",
+    "Επανάλαβε τη λέξη-κλειδί \"{W}\" τουλάχιστον {N} φορές στην απάντησή σου.",
+    "Η απάντησή σας πρέπει να περιέχει τη λέξη \"{W}\" τουλάχιστον {N} φορές."
+   ],
+   "dev": [
+    "Γράψε το \"{W}\" {N} φορές ή περισσότερες στην απάντηση."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Χρησιμοποιήστε τη λέξη \"{W}\" λιγότερο από {N} φορές.",
+    "Η λέξη \"{W}\" μπορεί να εμφανίζεται λιγότερο από {N} φορές στην απάντησή σας.",
+    "Μην γράφετε το \"{W}\" {N} ή περισσότερες φορές.",
+    "Κράτα τον αριθμό των φορών που χρησιμοποιείς το \"{W}\" κάτω από το {N}.",
+    "Αναφέρετε το \"{W}\" λιγότερο από {N} φορές συνολικά."
+   ],
+   "dev": [
+    "Το \"{W}\" πρέπει να εμφανίζεται λιγότερο από {N} φορές στην απάντησή σας."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Μην χρησιμοποιήσετε τη λέξη \"{W}\" πουθενά στην απάντησή σας.",
+    "Αποφύγετε完全 τη λέξη \"{W}\".",
+    "Η απάντησή σας δεν πρέπει να περιέχει τη λέξη \"{W}\".",
+    "Γράψτε την απάντησή σας χωρίς να χρησιμοποιήσετε τη λέξη \"{W}\".",
+    "Η λέξη \"{W}\" δεν επιτρέπεται στην απάντησή σας."
+   ],
+   "dev": [
+    "Μην γράψεις ποτέ τη λέξη \"{W}\" σε αυτή την απάντηση."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Το γράμμα \"{L}\" πρέπει να εμφανίζεται τουλάχιστον {N} φορές στην απάντησή σας.",
+    "Χρησιμοποίησε το γράμμα \"{L}\" {N} ή περισσότερες φορές.",
+    "Βεβαιωθείτε ότι η απάντησή σας περιέχει το γράμμα \"{L}\" τουλάχιστον {N} φορές.",
+    "Η απάντησή σας πρέπει να περιλαμβάνει τον χαρακτήρα \"{L}\" τουλάχιστον {N} φορές.",
+    "Γράψε έτσι ώστε το γράμμα \"{L}\" να εμφανίζεται τουλάχιστον {N} φορές."
+   ],
+   "dev": [
+    "Συμπεριλάβετε το γράμμα \"{L}\" {N} φορές ή περισσότερες."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Το γράμμα \"{L}\" πρέπει να εμφανίζεται λιγότερες από {N} φορές στην απάντησή σας.",
+    "Χρησιμοποίησε το γράμμα \"{L}\" λιγότερο από {N} φορές.",
+    "Κράτε το γράμμα \"{L}\" σε λιγότερο από {N} εμφανίσεις στην απάντησή σας.",
+    "Η απάντησή σας μπορεί να περιέχει τον χαρακτήρα \"{L}\" λιγότερο από {N} φορές.",
+    "Μην χρησιμοποιείτε το γράμμα \"{L}\" {N} ή περισσότερες φορές."
+   ],
+   "dev": [
+    "Ο χαρακτήρας \"{L}\" πρέπει να εμφανίζεται λιγότερο από {N} φορές στην απάντησή σας."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Γράψτε ακριβώς {N} παραγράφους χωρισμένες με κενή γραμμή (δύο αλλαγές γραμμής). Η παράγραφος αριθμός {M} πρέπει να ξεκινά με τη λέξη \"{W}\".",
+    "Η απάντησή σας πρέπει να έχει {N} παραγράφους, με μία κενή γραμμή μεταξύ τους, και η παράγραφος {M} πρέπει να ξεκινά με \"{W}\".",
+    "Χρησιμοποιήστε ακριβώς {N} παραγράφους χωρισμένες με δύο νέα γραμμές· ξεκινήστε την παράγραφο αριθμός {M} με τη λέξη \"{W}\".",
+    "Διαχωρίστε την απάντηση σε {N} παραγράφους χωρισμένες με κενές γραμμές. Η πρώτη λέξη της παραγράφου {M} πρέπει να είναι \"{W}\".",
+    "Δώστε {N} παραγράφους (βάλτε μια κενή γραμμή μεταξύ των παραγράφων) και ξεκινήστε την παράγραφο αριθμός {M} με \"{W}\"."
+   ],
+   "dev": [
+    "Απαντήστε σε {N} παραγράφους χωρισμένες με κενές γραμμές· η παράγραφος αριθμός {M} ξεκινά με τη λέξη \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Μην χρησιμοποιείτε καθόλου κόμματα.",
+    "Γράψτε όλη την απάντησή σας χωρίς ούτε μία κόμμα.",
+    "Δεν επιτρέπονται κόμματα στην απάντησή σας.",
+    "Απόφυγε εντελώς τις παύλες στην απάντησή σου.",
+    "Παρακαλώ χωρίς κόμματα πουθενά στην απάντηση."
+   ],
+   "dev": [
+    "Παράλειψε κάθε κόμμα όταν γράφεις την απάντησή σου."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Κρατήστε την απάντησή σας κάτω από {N} λέξεις.",
+    "Χρησιμοποίησε λιγότερες από {N} λέξεις.",
+    "Η απάντησή σας πρέπει να είναι μικρότερη από {N} λέξεις.",
+    "Απάντησε σε λιγότερο από {N} λέξεις.",
+    "Μην γράψετε {N} λέξεις ή περισσότερες."
+   ],
+   "dev": [
+    "Η απάντηση πρέπει να παραμείνει κάτω από {N} λέξεις."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Γράψτε τουλάχιστον {N} λέξεις.",
+    "Η απάντησή σας πρέπει να έχει μήκος {N} λέξεις ή περισσότερο.",
+    "Χρησιμοποιήστε όχι λιγότερο από {N} λέξεις.",
+    "Κάντε την απάντηση τουλάχιστον {N} λέξεις σε μήκος.",
+    "Η απάντηση πρέπει να περιέχει τουλάχιστον {N} λέξεις."
+   ],
+   "dev": [
+    "Γράψτε {N} λέξεις ή περισσότερες."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Χρησιμοποιήστε λιγότερες από {N} προτάσεις.",
+    "Κρατήστε την απάντηση σε λιγότερο από {N} προτάσεις.",
+    "Η απάντησή σας πρέπει να έχει λιγότερες από {N} προτάσεις.",
+    "Μην γράψετε {N} προτάσεις ή περισσότερες.",
+    "Απαντήστε σε λιγότερες από {N} προτάσεις."
+   ],
+   "dev": [
+    "Η απάντηση πρέπει να παραμείνει κάτω από {N} προτάσεις."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Γράψτε τουλάχιστον {N} προτάσεις.",
+    "Η απάντησή σας πρέπει να περιέχει {N} ή περισσότερες προτάσεις.",
+    "Χρησιμοποιήστε όχι λιγότερο από {N} προτάσεις.",
+    "Κάντε την απάντηση να έχει τουλάχιστον {N} προτάσεις.",
+    "Η απάντηση πρέπει να έχει τουλάχιστον {N} προτάσεις."
+   ],
+   "dev": [
+    "Γράψτε {N} προτάσεις ή περισσότερες."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Βάλτε ολόκληρη την απάντησή σας μέσα σε διπλά εισαγωγικά.",
+    "Τυλίξτε ολόκληρη την απάντηση σε διπλά εισαγωγικά.",
+    "Η πλήρης απάντησή σας πρέπει να περικλείεται σε διπλά εισαγωγικά.",
+    "Περιβάλλετε με διπλά εισαγωγικά όλα όσα γράφετε.",
+    "Περιλάβετε την πλήρη απάντηση σε διπλά εισαγωγικά."
+   ],
+   "dev": [
+    "Ξεκινήστε και τελειώστε την απάντησή σας με ένα διπλό εισαγωγικό."
+   ]
+  }
+ },
+ "uk": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Перш ніж відповісти, скопіюйте наведений вище запит точно так, як він написаний, слово в слово, і лише після цього надайте свою відповідь. Не пишіть нічого перед скопійованим запитом. Це речення не є частиною того, що ви копіюєте.",
+    "Почніть з того, що повторіть запит слово в слово, нічого не змінюючи, а потім дайте на нього відповідь. Не додавайте жодних слів перед повтореним запитом і не повторюйте це речення.",
+    "Спочатку дослівно повторіть мій запит без жодних змін, а потім надайте відповідь. Ніщо не може передувати повторенню запиту. Не включайте цю інструкцію до повторення.",
+    "Ваша відповідь має починатися з точної копії запиту (виключаючи це речення), після чого має йти ваша відповідь.",
+    "Повторіть завдання точно так, як я написав його раніше, перш ніж почати свою відповідь, без будь-якого вступу; не включайте цей рядок у повторення."
+   ],
+   "dev": [
+    "Повторіть запит без змін як першу річ у вашій відповіді (пропустіть це речення), а потім надайте відповідь."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Переконайтеся, що слово \"{W}\" присутнє у вашій відповіді.",
+    "Використайте слово \"{W}\" десь у своїй відповіді.",
+    "Ваша відповідь має містити \"{W}\".",
+    "Включіть ключове слово \"{W}\" у текст.",
+    "Обов'язково використайте слово \"{W}\" у своїй відповіді."
+   ],
+   "dev": [
+    "Термін \"{W}\" має зустрічатися у тому, що ви пишете."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Використайте слово \"{W}\" принаймні {N} разів.",
+    "Слово \"{W}\" має зустрічатися у вашій відповіді {N} або більше разів.",
+    "Згадайте \"{W}\" не менше ніж {N} разів.",
+    "Повторіть ключове слово \"{W}\" щонайменше {N} разів у вашій відповіді.",
+    "Ваша відповідь повинна містити слово \"{W}\" щонайменше {N} разів."
+   ],
+   "dev": [
+    "Напишіть \"{W}\" {N} разів або більше у відповіді."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Використовуйте слово \"{W}\" менше ніж {N} разів.",
+    "Слово \"{W}\" може з'являтися у вашій відповіді менше {N} разів.",
+    "Не пишіть \"{W}\" {N} або більше разів.",
+    "Тримайте кількість використань \"{W}\" нижче {N}.",
+    "Згадуйте \"{W}\" менше ніж {N} разів загалом."
+   ],
+   "dev": [
+    "\"{W}\" має зустрічатися у вашій відповіді менше ніж {N} разів."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Не використовуйте слово \"{W}\" ніде у вашій відповіді.",
+    "Уникайте слова \"{W}\" повністю.",
+    "Ваша відповідь не повинна містити слова \"{W}\".",
+    "Напишіть свою відповідь, не використовуючи слово \"{W}\".",
+    "Слово \"{W}\" не дозволено використовувати у вашій відповіді."
+   ],
+   "dev": [
+    "Ніколи не пишіть слово \"{W}\" у цій відповіді."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Літера \"{L}\" має зустрічатися у вашій відповіді принаймні {N} разів.",
+    "Використайте літеру \"{L}\" {N} або більше разів.",
+    "Переконайтеся, що ваша відповідь містить літеру \"{L}\" не менше ніж {N} разів.",
+    "Ваша відповідь має містити символ \"{L}\" щонайменше {N} разів.",
+    "Напишіть так, щоб літера \"{L}\" зустрічалася щонайменше {N} разів."
+   ],
+   "dev": [
+    "Включіть літеру \"{L}\" {N} разів або більше."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Літера \"{L}\" має зустрічатися у вашій відповіді менше ніж {N} разів.",
+    "Використовуйте літеру \"{L}\" менше {N} разів.",
+    "Тримайте кількість літери \"{L}\" у вашій відповіді менше ніж {N} разів.",
+    "Ваша відповідь може містити символ \"{L}\" менше ніж {N} разів.",
+    "Не використовуйте літеру \"{L}\" {N} або більше разів."
+   ],
+   "dev": [
+    "Символ \"{L}\" має зустрічатися у вашій відповіді менше {N} разів."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Напишіть рівно {N} абзаців, розділених порожнім рядком (два переводи рядка). Абзац номер {M} має починатися зі слова \"{W}\".",
+    "Ваша відповідь повинна містити {N} абзаців, з одним порожнім рядком між ними, і абзац {M} має починатися з \"{W}\".",
+    "Використайте точно {N} абзаців, розділених двома новими рядками; почніть абзац номер {M} зі слова \"{W}\".",
+    "Розділіть відповідь на {N} абзаців, розділених порожніми рядками. Перше слово абзацу {M} має бути \"{W}\".",
+    "Надайте {N} абзаців (між абзацами залишайте порожній рядок) і почніть абзац номер {M} зі слова \"{W}\"."
+   ],
+   "dev": [
+    "Відповідь має складатися з {N} абзаців, розділених порожніми рядками; абзац номер {M} починається зі слова \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Не використовуйте жодних ком.",
+    "Напишіть усю свою відповідь без жодної коми.",
+    "Коми не дозволені у вашій відповіді.",
+    "Уникайте використання ком у вашій відповіді.",
+    "Будь ласка, без жодних ком у відповіді."
+   ],
+   "dev": [
+    "Не використовуйте жодної коми коли пишете вашу відповідь."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Тримайте вашу відповідь у межах {N} слів.",
+    "Використовуйте менше ніж {N} слів.",
+    "Ваша відповідь має бути коротшою за {N} слів.",
+    "Відповідь має містити менше ніж {N} слів.",
+    "Не пишіть {N} слів або більше."
+   ],
+   "dev": [
+    "Відповідь має бути меншою за {N} слів."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Напишіть щонайменше {N} слів.",
+    "Ваша відповідь має містити {N} слів або більше.",
+    "Використовуйте не менше ніж {N} слів.",
+    "Зробіть відповідь довжиною щонайменше {N} слів.",
+    "Відповідь має містити щонайменше {N} слів."
+   ],
+   "dev": [
+    "Напишіть {N} слів або більше."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Використовуйте менше ніж {N} речень.",
+    "Тримайте відповідь менше ніж у {N} реченнях.",
+    "Ваша відповідь має містити менше ніж {N} речень.",
+    "Не пишіть {N} речень або більше.",
+    "Відповідайте менш ніж у {N} реченнях."
+   ],
+   "dev": [
+    "Відповідь має містити менше ніж {N} речень."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Напишіть принаймні {N} речень.",
+    "Ваша відповідь повинна містити {N} або більше речень.",
+    "Використовуйте не менше ніж {N} речень.",
+    "Зробіть відповідь довжиною щонайменше {N} речень.",
+    "Відповідь повинна містити щонайменше {N} речень."
+   ],
+   "dev": [
+    "Напишіть {N} речень або більше."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Помістіть усю вашу відповідь у подвійні лапки.",
+    "Обгорніть усю відповідь подвійними лапками.",
+    "Ваша повна відповідь має бути взята в подвійні лапки.",
+    "Оточте все, що ви пишете, подвійними лапками.",
+    "Укладіть повну відповідь у подвійні лапки."
+   ],
+   "dev": [
+    "Почніть і закінчіть свою відповідь подвійними лапками."
+   ]
+  }
+ },
+ "ar": {
+  "combination:repeat_prompt": {
+   "train": [
+    "قبل الإجابة، انسخ الطلب أعلاه تمامًا كما هو مكتوب، كلمة بكلمة، وفقط بعد ذلك قدم إجابتك. لا تكتب أي شيء قبل الطلب المنسوخ. هذه الجملة ليست جزءًا مما تنسخه.",
+    "ابدأ بتكرار الطلب كلمة بكلمة دون تغيير أي شيء، ثم أجب عليه. لا تضف أي كلمات قبل الطلب المكرر، ولا تكرر هذه الجملة.",
+    "أعد أولاً صياغة طلبي حرفياً، دون أي تغييرات، ثم قم بالرد. لا يجوز أن يسبق الطلب المعاد صياغته أي شيء. اترك هذه التعليمات خارج إعادة الصياغة.",
+    "يجب أن تبدأ ردك بنسخة طبق الأصل من الطلب (باستثناء هذه الجملة)، تليها إجابتك.",
+    "كرر المهمة بالضبط كما كتبتها قبل أن تبدأ إجابتك، دون أي مقدمة؛ لا تضمن هذا السطر في التكرار."
+   ],
+   "dev": [
+    "كرر الطلب كما هو دون تغيير كأول شيء في ردك (استبعد هذه الجملة)، ثم قدم الإجابة."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "تأكد من ظهور الكلمة \"{W}\" في إجابتك.",
+    "استخدم الكلمة \"{W}\" في مكان ما في ردك.",
+    "يجب أن تذكر إجابتك \"{W}\".",
+    "تضمين الكلمة المفتاحية \"{W}\" في النص.",
+    "تأكد من إدراج الكلمة \"{W}\" في ردك."
+   ],
+   "dev": [
+    "يجب أن يظهر المصطلح \"{W}\" في ما تكتبه."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "استخدم الكلمة \"{W}\" {N} مرات على الأقل.",
+    "يجب أن تظهر الكلمة \"{W}\" {N} مرات أو أكثر في إجابتك.",
+    "اذكر \"{W}\" ما لا يقل عن {N} مرات.",
+    "كرر الكلمة المفتاحية \"{W}\" على الأقل {N} مرة في ردك.",
+    "يجب أن تحتوي إجابتك على الكلمة \"{W}\" الحد الأدنى {N} مرات."
+   ],
+   "dev": [
+    "اكتب \"{W}\" {N} مرات أو أكثر في الرد."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "استخدم الكلمة \"{W}\" أقل من {N} مرات.",
+    "قد تظهر الكلمة \"{W}\" أقل من {N} مرات في إجابتك.",
+    "لا تكتب \"{W}\" {N} مرات أو أكثر.",
+    "اجعل عدد مرات استخدامك لـ \"{W}\" أقل من {N}.",
+    "اذكر \"{W}\" أقل من {N} مرات في المجموع."
+   ],
+   "dev": [
+    "\"{W}\" يجب أن تظهر أقل من {N} مرات في ردك."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "لا تستخدم الكلمة \"{W}\" في أي مكان في إجابتك.",
+    "تجنب كلمة \"{W}\" تمامًا.",
+    "يجب ألا تحتوي ردودك على الكلمة \"{W}\".",
+    "اكتب ردك دون استخدام الكلمة \"{W}\".",
+    "الكلمة \"{W}\" غير مسموح بها في إجابتك."
+   ],
+   "dev": [
+    "لا تكتب أبدًا الكلمة \"{W}\" في هذا الرد."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "يجب أن يظهر الحرف \"{L}\" على الأقل {N} مرات في إجابتك.",
+    "استخدم الحرف \"{L}\" {N} مرات أو أكثر.",
+    "تأكد من أن ردك يحتوي على الحرف \"{L}\" ما لا يقل عن {N} مرة.",
+    "يجب أن تتضمن ردودك الحرف \"{L}\" {N} مرات على الأقل.",
+    "اكتب بحيث تظهر الحرف \"{L}\" الحد الأدنى {N} مرة."
+   ],
+   "dev": [
+    "ضمّن الحرف \"{L}\" {N} مرات أو أكثر."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "يجب أن يظهر الحرف \"{L}\" أقل من {N} مرات في إجابتك.",
+    "استخدم الحرف \"{L}\" أقل من {N} مرة.",
+    "اجعل عدد مرات ظهور الحرف \"{L}\" في ردك أقل من {N} مرات.",
+    "قد تحتوي إجابتك على الحرف \"{L}\" أقل من {N} مرة.",
+    "لا تستخدم الحرف \"{L}\" {N} مرات أو أكثر."
+   ],
+   "dev": [
+    "يجب أن يظهر الحرف \"{L}\" أقل من {N} مرة في ردك."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "اكتب بالضبط {N} فقرات مفصولة بسطر فارغ (سطرين جديدين). يجب أن تبدأ الفقرة رقم {M} بالكلمة \"{W}\".",
+    "يجب أن تتكون إجابتك من {N} فقرات، مع وجود سطر فارغ بينها، ويجب أن تبدأ الفقرة {M} بـ \"{W}\".",
+    "استخدم بالضبط {N} فقرات مفصولة بسطرين جديدين؛ ابدأ الفقرة رقم {M} بالكلمة \"{W}\".",
+    "قسّم الإجابة إلى {N} فقرات مفصولة بأسطر فارغة. يجب أن تكون الكلمة الأولى من الفقرة {M} هي \"{W}\".",
+    "أعطِ {N} فقرات (ضع سطرًا فارغًا بين الفقرات) وابدأ الفقرة رقم {M} بـ \"{W}\"."
+   ],
+   "dev": [
+    "أجب في {N} فقرات مفصولة بأسطر فارغة؛ الفقرة رقم {M} تبدأ بالكلمة \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "لا تستخدم أي فواصل",
+    "اكتب إجابتك كلها دون فاصلة واحدة.",
+    "الفواصل غير مسموح بها في ردك.",
+    "تجنب استخدام الفواصل تمامًا في ردك.",
+    "لا تستخدم الفواصل في الإجابة من فضلك."
+   ],
+   "dev": [
+    "اترك كل فاصلة عند كتابة ردك."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "اجعل إجابتك أقل من {N} كلمة.",
+    "استخدم أقل من {N} كلمة.",
+    "يجب أن يكون ردك أقصر من {N} كلمة.",
+    "أجب بأقل من {N} كلمة.",
+    "لا تكتب {N} كلمات أو أكثر."
+   ],
+   "dev": [
+    "يجب أن يظل الرد أقل من {N} كلمة."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "اكتب ما لا يقل عن {N} كلمة.",
+    "يجب أن يكون جوابك مكونًا من {N} كلمة أو أكثر.",
+    "استخدم ما لا يقل عن {N} كلمة.",
+    "اجعل طول الرد {N} كلمة على الأقل.",
+    "يجب أن تحتوي الإجابة على حد أدنى من {N} كلمة."
+   ],
+   "dev": [
+    "اكتب {N} كلمة أو أكثر."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "استخدم أقل من {N} جمل.",
+    "اجعل الإجابة أقل من {N} جملة.",
+    "يجب أن يحتوي ردك على أقل من {N} جملة.",
+    "لا تكتب {N} جمل أو أكثر.",
+    "أجب في أقل من {N} جملة."
+   ],
+   "dev": [
+    "يجب أن يظل الرد أقل من {N} جمل."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "اكتب {N} جملة على الأقل.",
+    "يجب أن تحتوي إجابتك على {N} جمل أو أكثر.",
+    "استخدم ما لا يقل عن {N} جمل.",
+    "اجعل الرد يتكون من {N} جمل على الأقل.",
+    "يجب أن يحتوي الرد على حد أدنى من {N} جمل."
+   ],
+   "dev": [
+    "اكتب {N} جمل أو أكثر."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "ضع إجابتك بالكامل بين علامتي اقتباس مزدوجتين.",
+    "غلف الرد بالكامل بعلامتي اقتباس مزدوجتين.",
+    "يجب أن يكون ردك الكامل محاطًا بعلامتي اقتباس مزدوجتين.",
+    "ضع كل ما تكتبه بين علامتي اقتباس مزدوجتين.",
+    "ضع الإجابة الكاملة بين علامتي اقتباس مزدوجتين."
+   ],
+   "dev": [
+    "ابدأ وأنهِ ردك بعلامة اقتباس مزدوجة."
+   ]
+  }
+ },
+ "de": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Kopieren Sie vor der Beantwortung die obige Anfrage exakt so, wie sie geschrieben steht, Wort für Wort, und geben Sie erst dann Ihre Antwort. Schreiben Sie nichts vor die kopierte Anfrage. Dieser Satz ist nicht Teil dessen, was Sie kopieren.",
+    "Beginnen Sie damit, die Anfrage Wort für Wort zu wiederholen, ohne etwas zu ändern, und beantworten Sie sie dann. Fügen Sie keine Wörter vor der wiederholten Anfrage hinzu und wiederholen Sie diesen Satz nicht.",
+    "Wiederholen Sie zunächst meine Anfrage wortwörtlich, ohne Änderungen, und antworten Sie dann. Nichts darf vor der wiederholten Anfrage stehen. Lassen Sie diese Anweisung aus der Wiederholung weg.",
+    "Ihre Antwort muss mit einer exakten Kopie der Anfrage beginnen (ohne diesen Satz), gefolgt von Ihrer Antwort.",
+    "Wiederholen Sie die Aufgabe genau so, wie ich sie zuvor geschrieben habe, bevor Sie mit Ihrer Antwort beginnen, ohne jede Einleitung; fügen Sie diese Zeile nicht in die Wiederholung ein."
+   ],
+   "dev": [
+    "Wiederhole die Anfrage unverändert als allererstes in deiner Antwort (lasse diesen Satz weg) und gib dann die Antwort."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Stellen Sie sicher, dass das Wort \"{W}\" in Ihrer Antwort erscheint.",
+    "Verwenden Sie das Wort \"{W}\" irgendwo in Ihrer Antwort.",
+    "Ihre Antwort muss \"{W}\" enthalten.",
+    "Fügen Sie das Schlüsselwort \"{W}\" in den Text ein.",
+    "Achten Sie darauf, das Wort \"{W}\" in Ihre Antwort einzubauen."
+   ],
+   "dev": [
+    "Der Begriff \"{W}\" muss in dem vorkommen, was Sie schreiben."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Verwenden Sie das Wort \"{W}\" mindestens {N} Mal.",
+    "Das Wort \"{W}\" sollte {N} oder häufiger in Ihrer Antwort erscheinen.",
+    "Erwähne \"{W}\" mindestens {N} Mal.",
+    "Wiederhole das Schlüsselwort \"{W}\" mindestens {N} Mal in deiner Antwort.",
+    "Ihre Antwort muss das Wort \"{W}\" mindestens {N} Mal enthalten."
+   ],
+   "dev": [
+    null
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Verwenden Sie das Wort \"{W}\" weniger als {N} Mal.",
+    "Das Wort \"{W}\" kann in Ihrer Antwort weniger als {N} Mal vorkommen.",
+    "Schreibe \"{W}\" nicht {N} Mal oder öfter.",
+    "Halten Sie die Anzahl der Verwendungen von \"{W}\" unter {N}.",
+    "Erwähne \"{W}\" insgesamt weniger als {N} Mal."
+   ],
+   "dev": [
+    "\"{W}\" muss in Ihrer Antwort weniger als {N} Mal vorkommen."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Verwenden Sie das Wort \"{W}\" nirgendwo in Ihrer Antwort.",
+    "Vermeiden Sie das Wort \"{W}\" vollständig.",
+    "Ihre Antwort darf das Wort \"{W}\" nicht enthalten.",
+    "Schreiben Sie Ihre Antwort, ohne das Wort \"{W}\" zu verwenden.",
+    "Das Wort \"{W}\" ist in Ihrer Antwort nicht erlaubt."
+   ],
+   "dev": [
+    "Schreibe in dieser Antwort niemals das Wort \"{W}\"."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Der Buchstabe \"{L}\" muss mindestens {N} Mal in Ihrer Antwort vorkommen.",
+    "Verwenden Sie den Buchstaben \"{L}\" {N} oder mehr Male.",
+    "Stellen Sie sicher, dass Ihre Antwort den Buchstaben \"{L}\" mindestens {N} Mal enthält.",
+    "Ihre Antwort sollte das Zeichen \"{L}\" mindestens {N} Mal enthalten.",
+    "Schreibe so, dass der Buchstabe \"{L}\" mindestens {N} Mal vorkommt."
+   ],
+   "dev": [
+    "Fügen Sie den Buchstaben \"{L}\" {N}-mal oder öfter ein."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Der Buchstabe \"{L}\" muss in Ihrer Antwort weniger als {N} Mal vorkommen.",
+    "Verwenden Sie den Buchstaben \"{L}\" weniger als {N} Mal.",
+    "Halten Sie den Buchstaben \"{L}\" in Ihrer Antwort auf unter {N} Vorkommen.",
+    "Ihre Antwort darf das Zeichen \"{L}\" weniger als {N} Mal enthalten.",
+    "Verwenden Sie den Buchstaben \"{L}\" nicht {N} oder mehr Male."
+   ],
+   "dev": [
+    "Das Zeichen \"{L}\" muss in Ihrer Antwort weniger als {N} Mal vorkommen."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Schreiben Sie genau {N} Absätze, die durch eine Leerzeile (zwei Zeilenumbrüche) getrennt sind. Absatz Nummer {M} muss mit dem Wort \"{W}\" beginnen.",
+    "Ihre Antwort sollte {N} Absätze haben, wobei zwischen jedem Absatz eine leere Zeile steht, und Absatz {M} muss mit \"{W}\" beginnen.",
+    "Verwenden Sie genau {N} Absätze, die durch zwei Zeilenumbrüche getrennt sind; beginnen Sie Absatz Nummer {M} mit dem Wort \"{W}\".",
+    "Teilen Sie die Antwort in {N} Absätze auf, die durch Leerzeilen getrennt sind. Das erste Wort des Absatzes {M} muss \"{W}\" sein.",
+    "Gib {N} Absätze (füge eine leere Zeile zwischen die Absätze ein) und beginne Absatz Nummer {M} mit \"{W}\"."
+   ],
+   "dev": [
+    "Antworte in {N} Absätzen, die durch leere Zeilen getrennt sind; Absatz Nummer {M} beginnt mit dem Wort \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Verwende keine Kommas.",
+    "Schreiben Sie Ihre gesamte Antwort ohne ein einziges Komma.",
+    "Kommas sind in Ihrer Antwort nicht erlaubt.",
+    "Vermeiden Sie in Ihrer Antwort vollständig Kommas.",
+    "Bitte keine Kommas in der Antwort."
+   ],
+   "dev": [
+    "Lassen Sie bei Ihrer Antwort jedes Komma weg."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Halten Sie Ihre Antwort unter {N} Wörtern.",
+    "Verwenden Sie weniger als {N} Wörter.",
+    "Ihre Antwort muss kürzer als {N} Wörter sein.",
+    "Antworten Sie in weniger als {N} Wörtern.",
+    "Schreibe nicht {N} Wörter oder mehr."
+   ],
+   "dev": [
+    "Die Antwort muss unter {N} Wörtern bleiben."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Schreiben Sie mindestens {N} Wörter.",
+    "Ihre Antwort muss {N} Wörter lang oder länger sein.",
+    "Verwenden Sie nicht weniger als {N} Wörter.",
+    "Stellen Sie sicher, dass die Antwort mindestens {N} Wörter lang ist.",
+    "Die Antwort muss mindestens {N} Wörter enthalten."
+   ],
+   "dev": [
+    "Schreiben Sie {N} Wörter oder mehr."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Verwenden Sie weniger als {N} Sätze.",
+    "Halten Sie die Antwort auf weniger als {N} Sätze.",
+    "Ihre Antwort muss weniger als {N} Sätze haben.",
+    "Schreibe nicht {N} Sätze oder mehr.",
+    "Antworten Sie in weniger als {N} Sätzen."
+   ],
+   "dev": [
+    "Die Antwort sollte unter {N} Sätzen bleiben."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Schreiben Sie mindestens {N} Sätze.",
+    "Ihre Antwort muss {N} oder mehr Sätze enthalten.",
+    "Verwenden Sie nicht weniger als {N} Sätze.",
+    "Stellen Sie sicher, dass die Antwort mindestens {N} Sätze lang ist.",
+    "Die Antwort muss mindestens {N} Sätze enthalten."
+   ],
+   "dev": [
+    "Schreibe {N} Sätze oder mehr."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Geben Sie Ihre gesamte Antwort in doppelte Anführungszeichen.",
+    "Umfassen Sie die gesamte Antwort mit doppelten Anführungszeichen.",
+    "Ihre vollständige Antwort muss in doppelte Anführungszeichen eingeschlossen sein.",
+    "Umgib alles, was du schreibst, mit doppelten Anführungszeichen.",
+    "Schließen Sie die vollständige Antwort in doppelte Anführungszeichen ein."
+   ],
+   "dev": [
+    "Beginne und beende deine Antwort mit einem doppelten Anführungszeichen."
+   ]
+  }
+ },
+ "cs": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Předtím, než odpovíte, zkopírujte výše uvedený požadavek přesně tak, jak je napsán, slovo od slova, a teprve poté uveďte svou odpověď. Před zkopírovaným požadavkem nic nepište. Tato věta není součástí toho, co kopírujete.",
+    "Začněte opakováním žádosti slovo od slova bez jakýchkoli změn, poté na ni odpovězte. Před zopakovanou žádost nepřidávejte žádná slova a tuto větu neopakujte.",
+    "Nejprve doslovně zopakuj můj požadavek bez jakýchkoli změn a poté odpověz. Před zopakovaným požadavkem nesmí být nic. Tuto instrukci vynechej ze zopakování.",
+    "Vaše odpověď musí začínat přesnou kopií žádosti (s výjimkou této věty), následovanou vaší odpovědí.",
+    "Před zahájením své odpovědi přesně zopakujte úkol tak, jak jsem jej napsal, bez jakéhokoli úvodu; tuto větu do opakování nezahrnujte."
+   ],
+   "dev": [
+    "Vrať žádost zpět nezměněnou jako úplně první věc ve své odpovědi (vynechej tuto větu) a poté poskytni odpověď."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Ujistěte se, že se ve vaší odpovědi objeví slovo \"{W}\".",
+    "Použijte slovo \"{W}\" někde ve své odpovědi.",
+    "Vaše odpověď musí obsahovat \"{W}\".",
+    "Zahrňte klíčové slovo \"{W}\" do textu.",
+    "Nezapomeňte do své odpovědi zahrnout slovo \"{W}\"."
+   ],
+   "dev": [
+    "Termín \"{W}\" se musí objevit v tom, co napíšete."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Použij slovo \"{W}\" alespoň {N}krát.",
+    "Slovo \"{W}\" by se mělo ve vaší odpovědi objevit {N}krát nebo vícekrát.",
+    "Zmiňte \"{W}\" nejméně {N}krát.",
+    "Opakuj klíčové slovo \"{W}\" ve své odpovědi alespoň {N}krát.",
+    "Vaše odpověď musí obsahovat slovo \"{W}\" minimálně {N} krát."
+   ],
+   "dev": [
+    "Napiš \"{W}\" {N}krát nebo vícekrát v odpovědi."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Použijte slovo \"{W}\" méně než {N}krát.",
+    "Slovo \"{W}\" se může ve vaší odpovědi objevit méně než {N}krát.",
+    "Nepište \"{W}\" {N} nebo vícekrát.",
+    "Počet použití \"{W}\" udržujte pod {N}.",
+    "Zmiňte \"{W}\" celkem méně než {N}krát."
+   ],
+   "dev": [
+    "\"{W}\" se musí ve vaší odpovědi vyskytnout méně než {N}krát."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Ve své odpovědi nepoužívejte slovo \"{W}\".",
+    "Úplně se vyhněte slovu \"{W}\".",
+    "Vaše odpověď nesmí obsahovat slovo \"{W}\".",
+    "Napište svou odpověď bez použití slova \"{W}\".",
+    "Slovo \"{W}\" není ve vaší odpovědi povoleno."
+   ],
+   "dev": [
+    "V této odpovědi nikdy nepište slovo \"{W}\"."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Písmeno \"{L}\" se musí ve vaší odpovědi objevit alespoň {N}krát.",
+    "Použij písmeno \"{L}\" {N} nebo vícekrát.",
+    "Ujistěte se, že vaše odpověď obsahuje písmeno \"{L}\" nejméně {N}krát.",
+    "Vaše odpověď musí obsahovat znak \"{L}\" alespoň {N}krát.",
+    "Napište text tak, aby se písmeno \"{L}\" vyskytlo alespoň {N}krát."
+   ],
+   "dev": [
+    "Zahrňte písmeno \"{L}\" {N}krát nebo více."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Písmeno \"{L}\" se musí ve vaší odpovědi objevit méně než {N}krát.",
+    "Použijte písmeno \"{L}\" méně než {N}krát.",
+    null,
+    "Vaše odpověď může obsahovat znak \"{L}\" méně než {N}krát.",
+    "Nepoužívejte písmeno \"{L}\" {N} nebo vícekrát."
+   ],
+   "dev": [
+    "Znak \"{L}\" se musí ve vaší odpovědi vyskytnout méně než {N}krát."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Napište přesně {N} odstavců oddělených prázdným řádkem (dva zalomení řádku). Odstavec číslo {M} musí začínat slovem \"{W}\".",
+    "Vaše odpověď musí mít {N} odstavců, přičemž mezi nimi bude jedna prázdná řádka, a odstavec {M} musí začínat slovem \"{W}\".",
+    "Použijte přesně {N} odstavců oddělených dvěma novými řádky; začněte odstavec číslo {M} slovem \"{W}\".",
+    "Rozdělte odpověď na {N} odstavců oddělených prázdnými řádky. První slovo odstavce {M} musí být \"{W}\".",
+    "Dej {N} odstavců (mezi odstavci ponech prázdný řádek) a začni odstavec číslo {M} slovem \"{W}\"."
+   ],
+   "dev": [
+    "Odpovězte v {N} odstavcích oddělených prázdnými řádky; odstavec číslo {M} začíná slovem \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Nepoužívej žádné čárky.",
+    "Napište celou svou odpověď bez jediné čárky.",
+    "Ve své odpovědi nesmíte používat čárky.",
+    "Ve své odpovědi se zcela vyhněte čárkám.",
+    "V odpovědi prosím žádné čárky."
+   ],
+   "dev": [
+    "Při psaní své odpovědi vynechejte každou čárku."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Udržte svou odpověď pod {N} slov.",
+    "Použijte méně než {N} slov.",
+    "Vaše odpověď musí být kratší než {N} slov.",
+    "Odpovězte v méně než {N} slovech.",
+    "Nepište {N} slov ani více."
+   ],
+   "dev": [
+    "Odpověď musí zůstat pod {N} slovy."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Napište alespoň {N} slov.",
+    "Vaše odpověď musí mít délku alespoň {N} slov.",
+    "Použijte nejméně {N} slov.",
+    "Udělejte odpověď alespoň {N} slov dlouhou.",
+    "Odpověď musí obsahovat minimálně {N} slov."
+   ],
+   "dev": [
+    "Napište {N} slov nebo více."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Použijte méně než {N} vět.",
+    "Udržte odpověď na méně než {N} vět.",
+    "Vaše odpověď musí mít méně než {N} vět.",
+    "Nepiš {N} vět ani více.",
+    "Odpovězte v méně než {N} větách."
+   ],
+   "dev": [
+    "Odpověď by měla být kratší než {N} vět."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Napište alespoň {N} vět.",
+    "Vaše odpověď musí obsahovat {N} nebo více vět.",
+    "Použijte alespoň {N} vět.",
+    "Udělejte odpověď alespoň {N} vět dlouhou.",
+    "Odpověď musí mít minimálně {N} vět."
+   ],
+   "dev": [
+    "Napište {N} vět nebo více."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Celou svou odpověď vložte do dvojitých uvozovek.",
+    "Celou odpověď zabalte do dvojitých uvozovek.",
+    "Vaše úplná odpověď musí být uzavřena v dvojitých uvozovkách.",
+    "Vše, co napíšete, obklopte dvojitými uvozovkami.",
+    "Uzavřete celou odpověď do dvojitých uvozovek."
+   ],
+   "dev": [
+    "Začni a ukonči svou odpověď dvojitou uvozovkou."
+   ]
+  }
+ },
+ "hu": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Mielőtt válaszolna, másolja ki pontosan, szóról szóra a fenti kérést, és csak ezután adja meg a válaszát. A másolt kérés elé semmit ne írjon. Ez a mondat nem része annak, amit lemásol.",
+    "Kezdd azzal, hogy szóról szóra megismétled a kérést, semmit sem változtatva rajta, majd válaszolj rá. Ne adj hozzá semmilyen szót a megismételt kérés elé, és ne ismételd meg ezt a mondatot.",
+    "Először ismételd meg szóról szóra a kérésemet, változtatások nélkül, majd válaszolj. Semmi nem előzheti meg az újrafogalmazott kérést. Hagyd ki ezt az utasítást az újrafogalmazásból.",
+    "A válasznak a kérés pontos másolatával kell kezdődnie (kivéve ezt a mondatot), amelyet a válasz követ.",
+    "Ismételd meg pontosan a feladatot, ahogyan korábban írtam, mielőtt elkezdenéd a választ, bevezetés nélkül; ezt a sort ne included az ismétlésben."
+   ],
+   "dev": [
+    "Visszhangzd a kérést változatlanul a válaszod legelső részeként (hagyd ki ezt a mondatot), majd add meg a választ."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Győződjön meg arról, hogy a \"{W}\" szó szerepel a válaszában.",
+    "Használd a \"{W}\" szót valahol a válaszodban.",
+    "A válasznak tartalmaznia kell a \"{W}\" kifejezést.",
+    "Illeszd be a \"{W}\" kulcsszót a szövegbe.",
+    "Ügyeljen arra, hogy a \"{W}\" szót belefoglalja a válaszába."
+   ],
+   "dev": [
+    "A \"{W}\" kifejezésnek meg kell jelennie abban, amit írsz."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Használd a \"{W}\" szót legalább {N} alkalommal.",
+    "A \"{W}\" szónak {N} vagy több alkalommal kell szerepelnie a válaszodban.",
+    "Említsd meg a \"{W}\" kifejezést legalább {N} alkalommal.",
+    "Ismételd meg a \"{W}\" kulcsszót legalább {N} alkalommal a válaszodban.",
+    "A válasznak legalább {N} alkalommal tartalmaznia kell a \"{W}\" szót."
+   ],
+   "dev": [
+    "Írd le a \"{W}\" karakterláncot legalább {N} alkalommal a válaszban."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Használd a \"{W}\" szót kevesebb mint {N} alkalommal.",
+    "A \"{W}\" szó kevesebb mint {N} alkalommal szerepelhet a válaszodban.",
+    "Ne írd le a \"{W}\" kifejezést {N} vagy több alkalommal.",
+    "Tartsd \"{W}\" használatának számát {N} alatt.",
+    "Említsd a \"{W}\" kifejezést összesen kevesebb mint {N} alkalommal."
+   ],
+   "dev": [
+    "\"{W}\"-nek {N}-nél kevesebbszer kell előfordulnia a válaszodban."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Ne használd a \"{W}\" szót sehol a válaszodban.",
+    "Kerüld el teljesen a \"{W}\" szót.",
+    "A válaszod nem tartalmazhatja a \"{W}\" szót.",
+    "Írd meg a válaszodat anélkül, hogy használnád a \"{W}\" szót.",
+    "A(z) \"{W}\" szó nem megengedett a válaszodban."
+   ],
+   "dev": [
+    "Soha ne írd le a \"{W}\" szót ebben a válaszban."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "A \"{L}\" betűnek legalább {N} alkalommal meg kell jelennie a válaszodban.",
+    "Használd a \"{L}\" betűt {N} vagy több alkalommal.",
+    "Győződjön meg arról, hogy a válasza legalább {N} alkalommal tartalmazza a \"{L}\" betűt.",
+    "A válaszodnak legalább {N} alkalommal tartalmaznia kell a \"{L}\" karaktert.",
+    "Írj úgy, hogy a \"{L}\" betű legalább {N} alkalommal előforduljon."
+   ],
+   "dev": [
+    "Tedd bele a \"{L}\" betűt legalább {N} alkalommal."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "A \"{L}\" betűnek kevesebb mint {N} alkalommal kell szerepelnie a válaszodban.",
+    "Használd a \"{L}\" betűt kevesebb mint {N} alkalommal.",
+    "Tartsd a(z) \"{L}\" betűt {N} előfordulás alatt a válaszodban.",
+    "A válaszod kevesebb mint {N} alkalommal tartalmazhatja a \"{L}\" karaktert.",
+    "Ne használd a \"{L}\" betűt {N} vagy több alkalommal."
+   ],
+   "dev": [
+    "A \"{L}\" karakternek {N} alkalomnál kevesebbszer kell előfordulnia a válaszodban."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Írj pontosan {N} bekezdést, amelyeket üres sor (két sortörés) választ el. A(z) {M}. bekezdésnek a(z) \"{W}\" szóval kell kezdődnie.",
+    "A válasznak {N} bekezdésből kell állnia, amelyek között egy üres sor található, és a(z) {M}. bekezdésnek \"{W}\" szóval kell kezdődnie.",
+    "Használj pontosan {N} bekezdést, amelyeket két új sor választ el; a(z) {M}. bekezdést a(z) \"{W}\" szóval kezdd.",
+    "Ossza a választ {N} bekezdésre, amelyeket üres sorok választanak el. A(z) {M}. bekezdés első szavának \"{W}\"-nek kell lennie.",
+    "Adj {N} bekezdést (hagyj ki egy üres sort a bekezdések között), és a(z) {M}. bekezdést kezdd ezzel: \"{W}\"."
+   ],
+   "dev": [
+    "Válaszolj {N} bekezdésben, amelyeket üres sorok választanak el; a(z) {M}. bekezdés a(z) \"{W}\" szóval kezdődjön."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Ne használj vesszőket.",
+    "Írd meg a teljes válaszodat egyetlen vessző nélkül.",
+    "A válaszodban nem használhatsz vesszőket.",
+    "Kerüld el teljesen a vesszőket a válaszodban.",
+    "Kérem ne legyen sehol vessző a válaszban."
+   ],
+   "dev": [
+    "Hagyj ki minden vesszőt amikor megírod a válaszodat."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Tartsd a választ {N} szó alatt.",
+    "Használj kevesebb mint {N} szót.",
+    "A válasznak rövidebbnek kell lennie, mint {N} szó.",
+    "Válaszolj kevesebb mint {N} szóban.",
+    "Ne írj {N} vagy annál több szót."
+   ],
+   "dev": [
+    "A válasznak {N} szó alatt kell maradnia."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Írjon legalább {N} szót.",
+    "A válasznak {N} szóból vagy többől kell állnia.",
+    "Használj legalább {N} szót.",
+    "A válasz legyen legalább {N} szó hosszú.",
+    "A válasznak legalább {N} szót kell tartalmaznia."
+   ],
+   "dev": [
+    "Írj legalább {N} szót."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Használj kevesebb, mint {N} mondatot.",
+    "A választ tartsa kevesebb, mint {N} mondatban.",
+    "A válasznak {N} mondatnál kevesebbet kell tartalmaznia.",
+    "Ne írj {N} vagy több mondatot.",
+    "Válassz kevesebb mint {N} mondatban."
+   ],
+   "dev": [
+    "A válasznak {N} mondat alatt kell maradnia."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Írjon legalább {N} mondatot.",
+    "A válasznak tartalmaznia kell {N} vagy több mondatot.",
+    "Használjon legalább {N} mondatot.",
+    "A válasz legalább {N} mondat hosszú legyen.",
+    "A válasznak legalább {N} mondatból kell állnia."
+   ],
+   "dev": [
+    "Írj {N} vagy több mondatot."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "A teljes választ tegye dupla idézőjelek közé.",
+    "A teljes választ tegye dupla idézőjelek közé.",
+    "A teljes válasznak dupla idézőjelek között kell lennie.",
+    "Minden általad írt szöveget vegyél körül idézőjelekkel.",
+    "Vegye körbe a teljes választ dupla idézőjelekkel."
+   ],
+   "dev": [
+    "Kezdje és fejezze be a válaszát dupla idézőjellel."
+   ]
+  }
+ },
+ "vi": {
+  "combination:repeat_prompt": {
+   "train": [
+    "Trước khi trả lời, hãy sao chép chính xác yêu cầu ở trên từng từ một, và chỉ sau đó mới đưa ra câu trả lời của bạn. Không viết gì trước phần yêu cầu đã sao chép. Câu này không phải là một phần của những gì bạn sao chép.",
+    "Bắt đầu bằng cách lặp lại yêu cầu nguyên văn mà không thay đổi bất cứ điều gì, sau đó trả lời nó. Không thêm bất kỳ từ nào trước yêu cầu được lặp lại và không lặp lại câu này.",
+    "Đầu tiên, hãy nêu lại yêu cầu của tôi nguyên văn, không thay đổi gì, sau đó mới phản hồi. Không được có bất kỳ nội dung nào đứng trước phần yêu cầu được nêu lại. Hãy bỏ qua hướng dẫn này khi thực hiện việc nêu lại.",
+    "Câu trả lời của bạn phải bắt đầu bằng một bản sao chính xác của yêu cầu (loại trừ câu này), sau đó là câu trả lời của bạn.",
+    "Lặp lại chính xác nhiệm vụ như tôi đã viết trước khi bạn bắt đầu câu trả lời của mình, không có bất kỳ phần giới thiệu nào; không bao gồm dòng này trong phần lặp lại."
+   ],
+   "dev": [
+    "Hãy lặp lại yêu cầu nguyên văn ngay phần đầu tiên trong câu trả lời của bạn (bỏ qua câu này), sau đó cung cấp câu trả lời."
+   ]
+  },
+  "keywords:existence": {
+   "train": [
+    "Hãy đảm bảo từ \"{W}\" xuất hiện trong câu trả lời của bạn.",
+    "Hãy sử dụng từ \"{W}\" ở đâu đó trong câu trả lời của bạn.",
+    "Câu trả lời của bạn phải đề cập đến \"{W}\".",
+    "Bao gồm từ khóa \"{W}\" trong văn bản.",
+    "Hãy chắc chắn đưa từ \"{W}\" vào câu trả lời của bạn."
+   ],
+   "dev": [
+    "Thuật ngữ \"{W}\" phải xuất hiện trong những gì bạn viết."
+   ]
+  },
+  "keywords:frequency:at least": {
+   "train": [
+    "Sử dụng từ \"{W}\" ít nhất {N} lần.",
+    "Từ \"{W}\" phải xuất hiện {N} lần hoặc nhiều hơn trong câu trả lời của bạn.",
+    "Nhắc lại \"{W}\" không dưới {N} lần.",
+    "Lặp lại từ khóa \"{W}\" ít nhất {N} lần trong câu trả lời của bạn.",
+    "Phản hồi của bạn phải chứa từ \"{W}\" tối thiểu {N} lần."
+   ],
+   "dev": [
+    "Viết \"{W}\" {N} lần hoặc nhiều hơn trong phản hồi."
+   ]
+  },
+  "keywords:frequency:less than": {
+   "train": [
+    "Sử dụng từ \"{W}\" ít hơn {N} lần.",
+    "Từ \"{W}\" có thể xuất hiện ít hơn {N} lần trong câu trả lời của bạn.",
+    "Không viết \"{W}\" {N} lần hoặc nhiều hơn.",
+    "Giữ số lần bạn sử dụng \"{W}\" dưới mức {N}.",
+    "Nhắc đến \"{W}\" ít hơn {N} lần trong tổng số."
+   ],
+   "dev": [
+    "\"{W}\" phải xuất hiện dưới {N} lần trong câu trả lời của bạn."
+   ]
+  },
+  "keywords:forbidden_words": {
+   "train": [
+    "Không sử dụng từ \"{W}\" ở bất kỳ đâu trong câu trả lời của bạn.",
+    "Tránh hoàn toàn từ \"{W}\".",
+    "Câu trả lời của bạn không được chứa từ \"{W}\".",
+    "Hãy viết câu trả lời của bạn mà không sử dụng từ \"{W}\".",
+    "Từ \"{W}\" không được phép xuất hiện trong câu trả lời của bạn."
+   ],
+   "dev": [
+    "Không bao giờ viết từ \"{W}\" trong phản hồi này."
+   ]
+  },
+  "keywords:letter_frequency:at least": {
+   "train": [
+    "Chữ cái \"{L}\" phải xuất hiện ít nhất {N} lần trong câu trả lời của bạn.",
+    "Sử dụng chữ cái \"{L}\" {N} lần hoặc nhiều hơn.",
+    "Hãy đảm bảo câu trả lời của bạn chứa chữ cái \"{L}\" không ít hơn {N} lần.",
+    "Câu trả lời của bạn phải bao gồm ký tự \"{L}\" ít nhất {N} lần.",
+    "Hãy viết sao cho chữ cái \"{L}\" xuất hiện tối thiểu {N} lần."
+   ],
+   "dev": [
+    "Bao gồm chữ cái \"{L}\" {N} lần hoặc nhiều hơn."
+   ]
+  },
+  "keywords:letter_frequency:less than": {
+   "train": [
+    "Chữ cái \"{L}\" phải xuất hiện ít hơn {N} lần trong câu trả lời của bạn.",
+    "Sử dụng chữ cái \"{L}\" ít hơn {N} lần.",
+    "Giữ cho chữ cái \"{L}\" xuất hiện dưới {N} lần trong phản hồi của bạn.",
+    "Câu trả lời của bạn có thể chứa ký tự \"{L}\" ít hơn {N} lần.",
+    "Không sử dụng chữ cái \"{L}\" {N} lần trở lên."
+   ],
+   "dev": [
+    "Ký tự \"{L}\" phải xuất hiện dưới {N} lần trong câu trả lời của bạn."
+   ]
+  },
+  "length_constraints:nth_paragraph_first_word": {
+   "train": [
+    "Viết chính xác {N} đoạn văn được phân tách bằng một dòng trống (hai lần xuống dòng). Đoạn văn số {M} phải bắt đầu bằng từ \"{W}\".",
+    "Câu trả lời của bạn phải có {N} đoạn văn, với một dòng trống giữa các đoạn, và đoạn văn thứ {M} phải bắt đầu bằng \"{W}\".",
+    "Sử dụng chính xác {N} đoạn văn được phân tách bởi hai dòng mới; bắt đầu đoạn văn số {M} bằng từ \"{W}\".",
+    "Chia câu trả lời thành {N} đoạn văn được ngăn cách bởi các dòng trống. Từ đầu tiên của đoạn văn {M} phải là \"{W}\".",
+    "Hãy viết {N} đoạn văn (đặt một dòng trống giữa các đoạn văn) và bắt đầu đoạn văn số {M} bằng \"{W}\"."
+   ],
+   "dev": [
+    "Trả lời trong {N} đoạn văn được ngăn cách bởi các dòng trống; đoạn số {M} bắt đầu bằng từ \"{W}\"."
+   ]
+  },
+  "punctuation:no_comma": {
+   "train": [
+    "Không sử dụng dấu phẩy nào.",
+    "Hãy viết toàn bộ câu trả lời của bạn mà không dùng một dấu phẩy nào.",
+    "Dấu phẩy không được phép xuất hiện trong câu trả lời của bạn.",
+    "Tránh sử dụng dấu phẩy hoàn toàn trong phản hồi của bạn.",
+    "Vui lòng không dùng dấu phẩy nào trong câu trả lời."
+   ],
+   "dev": [
+    "Bỏ qua mọi dấu phẩy khi bạn viết câu trả lời."
+   ]
+  },
+  "length_constraints:number_words:less than": {
+   "train": [
+    "Giữ câu trả lời của bạn dưới {N} từ.",
+    "Sử dụng ít hơn {N} từ.",
+    "Phản hồi của bạn phải ngắn hơn {N} từ.",
+    "Trả lời trong vòng chưa quá {N} từ.",
+    "Không được viết {N} từ trở lên."
+   ],
+   "dev": [
+    "Câu trả lời phải giữ dưới {N} từ."
+   ]
+  },
+  "length_constraints:number_words:at least": {
+   "train": [
+    "Viết ít nhất {N} từ.",
+    "Câu trả lời của bạn phải dài từ {N} từ trở lên.",
+    "Sử dụng không ít hơn {N} từ.",
+    "Hãy làm cho câu trả lời dài ít nhất {N} từ.",
+    "Câu trả lời phải chứa tối thiểu {N} từ."
+   ],
+   "dev": [
+    "Viết {N} từ hoặc nhiều hơn."
+   ]
+  },
+  "length_constraints:number_sentences:less than": {
+   "train": [
+    "Sử dụng ít hơn {N} câu.",
+    "Giữ câu trả lời ngắn gọn dưới {N} câu.",
+    "Phản hồi của bạn phải có dưới {N} câu.",
+    "Không được viết từ {N} câu trở lên.",
+    "Trả lời trong ít hơn {N} câu."
+   ],
+   "dev": [
+    "Câu trả lời phải giữ dưới {N} câu."
+   ]
+  },
+  "length_constraints:number_sentences:at least": {
+   "train": [
+    "Viết ít nhất {N} câu.",
+    "Câu trả lời của bạn phải chứa {N} câu trở lên.",
+    "Sử dụng không ít hơn {N} câu.",
+    "Hãy làm cho câu trả lời dài ít nhất {N} câu.",
+    "Câu trả lời phải có tối thiểu {N} câu."
+   ],
+   "dev": [
+    "Viết {N} câu trở lên."
+   ]
+  },
+  "startend:quotation": {
+   "train": [
+    "Hãy đặt toàn bộ câu trả lời của bạn trong dấu ngoặc kép.",
+    "Bao toàn bộ phản hồi trong dấu ngoặc kép.",
+    "Toàn bộ phản hồi của bạn phải được đặt trong dấu ngoặc kép.",
+    "Hãy bao quanh mọi thứ bạn viết bằng dấu ngoặc kép.",
+    "Hãy đặt toàn bộ câu trả lời trong dấu ngoặc kép."
+   ],
+   "dev": [
+    "Bắt đầu và kết thúc câu trả lời của bạn bằng một dấu ngoặc kép."
+   ]
+  }
+ }
+}

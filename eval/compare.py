@@ -9,6 +9,7 @@ file so the macro average is preserved.
 import contextlib
 import io
 import json
+import os
 import random
 import sys
 from pathlib import Path
@@ -24,7 +25,8 @@ def per_prompt(run, stem):
     resp = {}
     for r in map(json.loads, open(Path(run) / f"{stem}.jsonl")):
         resp[r["prompt"]] = r["response"]
-    inputs = [i for i in read_inputs(ROOT / "data" / "marco" / f"{stem}.jsonl") if i.prompt in resp]
+    data = Path(os.environ.get("MARCO_DIR", ROOT / "data" / "marco"))  # MARCO_DIR: score a dev set instead
+    inputs = [i for i in read_inputs(data / f"{stem}.jsonl") if i.prompt in resp]
     out = {}
     with contextlib.redirect_stdout(io.StringIO()):
         for i in inputs:

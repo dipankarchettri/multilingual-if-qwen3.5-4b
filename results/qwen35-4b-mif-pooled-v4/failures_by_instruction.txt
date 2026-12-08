@@ -1,0 +1,28 @@
+instruction id                                    en  non-en  n non-en  fails
+language:response_language                     0.925   0.921     11470    908
+length_constraints:number_sentences            0.846   0.661      1508    511
+combination:repeat_prompt                       0.78   0.602      1189    473
+keywords:letter_frequency                      0.606   0.527       957    453
+length_constraints:number_words                0.846   0.726      1535    421
+punctuation:no_comma                           0.848   0.782      1912    417
+keywords:forbidden_words                       0.776   0.734      1421    378
+keywords:frequency                             0.762   0.715      1219    348
+change_case:capital_word_frequency              0.76   0.598       724    291
+detectable_format:number_bullet_lists          0.935   0.686       899    282
+keywords:existence                              0.95    0.79      1163    244
+change_case:english_lowercase                  0.929   0.806      1218    236
+change_case:english_capital                     0.64   0.691       725    224
+startend:quotation                               1.0   0.816      1188    218
+startend:end_checker                             1.0   0.757       754    183
+length_constraints:number_paragraphs           0.889   0.779       783    173
+combination:two_responses                      0.917   0.761       696    166
+detectable_content:number_placeholders         0.963   0.792       784    163
+detectable_format:number_highlighted_sections  0.938   0.886      1392    158
+length_constraints:nth_paragraph_first_word    0.917   0.697       347    105
+detectable_format:multiple_sections              1.0   0.768       406     94
+detectable_content:postscript                    1.0   0.923       754     58
+detectable_format:title                          1.0   0.951      1074     53
+detectable_format:json_format                  0.941   0.917       492     41
+detectable_format:constrained_response           1.0   0.879       290     35
+
+total non-en instruction failures: 6633

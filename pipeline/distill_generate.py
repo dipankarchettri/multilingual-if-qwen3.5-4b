@@ -23,13 +23,16 @@ def main():
     ap.add_argument("--out", default=str(ROOT / "data" / "distill" / "samples.jsonl"))
     ap.add_argument("--prompts", default=None, help="jsonl with a 'prompt' field: sample only these prompts")
     ap.add_argument("--lora", default=None, help="LoRA adapter dir to sample from (e.g. the v3 model)")
+    ap.add_argument("--own-prompts", action="store_true", help="sample exactly the --prompts file (new prompts)")
     a = ap.parse_args()
     prompts = []
     for arm in ("localize", "translate"):
         for r in map(json.loads, open(ROOT / "data" / "train" / f"{arm}.jsonl")):
             prompts.append(r["prompt"])
     prompts = list(dict.fromkeys(prompts))  # English rows are shared by both arms
-    if a.prompts:
+    if a.prompts and a.own_prompts:
+        prompts = list(dict.fromkeys(json.loads(l)["prompt"] for l in open(a.prompts)))
+    elif a.prompts:
         keep = {json.loads(l)["prompt"] for l in open(a.prompts)}
         prompts = [p for p in prompts if p in keep]
     if a.limit:

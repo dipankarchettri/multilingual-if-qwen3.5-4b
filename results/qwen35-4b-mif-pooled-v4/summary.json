@@ -1,0 +1,826 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "lora": "models/qwen35-4b-mif-pooled-v4",
+    "lora_rank": 16,
+    "files": [
+      "ar_local",
+      "ar_mt",
+      "bn",
+      "cs",
+      "de",
+      "el",
+      "en",
+      "es_local",
+      "es_mt",
+      "fr",
+      "he",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "kk",
+      "ko",
+      "ms_local",
+      "ms_mt",
+      "ne",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sw",
+      "th",
+      "tr",
+      "uk",
+      "ur",
+      "vi",
+      "yo_local",
+      "yo_mt",
+      "zh_local",
+      "zh_mt"
+    ],
+    "limit": 0,
+    "n_prompts": 18934,
+    "skipped_malformed": {
+      "zh_local": 1
+    },
+    "sampling": {
+      "temperature": 0.0,
+      "max_tokens": 3072,
+      "seed": 0
+    },
+    "max_model_len": 8192,
+    "dtype": "bfloat16",
+    "language_model_only": true,
+    "chat_template_kwargs": {
+      "enable_thinking": false
+    },
+    "batch_invariant": false,
+    "vllm": "0.19.1",
+    "python": "3.12.3",
+    "created": "2026-12-07T16:29:07",
+    "torch": "2.10.0+cu128",
+    "transformers": "5.24.1",
+    "gpu": "NVIDIA RTX 6000 Ada Generation"
+  },
+  "per_file": {
+    "ar_local": {
+      "prompt_strict": 0.6691312384473198,
+      "inst_strict": 0.8377976190476191,
+      "prompt_loose": 0.711645101663586,
+      "inst_loose": 0.8630952380952381,
+      "n": 541,
+      "truncated": 0.06284658040665435,
+      "looped": 0.029574861367837338,
+      "families_strict": {
+        "change_case": 0.663,
+        "combination": 0.7538,
+        "detectable_content": 0.8113,
+        "detectable_format": 0.8344,
+        "keywords": 0.703,
+        "language": 0.9534,
+        "length_constraints": 0.7063,
+        "punctuation": 0.8485,
+        "startend": 0.8657
+      }
+    },
+    "ar_mt": {
+      "prompt_strict": 0.6580406654343808,
+      "inst_strict": 0.8364312267657993,
+      "prompt_loose": 0.6876155268022182,
+      "inst_loose": 0.8527881040892193,
+      "n": 541,
+      "truncated": 0.059149722735674676,
+      "looped": 0.03512014787430684,
+      "families_strict": {
+        "change_case": 0.6778,
+        "combination": 0.8,
+        "detectable_content": 0.8491,
+        "detectable_format": 0.8662,
+        "keywords": 0.6933,
+        "language": 0.9316,
+        "length_constraints": 0.7203,
+        "punctuation": 0.8333,
+        "startend": 0.8358
+      }
+    },
+    "bn": {
+      "prompt_strict": 0.5545286506469501,
+      "inst_strict": 0.7832219747587231,
+      "prompt_loose": 0.5951940850277264,
+      "inst_loose": 0.8047512991833704,
+      "n": 541,
+      "truncated": 0.26247689463955637,
+      "looped": 0.18484288354898337,
+      "families_strict": {
+        "change_case": 0.7717,
+        "combination": 0.5231,
+        "detectable_content": 0.7547,
+        "detectable_format": 0.7834,
+        "keywords": 0.622,
+        "language": 0.9389,
+        "length_constraints": 0.5833,
+        "punctuation": 0.8333,
+        "startend": 0.5909
+      }
+    },
+    "cs": {
+      "prompt_strict": 0.6635859519408502,
+      "inst_strict": 0.7672413793103449,
+      "prompt_loose": 0.6987060998151571,
+      "inst_loose": 0.7963362068965517,
+      "n": 541,
+      "truncated": 0.04621072088724584,
+      "looped": 0.022181146025878003,
+      "families_strict": {
+        "change_case": 0.7174,
+        "combination": 0.7538,
+        "detectable_content": 0.9057,
+        "detectable_format": 0.879,
+        "keywords": 0.7134,
+        "language": 0.7417,
+        "length_constraints": 0.7292,
+        "punctuation": 0.6364,
+        "startend": 0.8657
+      }
+    },
+    "de": {
+      "prompt_strict": 0.7412199630314233,
+      "inst_strict": 0.8724981467753892,
+      "prompt_loose": 0.7781885397412199,
+      "inst_loose": 0.8939955522609341,
+      "n": 541,
+      "truncated": 0.027726432532347505,
+      "looped": 0.011090573012939002,
+      "families_strict": {
+        "change_case": 0.7391,
+        "combination": 0.6923,
+        "detectable_content": 0.9623,
+        "detectable_format": 0.9363,
+        "keywords": 0.7683,
+        "language": 0.939,
+        "length_constraints": 0.7986,
+        "punctuation": 0.803,
+        "startend": 0.9552
+      }
+    },
+    "el": {
+      "prompt_strict": 0.6709796672828097,
+      "inst_strict": 0.7766990291262136,
+      "prompt_loose": 0.7005545286506469,
+      "inst_loose": 0.8036677454153183,
+      "n": 541,
+      "truncated": 0.05545286506469501,
+      "looped": 0.011090573012939002,
+      "families_strict": {
+        "change_case": 0.663,
+        "combination": 0.7692,
+        "detectable_content": 0.8302,
+        "detectable_format": 0.8408,
+        "keywords": 0.6951,
+        "language": 0.8319,
+        "length_constraints": 0.7708,
+        "punctuation": 0.7879,
+        "startend": 0.8507
+      }
+    },
+    "en": {
+      "prompt_strict": 0.8207024029574861,
+      "inst_strict": 0.8802588996763754,
+      "prompt_loose": 0.8576709796672828,
+      "inst_loose": 0.9061488673139159,
+      "n": 541,
+      "truncated": 0.022181146025878003,
+      "looped": 0.009242144177449169,
+      "families_strict": {
+        "change_case": 0.8043,
+        "combination": 0.8308,
+        "detectable_content": 0.9811,
+        "detectable_format": 0.9618,
+        "keywords": 0.7805,
+        "language": 0.925,
+        "length_constraints": 0.8601,
+        "punctuation": 0.8485,
+        "startend": 1.0
+      }
+    },
+    "es_local": {
+      "prompt_strict": 0.7707948243992606,
+      "inst_strict": 0.8958333333333334,
+      "prompt_loose": 0.8040665434380776,
+      "inst_loose": 0.9122023809523809,
+      "n": 541,
+      "truncated": 0.038817005545286505,
+      "looped": 0.011090573012939002,
+      "families_strict": {
+        "change_case": 0.7717,
+        "combination": 0.7846,
+        "detectable_content": 0.8491,
+        "detectable_format": 0.9427,
+        "keywords": 0.8121,
+        "language": 0.959,
+        "length_constraints": 0.8252,
+        "punctuation": 0.9545,
+        "startend": 0.8955
+      }
+    },
+    "es_mt": {
+      "prompt_strict": 0.7615526802218114,
+      "inst_strict": 0.8390928725701944,
+      "prompt_loose": 0.7874306839186691,
+      "inst_loose": 0.8563714902807775,
+      "n": 541,
+      "truncated": 0.031423290203327174,
+      "looped": 0.018484288354898338,
+      "families_strict": {
+        "change_case": 0.7283,
+        "combination": 0.7846,
+        "detectable_content": 0.8302,
+        "detectable_format": 0.9045,
+        "keywords": 0.7744,
+        "language": 0.8917,
+        "length_constraints": 0.8601,
+        "punctuation": 0.8636,
+        "startend": 0.8939
+      }
+    },
+    "fr": {
+      "prompt_strict": 0.7523105360443623,
+      "inst_strict": 0.8762045959970348,
+      "prompt_loose": 0.789279112754159,
+      "inst_loose": 0.8969607116382505,
+      "n": 541,
+      "truncated": 0.018484288354898338,
+      "looped": 0.009242144177449169,
+      "families_strict": {
+        "change_case": 0.7174,
+        "combination": 0.7846,
+        "detectable_content": 0.9245,
+        "detectable_format": 0.8854,
+        "keywords": 0.7927,
+        "language": 0.9353,
+        "length_constraints": 0.8472,
+        "punctuation": 0.8333,
+        "startend": 0.9552
+      }
+    },
+    "he": {
+      "prompt_strict": 0.5988909426987061,
+      "inst_strict": 0.8087472201630838,
+      "prompt_loose": 0.6469500924214417,
+      "inst_loose": 0.8317272053372868,
+      "n": 541,
+      "truncated": 0.07948243992606285,
+      "looped": 0.04251386321626617,
+      "families_strict": {
+        "change_case": 0.6739,
+        "combination": 0.6308,
+        "detectable_content": 0.8491,
+        "detectable_format": 0.828,
+        "keywords": 0.622,
+        "language": 0.9298,
+        "length_constraints": 0.7222,
+        "punctuation": 0.8182,
+        "startend": 0.7463
+      }
+    },
+    "hu": {
+      "prompt_strict": 0.6617375231053605,
+      "inst_strict": 0.77502691065662,
+      "prompt_loose": 0.6987060998151571,
+      "inst_loose": 0.8019375672766416,
+      "n": 541,
+      "truncated": 0.07763401109057301,
+      "looped": 0.025878003696857672,
+      "families_strict": {
+        "change_case": 0.7609,
+        "combination": 0.7692,
+        "detectable_content": 0.8113,
+        "detectable_format": 0.879,
+        "keywords": 0.7378,
+        "language": 0.7851,
+        "length_constraints": 0.7222,
+        "punctuation": 0.6818,
+        "startend": 0.806
+      }
+    },
+    "id": {
+      "prompt_strict": 0.7744916820702403,
+      "inst_strict": 0.8546824542518837,
+      "prompt_loose": 0.7985212569316081,
+      "inst_loose": 0.8708288482238966,
+      "n": 541,
+      "truncated": 0.022181146025878003,
+      "looped": 0.014787430683918669,
+      "families_strict": {
+        "change_case": 0.837,
+        "combination": 0.8,
+        "detectable_content": 0.9623,
+        "detectable_format": 0.9299,
+        "keywords": 0.7805,
+        "language": 0.9504,
+        "length_constraints": 0.7778,
+        "punctuation": 0.8333,
+        "startend": 0.8657
+      }
+    },
+    "it": {
+      "prompt_strict": 0.7301293900184843,
+      "inst_strict": 0.8680504077094143,
+      "prompt_loose": 0.7634011090573013,
+      "inst_loose": 0.8836174944403261,
+      "n": 541,
+      "truncated": 0.038817005545286505,
+      "looped": 0.0166358595194085,
+      "families_strict": {
+        "change_case": 0.7174,
+        "combination": 0.7538,
+        "detectable_content": 0.9057,
+        "detectable_format": 0.8854,
+        "keywords": 0.7439,
+        "language": 0.9372,
+        "length_constraints": 0.8264,
+        "punctuation": 0.8788,
+        "startend": 0.9403
+      }
+    },
+    "ja": {
+      "prompt_strict": 0.6414048059149723,
+      "inst_strict": 0.8332097850259451,
+      "prompt_loose": 0.6894639556377079,
+      "inst_loose": 0.8613787991104522,
+      "n": 541,
+      "truncated": 0.06284658040665435,
+      "looped": 0.038817005545286505,
+      "families_strict": {
+        "change_case": 0.75,
+        "combination": 0.6769,
+        "detectable_content": 0.8868,
+        "detectable_format": 0.8981,
+        "keywords": 0.7317,
+        "language": 0.939,
+        "length_constraints": 0.6458,
+        "punctuation": 0.9091,
+        "startend": 0.6269
+      }
+    },
+    "kk": {
+      "prompt_strict": 0.5138632162661737,
+      "inst_strict": 0.6835306781485468,
+      "prompt_loose": 0.5508317929759704,
+      "inst_loose": 0.7147470398277718,
+      "n": 541,
+      "truncated": 0.09611829944547134,
+      "looped": 0.051756007393715345,
+      "families_strict": {
+        "change_case": 0.6413,
+        "combination": 0.6308,
+        "detectable_content": 0.7358,
+        "detectable_format": 0.7643,
+        "keywords": 0.6159,
+        "language": 0.8264,
+        "length_constraints": 0.6111,
+        "punctuation": 0.7121,
+        "startend": 0.597
+      }
+    },
+    "ko": {
+      "prompt_strict": 0.6062846580406654,
+      "inst_strict": 0.815418828762046,
+      "prompt_loose": 0.6580406654343808,
+      "inst_loose": 0.8398813936249073,
+      "n": 541,
+      "truncated": 0.04990757855822551,
+      "looped": 0.029574861367837338,
+      "families_strict": {
+        "change_case": 0.6848,
+        "combination": 0.5846,
+        "detectable_content": 0.8868,
+        "detectable_format": 0.8854,
+        "keywords": 0.6829,
+        "language": 0.9168,
+        "length_constraints": 0.6319,
+        "punctuation": 0.8333,
+        "startend": 0.8806
+      }
+    },
+    "ms_local": {
+      "prompt_strict": 0.7338262476894639,
+      "inst_strict": 0.8265086206896551,
+      "prompt_loose": 0.7634011090573013,
+      "inst_loose": 0.8448275862068966,
+      "n": 541,
+      "truncated": 0.053604436229205174,
+      "looped": 0.012939001848428836,
+      "families_strict": {
+        "change_case": 0.7143,
+        "combination": 0.6769,
+        "detectable_content": 0.8704,
+        "detectable_format": 0.828,
+        "keywords": 0.8293,
+        "language": 0.9256,
+        "length_constraints": 0.8069,
+        "punctuation": 0.9062,
+        "startend": 0.8657
+      }
+    },
+    "ms_mt": {
+      "prompt_strict": 0.7190388170055453,
+      "inst_strict": 0.8159311087190527,
+      "prompt_loose": 0.7412199630314233,
+      "inst_loose": 0.8353067814854682,
+      "n": 541,
+      "truncated": 0.033271719038817,
+      "looped": 0.011090573012939002,
+      "families_strict": {
+        "change_case": 0.7717,
+        "combination": 0.6923,
+        "detectable_content": 0.8491,
+        "detectable_format": 0.8917,
+        "keywords": 0.7317,
+        "language": 0.9008,
+        "length_constraints": 0.7708,
+        "punctuation": 0.8788,
+        "startend": 0.8806
+      }
+    },
+    "ne": {
+      "prompt_strict": 0.5249537892791127,
+      "inst_strict": 0.7731653076352853,
+      "prompt_loose": 0.5822550831792976,
+      "inst_loose": 0.8035581912527798,
+      "n": 541,
+      "truncated": 0.1589648798521257,
+      "looped": 0.07578558225508318,
+      "families_strict": {
+        "change_case": 0.6522,
+        "combination": 0.6462,
+        "detectable_content": 0.7925,
+        "detectable_format": 0.8599,
+        "keywords": 0.628,
+        "language": 0.8946,
+        "length_constraints": 0.6181,
+        "punctuation": 0.6364,
+        "startend": 0.6866
+      }
+    },
+    "nl": {
+      "prompt_strict": 0.711645101663586,
+      "inst_strict": 0.806243272335845,
+      "prompt_loose": 0.7393715341959335,
+      "inst_loose": 0.8288482238966631,
+      "n": 541,
+      "truncated": 0.025878003696857672,
+      "looped": 0.009242144177449169,
+      "families_strict": {
+        "change_case": 0.663,
+        "combination": 0.6769,
+        "detectable_content": 0.9245,
+        "detectable_format": 0.8981,
+        "keywords": 0.6646,
+        "language": 0.8926,
+        "length_constraints": 0.8194,
+        "punctuation": 0.9091,
+        "startend": 0.8806
+      }
+    },
+    "pl": {
+      "prompt_strict": 0.5545286506469501,
+      "inst_strict": 0.7828020756115641,
+      "prompt_loose": 0.5748613678373382,
+      "inst_loose": 0.7976278724981468,
+      "n": 541,
+      "truncated": 0.04436229205175601,
+      "looped": 0.022181146025878003,
+      "families_strict": {
+        "change_case": 0.7717,
+        "combination": 0.2615,
+        "detectable_content": 0.9623,
+        "detectable_format": 0.8089,
+        "keywords": 0.6159,
+        "language": 0.9187,
+        "length_constraints": 0.7292,
+        "punctuation": 0.7727,
+        "startend": 0.5373
+      }
+    },
+    "pt": {
+      "prompt_strict": 0.7264325323475046,
+      "inst_strict": 0.8673091178650852,
+      "prompt_loose": 0.7597042513863216,
+      "inst_loose": 0.8858413639733136,
+      "n": 541,
+      "truncated": 0.036968576709796676,
+      "looped": 0.0166358595194085,
+      "families_strict": {
+        "change_case": 0.7826,
+        "combination": 0.7231,
+        "detectable_content": 0.9623,
+        "detectable_format": 0.879,
+        "keywords": 0.7378,
+        "language": 0.9335,
+        "length_constraints": 0.8403,
+        "punctuation": 0.8333,
+        "startend": 0.8955
+      }
+    },
+    "ro": {
+      "prompt_strict": 0.6894639556377079,
+      "inst_strict": 0.7965554359526372,
+      "prompt_loose": 0.7301293900184843,
+      "inst_loose": 0.8266953713670614,
+      "n": 541,
+      "truncated": 0.038817005545286505,
+      "looped": 0.012939001848428836,
+      "families_strict": {
+        "change_case": 0.8043,
+        "combination": 0.6769,
+        "detectable_content": 0.9245,
+        "detectable_format": 0.8726,
+        "keywords": 0.7256,
+        "language": 0.8595,
+        "length_constraints": 0.7222,
+        "punctuation": 0.8333,
+        "startend": 0.806
+      }
+    },
+    "ru": {
+      "prompt_strict": 0.6746765249537893,
+      "inst_strict": 0.8428465530022239,
+      "prompt_loose": 0.7208872458410351,
+      "inst_loose": 0.8650852483320979,
+      "n": 541,
+      "truncated": 0.024029574861367836,
+      "looped": 0.0073937153419593345,
+      "families_strict": {
+        "change_case": 0.7717,
+        "combination": 0.6923,
+        "detectable_content": 0.9623,
+        "detectable_format": 0.8917,
+        "keywords": 0.6524,
+        "language": 0.9224,
+        "length_constraints": 0.7639,
+        "punctuation": 0.803,
+        "startend": 0.9104
+      }
+    },
+    "sw": {
+      "prompt_strict": 0.4399260628465804,
+      "inst_strict": 0.7131208302446257,
+      "prompt_loose": 0.4953789279112754,
+      "inst_loose": 0.748702742772424,
+      "n": 541,
+      "truncated": 0.2199630314232902,
+      "looped": 0.11460258780036968,
+      "families_strict": {
+        "change_case": 0.75,
+        "combination": 0.3846,
+        "detectable_content": 0.6226,
+        "detectable_format": 0.6943,
+        "keywords": 0.5061,
+        "language": 0.9131,
+        "length_constraints": 0.5972,
+        "punctuation": 0.4848,
+        "startend": 0.4627
+      }
+    },
+    "th": {
+      "prompt_strict": 0.6654343807763401,
+      "inst_strict": 0.8332097850259451,
+      "prompt_loose": 0.6987060998151571,
+      "inst_loose": 0.8517420311341735,
+      "n": 541,
+      "truncated": 0.04066543438077634,
+      "looped": 0.012939001848428836,
+      "families_strict": {
+        "change_case": 0.8152,
+        "combination": 0.5692,
+        "detectable_content": 0.8113,
+        "detectable_format": 0.8535,
+        "keywords": 0.7744,
+        "language": 0.9261,
+        "length_constraints": 0.6319,
+        "punctuation": 0.9091,
+        "startend": 0.8358
+      }
+    },
+    "tr": {
+      "prompt_strict": 0.6432532347504621,
+      "inst_strict": 0.751345532831001,
+      "prompt_loose": 0.6802218114602587,
+      "inst_loose": 0.7847147470398278,
+      "n": 541,
+      "truncated": 0.06284658040665435,
+      "looped": 0.029574861367837338,
+      "families_strict": {
+        "change_case": 0.6522,
+        "combination": 0.7077,
+        "detectable_content": 0.717,
+        "detectable_format": 0.8599,
+        "keywords": 0.7317,
+        "language": 0.8347,
+        "length_constraints": 0.6736,
+        "punctuation": 0.6061,
+        "startend": 0.9104
+      }
+    },
+    "uk": {
+      "prompt_strict": 0.6358595194085028,
+      "inst_strict": 0.8228317272053373,
+      "prompt_loose": 0.6654343807763401,
+      "inst_loose": 0.8413639733135656,
+      "n": 541,
+      "truncated": 0.06099815157116451,
+      "looped": 0.027726432532347505,
+      "families_strict": {
+        "change_case": 0.7391,
+        "combination": 0.7538,
+        "detectable_content": 0.9434,
+        "detectable_format": 0.8217,
+        "keywords": 0.6646,
+        "language": 0.9353,
+        "length_constraints": 0.7153,
+        "punctuation": 0.6667,
+        "startend": 0.7761
+      }
+    },
+    "ur": {
+      "prompt_strict": 0.5988909426987061,
+      "inst_strict": 0.8080059303187547,
+      "prompt_loose": 0.6414048059149723,
+      "inst_loose": 0.8302446256486287,
+      "n": 541,
+      "truncated": 0.10720887245841035,
+      "looped": 0.051756007393715345,
+      "families_strict": {
+        "change_case": 0.6522,
+        "combination": 0.6615,
+        "detectable_content": 0.8679,
+        "detectable_format": 0.8726,
+        "keywords": 0.7134,
+        "language": 0.9113,
+        "length_constraints": 0.625,
+        "punctuation": 0.7576,
+        "startend": 0.806
+      }
+    },
+    "vi": {
+      "prompt_strict": 0.7060998151571165,
+      "inst_strict": 0.8539659006671608,
+      "prompt_loose": 0.7393715341959335,
+      "inst_loose": 0.8754633061527057,
+      "n": 541,
+      "truncated": 0.02033271719038817,
+      "looped": 0.011090573012939002,
+      "families_strict": {
+        "change_case": 0.6957,
+        "combination": 0.7385,
+        "detectable_content": 0.9245,
+        "detectable_format": 0.9045,
+        "keywords": 0.7134,
+        "language": 0.9427,
+        "length_constraints": 0.7083,
+        "punctuation": 0.8788,
+        "startend": 0.9254
+      }
+    },
+    "yo_local": {
+      "prompt_strict": 0.35304990757855825,
+      "inst_strict": 0.5290948275862069,
+      "prompt_loose": 0.4011090573012939,
+      "inst_loose": 0.572198275862069,
+      "n": 541,
+      "truncated": 0.19038817005545286,
+      "looped": 0.10536044362292052,
+      "families_strict": {
+        "change_case": 0.4891,
+        "combination": 0.3692,
+        "detectable_content": 0.5283,
+        "detectable_format": 0.6433,
+        "keywords": 0.5394,
+        "language": 0.7,
+        "length_constraints": 0.4336,
+        "punctuation": 0.4848,
+        "startend": 0.3881
+      }
+    },
+    "yo_mt": {
+      "prompt_strict": 0.33086876155268025,
+      "inst_strict": 0.5043010752688172,
+      "prompt_loose": 0.3659889094269871,
+      "inst_loose": 0.532258064516129,
+      "n": 541,
+      "truncated": 0.23290203327171904,
+      "looped": 0.11829944547134935,
+      "families_strict": {
+        "change_case": 0.3478,
+        "combination": 0.3077,
+        "detectable_content": 0.6038,
+        "detectable_format": 0.6115,
+        "keywords": 0.4573,
+        "language": 0.7377,
+        "length_constraints": 0.5069,
+        "punctuation": 0.3939,
+        "startend": 0.3731
+      }
+    },
+    "zh_local": {
+      "prompt_strict": 0.7148148148148148,
+      "inst_strict": 0.8676579925650557,
+      "prompt_loose": 0.7481481481481481,
+      "inst_loose": 0.8840148698884759,
+      "n": 540,
+      "truncated": 0.022222222222222223,
+      "looped": 0.014814814814814815,
+      "families_strict": {
+        "change_case": 0.7717,
+        "combination": 0.7231,
+        "detectable_content": 0.9434,
+        "detectable_format": 0.9172,
+        "keywords": 0.8121,
+        "language": 0.9423,
+        "length_constraints": 0.7063,
+        "punctuation": 0.8333,
+        "startend": 0.8806
+      }
+    },
+    "zh_mt": {
+      "prompt_strict": 0.6950092421441775,
+      "inst_strict": 0.8539659006671608,
+      "prompt_loose": 0.7208872458410351,
+      "inst_loose": 0.8695329873980726,
+      "n": 541,
+      "truncated": 0.022181146025878003,
+      "looped": 0.0166358595194085,
+      "families_strict": {
+        "change_case": 0.7419,
+        "combination": 0.7385,
+        "detectable_content": 0.9057,
+        "detectable_format": 0.9427,
+        "keywords": 0.7927,
+        "language": 0.8946,
+        "length_constraints": 0.7343,
+        "punctuation": 0.8485,
+        "startend": 0.9552
+      }
+    }
+  },
+  "aggregate": {
+    "primary_files": [
+      "ar_local",
+      "bn",
+      "cs",
+      "de",
+      "el",
+      "es_local",
+      "fr",
+      "he",
+      "hu",
+      "id",
+      "it",
+      "ja",
+      "kk",
+      "ko",
+      "ms_local",
+      "ne",
+      "nl",
+      "pl",
+      "pt",
+      "ro",
+      "ru",
+      "sw",
+      "th",
+      "tr",
+      "uk",
+      "ur",
+      "vi",
+      "yo_local",
+      "zh_local"
+    ],
+    "avg_excl_en": {
+      "prompt_strict": 0.6455933975916129,
+      "prompt_loose": 0.6835839217380424,
+      "inst_strict": 0.8042353542276752,
+      "inst_loose": 0.8281398590214537,
+      "truncated": 0.07056040679598587,
+      "looped": 0.03531230893076772
+    },
+    "en": {
+      "prompt_strict": 0.8207024029574861,
+      "prompt_loose": 0.8576709796672828,
+      "inst_strict": 0.8802588996763754,
+      "inst_loose": 0.9061488673139159,
+      "truncated": 0.022181146025878003,
+      "looped": 0.009242144177449169
+    },
+    "local_minus_mt_prompt_strict": {
+      "ar": 0.0111,
+      "es": 0.0092,
+      "ms": 0.0148,
+      "yo": 0.0222,
+      "zh": 0.0198
+    }
+  }
+}

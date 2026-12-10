@@ -1,0 +1,152 @@
+instruction id                                    en  non-en  n non-en  fails
+language:response_language                     0.942   0.918     11470    941
+length_constraints:number_sentences            0.827   0.664      1508    507
+keywords:letter_frequency                      0.545   0.504       957    475
+combination:repeat_prompt                       0.78   0.627      1189    443
+punctuation:no_comma                           0.848   0.784      1912    413
+length_constraints:number_words                0.865   0.733      1535    410
+keywords:forbidden_words                       0.837    0.74      1421    369
+keywords:frequency                             0.857   0.717      1219    345
+change_case:capital_word_frequency               0.6   0.612       724    281
+detectable_format:number_bullet_lists          0.871   0.691       899    278
+keywords:existence                             0.925   0.791      1163    243
+change_case:english_capital                     0.64   0.673       725    237
+startend:quotation                             0.951   0.808      1188    228
+change_case:english_lowercase                  0.952   0.819      1218    221
+startend:end_checker                             1.0   0.739       754    197
+length_constraints:number_paragraphs           0.926   0.782       783    171
+detectable_content:number_placeholders         0.889   0.806       784    152
+combination:two_responses                        1.0   0.782       696    152
+detectable_format:number_highlighted_sections  0.958   0.892      1392    150
+length_constraints:nth_paragraph_first_word    0.833   0.706       347    102
+detectable_format:multiple_sections            0.929   0.766       406     95
+detectable_content:postscript                  0.962   0.927       754     55
+detectable_format:title                          1.0   0.953      1074     51
+detectable_format:json_format                    1.0   0.913       492     43
+detectable_format:constrained_response           1.0   0.886       290     33
+
+total non-en instruction failures: 6592
+
+response_language failure rate per file (rate, n):
+{
+"yo_local": [
+0.308,
+120
+],
+"cs": [
+0.25,
+120
+],
+"hu": [
+0.223,
+121
+],
+"kk": [
+0.19,
+121
+],
+"el": [
+0.176,
+119
+],
+"tr": [
+0.165,
+121
+],
+"ro": [
+0.14,
+121
+],
+"nl": [
+0.124,
+121
+],
+"ne": [
+0.111,
+541
+],
+"sw": [
+0.096,
+541
+],
+"ur": [
+0.092,
+541
+],
+"ko": [
+0.085,
+541
+],
+"ms_local": [
+0.083,
+121
+],
+"pl": [
+0.083,
+541
+],
+"pt": [
+0.083,
+541
+],
+"he": [
+0.079,
+541
+],
+"ru": [
+0.079,
+541
+],
+"uk": [
+0.07,
+541
+],
+"th": [
+0.068,
+541
+],
+"bn": [
+0.067,
+540
+],
+"it": [
+0.065,
+541
+],
+"vi": [
+0.063,
+541
+],
+"de": [
+0.061,
+541
+],
+"fr": [
+0.061,
+541
+],
+"ja": [
+0.061,
+541
+],
+"en": [
+0.058,
+120
+],
+"zh_local": [
+0.054,
+537
+],
+"ar_local": [
+0.049,
+536
+],
+"id": [
+0.041,
+121
+],
+"es_local": [
+0.034,
+536
+]
+}

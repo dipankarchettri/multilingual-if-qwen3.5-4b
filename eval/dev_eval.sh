@@ -9,7 +9,7 @@ for M in "$@"; do
   [ "$M" != base ] && LORA=(--lora models/qwen35-4b-mif-$M --lora-rank 16)
   [ -e $OUT/summary.json ] && { echo "skip $M (done)"; continue; }
   .venv-vllm/bin/python eval/generate.py --model Qwen/Qwen3.5-4B --data-dir $DD --out $OUT "${LORA[@]}" \
-      --no-thinking --max-tokens 3072 --gpu-mem 0.35 > $OUT.log 2>&1 \
+      --no-thinking --max-tokens 3072 --gpu-mem ${GPU_MEM:-0.35} > $OUT.log 2>&1 \
     && .venv-tools/bin/python eval/score.py $OUT --data-dir $DD 2>/dev/null | tail -1
   echo "exit $? $M"
 done

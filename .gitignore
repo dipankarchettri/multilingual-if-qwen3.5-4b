@@ -11,6 +11,8 @@ data/pipeline/*.jsonl
 data/train/*.jsonl
 data/train/*.csv
 data/distill/
+data/v6/
+data/v5/templates_translate_raw.jsonl
 
 # raw model responses and logs (large); summaries and comparisons stay tracked
 results/**/*.jsonl

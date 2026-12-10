@@ -14,11 +14,12 @@ step "select"
 .venv-tools/bin/python pipeline/build_v6.py select 2>&1 | grep -v "^ERROR:absl"
 step "upload + launch"
 .venv-tools/bin/python pipeline/launch_v5.py pooled-v6 || { notify-send "v6 launch failed"; exit 1; }
-pipeline/fetch_train.sh pooled-v6
+[ -e models/qwen35-4b-mif-pooled-v6/adapter_config.json ] || pipeline/fetch_train.sh pooled-v6
 [ -e models/qwen35-4b-mif-pooled-v6/adapter_config.json ] || { notify-send "v6 fetch failed"; exit 1; }
 grep -h '"status"\|"best_win_rate"\|exit' results/train-pooled-v6.log || true
 step "dev5 check"
 DD=data/dev5/marco_fmt OUTROOT=results/dev5 eval/dev_eval.sh pooled-v6
+[ -e results/dev5/pooled-v6/summary.json ] || { notify-send "v6 dev eval failed"; echo "dev eval failed"; exit 1; }
 MARCO_DIR=data/dev5/marco_fmt .venv-tools/bin/python eval/compare.py results/dev5/base results/dev5/pooled-v4 \
     results/dev5/pooled-v6 2>/dev/null > results/compare-dev5-v6.md
 MARCO_DIR=data/dev5/marco_fmt .venv-tools/bin/python eval/compare.py results/dev5/pooled-v4 results/dev5/pooled-v6 \

@@ -1,0 +1,29 @@
+{
+ "id": "604c94f0-e7c4-4e7f-871f-1948f2a03453",
+ "dataset_id": "73af301c-b875-4e80-b179-559895788e16",
+ "model": "Qwen/Qwen3.5-4B",
+ "status": "running",
+ "created_at": "2026-12-13T19:41:25.786000Z",
+ "completed_at": null,
+ "iterations_completed": 0.0,
+ "max_iterations": 1.0,
+ "target_win_rate": 0.7,
+ "best_win_rate": null,
+ "training_method": "alignment",
+ "best_hyperparams": null,
+ "column_mapping": {
+  "prompt": "original_prompt",
+  "completion": null,
+  "reasoning_trace": null,
+  "chosen": "chosen",
+  "rejected": "rejected"
+ },
+ "warm_start": {
+  "hf_repo": "dadodido/Qwen3.5-4B-MIF-LoRA",
+  "revision": "576f37fb85fa7f6b5aec971858d99c3b480057a1",
+  "kind": "lora_adapter"
+ },
+ "download_available": false,
+ "error": null,
+ "alignment_dpo_fraction": 1
+}

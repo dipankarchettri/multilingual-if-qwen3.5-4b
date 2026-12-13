@@ -46,14 +46,11 @@ Each of the 12 languages has 806 to 970 rows, and English has 528.
 
 Adaption Visualize drew these charts from a 5,000-row sample of the 11,144 rows. The proportions match the full set; the exact counts are in the table above. The upload is `pipeline/visualize_export.py`.
 
-| | |
-|---|---|
-| ![Rows by language and arm](results/visualize/rows-by-language-arm.png) | ![Rule families](results/visualize/rule-families.png) |
-| Localize and Translate are balanced in every language. | Every rule family is covered. |
-| ![Completion length by language](results/visualize/completion-length.png) | ![v6 answers by rule type](results/visualize/v6-passed-by-rule.png) |
-| No language has stub answers; Japanese and Korean are shorter in characters, as expected for their scripts. | v6 answers kept by rejection sampling, by new rule type. |
-| ![Rows by source](results/visualize/rows-by-source.png) | |
-| Most answers are the model's own samples that passed the checker. | |
+<table>
+<tr><td width="50%" valign="top"><img src="results/visualize/rows-by-language-arm.png" alt="Rows by language and arm" width="100%"><br>Localize and Translate are balanced in every language.</td><td width="50%" valign="top"><img src="results/visualize/rule-families.png" alt="Rule families" width="100%"><br>Every rule family is covered.</td></tr>
+<tr><td width="50%" valign="top"><img src="results/visualize/completion-length.png" alt="Completion length by language" width="100%"><br>No language has stub answers; Japanese and Korean are shorter in characters, as expected for their scripts.</td><td width="50%" valign="top"><img src="results/visualize/v6-passed-by-rule.png" alt="v6 answers by rule type" width="100%"><br>v6 answers kept by rejection sampling, by new rule type.</td></tr>
+<tr><td width="50%" valign="top"><img src="results/visualize/rows-by-source.png" alt="Rows by source" width="100%"><br>Most answers are the model's own samples that passed the checker.</td><td width="50%"></td></tr>
+</table>
 
 Training: AutoScientist SFT, LoRA r16 / alpha 32 on all linear layers, lr 1e-4, batch 8, 3 epochs, chat format.
 

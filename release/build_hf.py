@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "release" / "out"
 MODEL, DATASET = "dadodido/Qwen3.5-4B-MIF-LoRA", "dadodido/mif-verified-multilingual"
+RESPONSES = "dadodido/mif-marco-responses"
+RUNS = {"base": "qwen35-4b-base-g035", "pooled-v4": "qwen35-4b-mif-pooled-v4", "pooled-v6": "qwen35-4b-mif-pooled-v6"}
 GITHUB, GITHUB_URL = "dipankarchettri/multilingual-if-qwen3.5-4b", "https://github.com/dipankarchettri/multilingual-if-qwen3.5-4b"
 ADAPTER = ROOT / "models" / "qwen35-4b-mif-pooled-v6"
 KEEP = ["adapter_model.safetensors", "chat_template.jinja", "tokenizer.json", "tokenizer_config.json",
@@ -100,12 +102,20 @@ def stage():
                 S_AD=f"{src['adaptive_data']:,}")
     (OUT / "dataset" / "README.md").write_text(card)
     print("staged", n, dict(src))
+    r = OUT / "responses"
+    for name, run in RUNS.items():
+        shutil.copytree(ROOT / "results" / run, r / name, ignore=shutil.ignore_patterns("*.txt", "*.md"))
+    (r / "README.md").write_text(fill((ROOT / "release" / "responses_card.md").read_text(), MODEL=MODEL,
+                                      DATASET=DATASET, GITHUB=GITHUB, GITHUB_URL=GITHUB_URL))
 
 
-def upload(public):
+def upload(public, only=()):
     from huggingface_hub import HfApi
     api = HfApi()
-    for repo, kind, folder in ((MODEL, "model", OUT / "model"), (DATASET, "dataset", OUT / "dataset")):
+    for repo, kind, folder in ((MODEL, "model", OUT / "model"), (DATASET, "dataset", OUT / "dataset"),
+                              (RESPONSES, "dataset", OUT / "responses")):
+        if only and repo not in only:
+            continue
         api.create_repo(repo, repo_type=kind, private=not public, exist_ok=True)
         api.upload_folder(repo_id=repo, repo_type=kind, folder_path=folder, commit_message="Release")
         print("uploaded", kind, f"https://huggingface.co/{'datasets/' if kind == 'dataset' else ''}{repo}", flush=True)
@@ -115,4 +125,4 @@ if __name__ == "__main__":
     if sys.argv[1] == "stage":
         stage()
     else:
-        upload("--public" in sys.argv)
+        upload("--public" in sys.argv, [a for a in sys.argv[2:] if "/" in a])

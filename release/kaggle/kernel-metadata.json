@@ -1,0 +1,14 @@
+{
+ "id": "dadodido/multilingual-instruction-following-qwen3-5-4b",
+ "title": "Multilingual instruction following Qwen3.5-4B",
+ "code_file": "mif-qwen35-4b.ipynb",
+ "language": "python",
+ "kernel_type": "notebook",
+ "is_private": true,
+ "enable_gpu": false,
+ "enable_internet": true,
+ "dataset_sources": [],
+ "competition_sources": [],
+ "kernel_sources": [],
+ "model_sources": []
+}

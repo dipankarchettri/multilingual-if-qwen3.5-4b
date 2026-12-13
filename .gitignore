@@ -29,3 +29,5 @@ PLAN.md
 idea-1-multilingual-instruction-following.md
 results/PLAN.gemma.bak.md
 release/out/
+data/intake/*.jsonl
+data/intake/test_gold.json

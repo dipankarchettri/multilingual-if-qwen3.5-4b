@@ -117,7 +117,7 @@ Checker caveats worth knowing:
 pipeline/     data building, Adaptive Data calls, AutoScientist launches
 eval/         vLLM generation (generate.py), scoring (score.py), paired bootstrap (compare.py)
 data/marco/   Marco-Bench-MIF benchmark files (never used for training)
-data/dev*/    private dev sets (Adaptive Data invented + translated)
+data/dev*/    our dev sets (Adaptive Data invented + translated; never used for training)
 results/      summaries and comparisons for every run (raw responses are not committed)
 third_party/  IFEval / Marco multilingual checker (Apache-2.0, unmodified)
 ```

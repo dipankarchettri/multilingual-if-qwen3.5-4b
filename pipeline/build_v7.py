@@ -14,6 +14,9 @@ Pre-registered (2026-12-14, before any v7 result):
   dev gate: Marco eval only if v7 beats pooled-v6 on dev5 (all-primary delta > 0).
   ship v7 instead of v6 only if, on Marco vs pooled-v6: all-29 delta > 0; held-out langs CI upper bound > 0 (not
   significantly worse); English prompt-strict not down by more than 0.02; loop rate not up by more than 0.01.
+  Added 2026-12-14, still before any v7 result (Visualize audit found rule-passing answers that skip the task):
+  also require the share of Marco answers (29 primary files) under 200 characters to be no more than 2 points
+  above pooled-v6's.
   Otherwise pooled-v6 stays released and v7 is reported as a tested result. Hard stop: Dec 15 evening.
 
   .venv-tools/bin/python pipeline/build_v7.py      -> data/train/dpo-v7.{jsonl,csv}

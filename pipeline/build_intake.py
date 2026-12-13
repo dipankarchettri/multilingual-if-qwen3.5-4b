@@ -153,38 +153,59 @@ def english(estimate_only):
     print("english kept", dict(stat))
 
 
-def translate(estimate_only):
+def load_translations(lang):
+    """Translations from every raw file for this language (first call plus retries), keyed by English source."""
+    tr = {}
+    for raw in sorted(D.glob(f"translate_{lang}_raw*.jsonl")):
+        gen = [json.loads(l) for l in open(raw)]
+        orig = {g["translation_join_id"]: (g.get("original_prompt") or g.get("prompt") or "").strip()
+                for g in gen if g.get("target_language_code") == "original"}
+        for g in gen:
+            if g.get("target_language_code", "").split("-")[0].lower() == lang:
+                src = orig.get(g.get("translation_join_id"), "")
+                txt = (g.get("enhanced_prompt") if g.get("enhanced_prompt") not in (None, "None") else
+                       g.get("original_prompt") or "").strip()
+                if src and txt:
+                    tr.setdefault(src, txt)
+    return tr
+
+
+def translate(estimate_only, retries=2):
+    """Translate returned only part of the rows on some calls, so missing rows are re-sent (new key) up to `retries` times."""
     from adaption import Adaption
     from api import with_retry
     rows = [json.loads(l) for l in open(D / "english.jsonl")]
     c, out, stat = None, [], collections.Counter()
     for lang in ("yo", "sw", "kk", "bn"):
         sub = [r for r in rows if r["lang"] == lang]
-        raw = D / f"translate_{lang}_raw.jsonl"
-        if not raw.exists():
+        for attempt in range(retries + 1):
+            raw = D / (f"translate_{lang}_raw.jsonl" if attempt == 0 else f"translate_{lang}_raw_retry{attempt}.jsonl")
+            if raw.exists():
+                continue
+            tr = load_translations(lang)
+            todo = [r for r in sub if r["message_en"].strip() not in tr]
+            if not todo:
+                break
             c = c or Adaption()
-            ds = adapt_upload(c, [r["message_en"] for r in sub], f"mif-intake-en-{lang}", "pair")
+            ds = adapt_upload(c, [r["message_en"] for r in todo], f"mif-intake-en-{lang}-{attempt}", "pair")
             call = lambda **k: c.datasets.translate(ds, sample_rate=1.0, languages=[lang], **k)  # noqa: E731
             est = with_retry(call, estimate=True)
-            print(f"translate {lang}: {len(sub)} rows, estimate {est.estimated_credits_consumed} credits", flush=True)
+            print(f"translate {lang} attempt {attempt}: {len(todo)} rows, estimate {est.estimated_credits_consumed} credits",
+                  flush=True)
             if estimate_only:
-                continue
-            t = with_retry(call, idempotency_key=f"mif-intake-translate-{lang}-v1")
+                break
+            key = f"mif-intake-translate-{lang}-v1" + ("" if attempt == 0 else f"-retry{attempt}")
+            t = with_retry(call, idempotency_key=key)
             print("translate", lang, "->", t.dataset_id, flush=True)
             c.datasets.wait_for_completion(t.dataset_id, timeout=6 * 3600)
             c.datasets.download(t.dataset_id, file_format="jsonl").write_to_file(raw)
-        gen = [json.loads(l) for l in open(raw)]
-        orig = {g["translation_join_id"]: (g.get("original_prompt") or g.get("prompt") or "").strip()
-                for g in gen if g.get("target_language_code") == "original"}
-        tr = {}
-        for g in gen:
-            if g.get("target_language_code", "").split("-")[0].lower() == lang:
-                src = orig.get(g.get("translation_join_id"), "")
-                tr[src] = (g.get("enhanced_prompt") if g.get("enhanced_prompt") not in (None, "None") else
-                           g.get("original_prompt") or "").strip()
+        tr = load_translations(lang)
+        stat[(lang, "translated")] = sum(r["message_en"].strip() in tr for r in sub)
+        stat[(lang, "rows")] = len(sub)
         for r in sub:
             msg = tr.get(r["message_en"].strip(), "")
             ratio = len(msg) / max(1, len(r["message_en"]))
+            # numbers must stay as digits: spelled-out Yoruba numbers were often mistranslated (27 -> 28)
             good = bool(msg) and 0.4 <= ratio <= 3 and numbers_ok(r["record"], msg) and msg != r["message_en"]
             if good and lang in ("yo", "sw"):
                 low = msg.lower()

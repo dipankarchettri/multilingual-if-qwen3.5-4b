@@ -4,16 +4,16 @@ A LoRA fine-tune of [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) th
 
 Built for the HackCulture x Adaption "Adaptive Intelligence Challenge".
 
-## Why it matters
+## Motivation
 
-Small open models are a practical choice for helplines, SMS services and local apps in languages like Swahili and Yoruba. Those deployments depend on exact instructions being followed: answer in English for the form, stay under the SMS length, give exactly 3 bullet points, no commas for the CSV import. In those languages, base Qwen3.5-4B follows every instruction in a request a third of the time or less. Users who write in English never see this gap.
+Language-model services in Swahili and Yoruba, such as SMS health and farm-advice services (see [CASE_STUDIES.md](CASE_STUDIES.md)), need output in a specified language, length and format. On Marco-Bench-MIF, base Qwen3.5-4B follows every instruction in a request for 36.8% of Swahili prompts and 26.6% of Yoruba prompts, against 81.9% in English.
 
 | On Marco-Bench-MIF | Qwen3.5-4B | This adapter |
 |---|---|---|
-| Swahili requests where every instruction is followed | 36.8% | **45.5%** |
-| Yoruba requests where every instruction is followed | 26.6% | **35.3%** |
-| Yoruba requests that ask for a specific answer language (mostly "answer in English") and get it | 36.7% | **69.2%** |
-| Yoruba answers that run on to the length limit | 25.3% | **17.4%** |
+| Swahili requests where every instruction is followed | 36.8% | 45.5% |
+| Yoruba requests where every instruction is followed | 26.6% | 35.3% |
+| Yoruba requests that ask for a specific answer language (mostly "answer in English") and get it | 36.7% | 69.2% |
+| Yoruba answers that run on to the length limit | 25.3% | 17.4% |
 
 A Swahili request (Marco-Bench-MIF, key 3617):
 
@@ -26,7 +26,7 @@ A Swahili request (Marco-Bench-MIF, key 3617):
 
 **Deployment context:** [CASE_STUDIES.md](CASE_STUDIES.md) relates the measured changes to published Swahili, Yoruba and Kazakh language-model services, the three training languages with the lowest base scores. It covers what changed, what did not, and which uses the results do and do not support.
 
-The method needs no human labels: any rule a program can check can be added this way, in any language Adaptive Data can localize or translate into.
+The method needs no human labels. Any rule a program can check can be added the same way, in any language Adaptive Data can localize or translate into.
 
 ## Results
 

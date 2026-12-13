@@ -5,7 +5,7 @@ This document relates the measured changes to the needs of existing language-mod
 - the output requirements those deployments describe;
 - what the evaluation shows changing, and what it shows not changing.
 
-Model numbers compare base Qwen3.5-4B with the pooled-v6 adapter on Marco-Bench-MIF (541 prompts per language), under identical greedy decoding. Per-rule figures rest on 17 to 120 prompts each, so differences under about 10 points are within noise. Per-language totals use all 541 prompts. Deployment facts are as reported by the cited sources and were not independently verified.
+Model numbers compare base Qwen3.5-4B with the released adapter (v7: supervised fine-tuning, then DPO) on Marco-Bench-MIF (541 prompts per language), under identical greedy decoding. Per-rule figures rest on 17 to 120 prompts each, so differences under about 10 points are within noise. Per-language totals use all 541 prompts. Deployment facts are as reported by the cited sources and were not independently verified.
 
 ## Benchmark rules and service requirements
 
@@ -33,21 +33,21 @@ Marco-Bench-MIF checks rules that a program can verify. Several rule families co
 
 | Measure | Base | Adapter |
 |---|---|---|
-| Requests with every rule followed | 36.8% | 45.5% |
-| Rules followed (instruction level) | 66.9% | 72.1% |
-| No commas (n=66) | 27% | 53% |
-| Exact quotation wrapping (n=41) | 0% | 49% |
-| Capitals or lowercase on request (n=67) | 54% | 78% |
-| Word limits (n=53) | 75% | 70% |
-| Sentence limits (n=52) | 67% | 56% |
-| Fixed closing phrase (n=26) | 65% | 54% |
-| Numbered bullets with the requested count (n=31) | 32% | 26% |
-| Answers reaching the length limit | 22.4% | 20.0% |
-| Looping answers | 9.2% | 9.4% |
+| Requests with every rule followed | 36.8% | 54.5% |
+| Rules followed (instruction level) | 66.9% | 76.9% |
+| No commas (n=66) | 27% | 61% |
+| Exact quotation wrapping (n=41) | 0% | 63% |
+| Capitals or lowercase on request (n=67) | 54% | 82% |
+| Fixed closing phrase (n=26) | 65% | 77% |
+| Word limits (n=53) | 75% | 74% |
+| Sentence limits (n=52) | 67% | 63% |
+| Numbered bullets with the requested count (n=31) | 32% | 29% |
+| Answers reaching the length limit | 22.4% | 16.8% |
+| Looping answers | 9.2% | 7.0% |
 
 Example (key 2239): asked to restate *"Nimetupa chuki yangu katika moto uwakao"* ("I have thrown my hatred into the burning fire") inside double quotes, the base model output a quote mark followed by repeated 🔥 emoji until the token limit. The adapter output the sentence in quotes.
 
-**Reading.** Format rules such as punctuation, quotation and letter case improved. Length, closing-phrase and bullet-count rules did not; the measured changes are downward but within noise. For SMS use, length limits and required closing text would still need to be enforced outside the model. The checks measure rule compliance only, not medical or agronomic correctness.
+**Reading.** Format rules such as punctuation, quotation, letter case and closing phrases improved, and runaway answers fell. Word, sentence and bullet-count limits did not change beyond noise. For SMS use, length limits would still need to be enforced outside the model. The checks measure rule compliance only, not medical or agronomic correctness.
 
 ## 2. Yoruba
 
@@ -63,20 +63,20 @@ Example (key 2239): asked to restate *"Nimetupa chuki yangu katika moto uwakao"*
 
 | Measure | Base | Adapter |
 |---|---|---|
-| Requests with every rule followed | 26.6% | 35.3% |
-| Rules followed (instruction level) | 40.5% | 53.0% |
-| Answer in the requested language (n=120; mostly "answer in English") | 36.7% | 69.2% |
-| English capitals when asked (n=25) | 0% | 64% |
-| English lowercase when asked (n=42) | 5% | 48% |
+| Requests with every rule followed | 26.6% | 43.3% |
+| Rules followed (instruction level) | 40.5% | 59.1% |
+| Answer in the requested language (n=120; mostly "answer in English") | 36.7% | 74.2% |
+| English capitals when asked (n=25) | 0% | 80% |
+| English lowercase when asked (n=42) | 5% | 67% |
 | Numbered bullets with the requested count (n=31) | 26% | 42% |
-| Word limits (n=52) | 56% | 54% |
-| Fixed closing phrase (n=26) | 27% | 31% |
-| Answers reaching the length limit | 25.3% | 17.4% |
-| Looping answers | 9.6% | 7.8% |
+| Fixed closing phrase (n=26) | 27% | 46% |
+| Word limits (n=52) | 56% | 63% |
+| Answers reaching the length limit | 25.3% | 15.7% |
+| Looping answers | 9.6% | 6.8% |
 
-**Example of the main limitation (key 1967).** The request asks for ideas for using proverbs and traditional songs for community development, in English, lowercase, in under 20 sentences. The base model answered at length in Yoruba, repeating points. The adapter answered in one English lowercase sentence: *"use local language and traditional music to build community identity and attract tourism."* That answer complies with every rule but has little content. The training-data audit found the same pattern of rule-compliant answers with thin substance.
+**Example of the main limitation (key 1967).** The request asks for ideas for using proverbs and traditional songs for community development, in English, lowercase, in under 20 sentences. The base model answered at length in Yoruba, repeating points. The first-stage adapter (v6) answered in one English lowercase sentence, *"use local language and traditional music to build community identity and attract tourism."*: compliant, but with little content. The released adapter (v7) gives several relevant points in English lowercase, for example *"engage elders and cultural leaders to validate the relevance of the project"*. The training-data audit still found rule-compliant answers with thin substance in the training data, so content needs checking.
 
-**Reading.** Language and format compliance improved substantially, and runaway answers became less frequent. Content quality is limited by the base model's knowledge of Yoruba, which rule-following training does not add. The better-supported use is turning a Yoruba request into a structured record or summary for a person to act on, rather than giving advice without review. See [Structured intake](#structured-intake-follow-up) below.
+**Reading.** Language and format compliance improved substantially, and runaway answers became less frequent. Content quality is still limited by the base model's knowledge of Yoruba, which rule-following training does not add. The better-supported use is turning a Yoruba request into a structured record or summary for a person to act on, rather than giving advice without review. See [Structured intake](#structured-intake-follow-up) below.
 
 ## 3. Kazakh
 
@@ -91,27 +91,28 @@ Example (key 2239): asked to restate *"Nimetupa chuki yangu katika moto uwakao"*
 
 | Measure | Base | Adapter |
 |---|---|---|
-| Requests with every rule followed | 47.5% | 50.6% |
-| Rules followed (instruction level) | 63.0% | 68.5% |
-| Exact quotation wrapping (n=41) | 22% | 59% |
-| Sentence limits (n=52) | 50% | 60% |
+| Requests with every rule followed | 47.5% | 56.4% |
+| Rules followed (instruction level) | 63.0% | 72.3% |
+| Exact quotation wrapping (n=41) | 22% | 68% |
+| Sentence limits (n=52) | 50% | 69% |
+| No commas (n=66) | 61% | 89% |
 | Required postscript (n=26) | 81% | 96% |
 | Valid JSON when asked (n=17) | 76% | 82% |
-| Answer in the requested language (n=121) | 76% | 81% |
-| Answers reaching the length limit | 7.9% | 7.6% |
+| Answer in the requested language (n=121) | 76% | 80% |
+| Answers reaching the length limit | 7.9% | 6.7% |
 
-**Reading.** Gains are smaller than for Swahili and Yoruba. The adapter is 85 MB on a 4B open model and was evaluated on one GPU in about 17 GB of memory. The data pipeline needs a rule checker and Adaptive Data, not human labels, so it could also be applied to an in-country Kazakh model.
+**Reading.** Gains are smaller than for Swahili and Yoruba in relative terms. The adapter is 85 MB on a 4B open model and was evaluated on one GPU in about 17 GB of memory. The data pipeline needs a rule checker and Adaptive Data, not human labels, so it could also be applied to an in-country Kazakh model.
 
 ## Summary
 
 | Use | Assessment | Basis |
 |---|---|---|
-| Drafting Swahili or Yoruba text with format requirements (quotation, case, punctuation, bullets) | Usable with review | Improved on these rules; fewer runaway answers in Yoruba |
-| Yoruba request to English record | Usable with review | Requested-language compliance 37% to 69% |
+| Drafting Swahili or Yoruba text with format requirements (quotation, case, punctuation, closing phrase) | Usable with review | Improved on these rules; fewer runaway answers |
+| Yoruba request to English record | Usable with review | Requested-language compliance 37% to 74% |
 | Structured output (JSON) in Kazakh | Usable with validation | Small improvement; JSON should be validated in code |
-| SMS length limits, required closing text | Enforce outside the model | No improvement in Swahili or Yoruba |
+| SMS length limits | Enforce outside the model | Word and sentence limits unchanged in Swahili; modest in Yoruba |
 | Health or farm advice without review | Not supported | Rule compliance does not measure correctness; content can be thin |
-| Bengali | Known regression | Answers reaching the length limit rose from 9% to 24% |
+| Bengali | Known regression | Looping answers rose from 4.8% to 15.9% |
 
 ## Structured intake (follow-up)
 
@@ -124,4 +125,4 @@ Because the Yoruba limitation is knowledge rather than compliance, a follow-up a
 - Nigeria / Yoruba: [Africa.com on AGROSYNC](https://africa.com/agriculture/nigerian-farmers-can-now-talk-to-their-crop-advisor-in-yoruba), [GSMA on Crop2Cash](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/ensuring-food-security-by-solving-the-agricultural-information-gap/), [AgbeTalk (Devpost)](https://devpost.com/software/agbetalk), [arXiv 2502.17364](https://arxiv.org/abs/2502.17364)
 - Kazakhstan: [gov.kz on eGov GPT](https://www.gov.kz/memleket/entities/mfa-geneva/press/news/details/1283525?lang=ru), [Sherkala-Chat, arXiv 2503.01493](https://arxiv.org/html/2503.01493v2), [ISSAI KAZ-LLM](https://issai.nu.edu.kz/kazllm/)
 
-Model numbers: `results/qwen35-4b-base-g035` and `results/qwen35-4b-mif-pooled-v6` in this repository.
+Model numbers: `results/qwen35-4b-base-g035` and `results/qwen35-4b-mif-dpo-v7` in this repository (v6 numbers: `results/qwen35-4b-mif-pooled-v6`).

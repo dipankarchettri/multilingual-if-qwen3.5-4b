@@ -16,7 +16,8 @@ restart_ocr() {
   [ "$OCR_STOPPED" = 1 ] || return 0
   step "kannada-ocr start"; kannada-ocr start
   for i in $(seq 1 60); do
-    if kannada-ocr status 2>&1 | grep -q "server on port 8100: answering" && kannada-ocr status 2>&1 | grep -q "^corpus: running"; then
+    S=$(kannada-ocr status 2>&1)  # capture first: grep -q on a pipe + pipefail reports failure on SIGPIPE
+    if grep -q "server on port 8100: answering" <<< "$S" && grep -q "^corpus: running" <<< "$S"; then
       step "OCR verified running"; kannada-ocr status 2>&1 | head -6; notify-send "kannada-ocr restarted and verified running"
       OCR_STOPPED=0; return 0
     fi
@@ -36,7 +37,7 @@ grep -h '"status"\|"best_win_rate"' results/train-intake-v1.log || true
 
 step "wait until no other GPU job of ours runs, then pause OCR"
 while pgrep -f "run_v7_gpu.sh|eval/generate.py" > /dev/null; do sleep 60; done
-if kannada-ocr status 2>&1 | grep -q "^vllm: running"; then kannada-ocr stop; OCR_STOPPED=1; fi
+S=$(kannada-ocr status 2>&1); if grep -q "^vllm: running" <<< "$S"; then kannada-ocr stop; OCR_STOPPED=1; fi
 for i in $(seq 1 30); do
   FREE=$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1); [ "$FREE" -ge 18000 ] && break; sleep 10
 done

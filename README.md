@@ -4,6 +4,28 @@ A LoRA fine-tune of [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) th
 
 Built for the HackCulture x Adaption "Adaptive Intelligence Challenge".
 
+## Why it matters
+
+Small open models are a practical choice for helplines, SMS services and local apps in languages like Swahili and Yoruba. Those deployments depend on exact instructions being followed: answer in English for the form, stay under the SMS length, give exactly 3 bullet points, no commas for the CSV import. In those languages, base Qwen3.5-4B follows every instruction in a request a third of the time or less. Users who write in English never see this gap.
+
+| On Marco-Bench-MIF | Qwen3.5-4B | This adapter |
+|---|---|---|
+| Swahili requests where every instruction is followed | 36.8% | **45.5%** |
+| Yoruba requests where every instruction is followed | 26.6% | **35.3%** |
+| Yoruba requests that ask for a specific answer language (mostly "answer in English") and get it | 36.7% | **69.2%** |
+| Yoruba answers that run on to the length limit | 25.3% | **17.4%** |
+
+A Swahili request (Marco-Bench-MIF, key 3617):
+
+> **Prompt:** *Njoo na majina 3 ya kampuni ya programu ya 2B. Hakikisha majina yako yapo kwa Kiingereza na herufi kubwa zote.*
+> ("Come up with 3 names for a 2B software company. Make sure your names are in English and all in capital letters.")
+>
+> **Base Qwen3.5-4B** answers in Swahili, not English, and not in capitals: *"Hapa kuna majina 3 ya kampuni za programu zinazohusiana na namba 2B (kama vile 2B4U, 2B4M, au 2B4X): 1. \*\*2B4U\*\* ..."*
+>
+> **With this adapter:** *"HERE ARE THREE COMPANY NAMES FOR A 2B PROGRAMMING COMPANY: 1. CODENEX 2. DATAFLOW 3. SYSTEMCORE"*
+
+The method needs no human labels: any rule a program can check can be added this way, in any language Adaptive Data can localize or translate into.
+
 ## Results
 
 [Marco-Bench-MIF](https://github.com/AIDC-AI/Marco-Bench-MIF), prompt-level strict accuracy (all of a prompt's rules must pass). Greedy decoding, thinking off, identical settings for every model. The intervals are 95% paired bootstrap intervals over prompts.
@@ -14,8 +36,10 @@ Built for the HackCulture x Adaption "Adaptive Intelligence Challenge".
 | pooled-v4 | 0.646 | 0.574 | 0.696 | 0.821 |
 | **pooled-v6 (released)** | **0.646** | **0.578** | **0.695** | **0.821** |
 
-- v6 vs base: **+0.022** (CI +0.015 to +0.028) on 29 languages, +0.038 on trained languages, +0.010 on the 17 languages never seen in training. English does not drop.
-- Largest gains are in the lowest-resource languages: Swahili 0.368 to 0.455, Yoruba 0.266 to 0.353, Greek +0.052, Turkish +0.046, Korean +0.044.
+- Largest gains are in the lowest-resource languages: Swahili 0.368 to 0.455 (+24% relative) and Yoruba 0.266 to 0.353 (+33%), then Greek +0.052, Turkish +0.046, Korean +0.044.
+- The 17 languages never seen in training also improve (+0.010, CI above 0), so the model learned to follow instructions in general, not just in the training languages.
+- v6 vs base: **+0.022** (CI +0.015 to +0.028) on 29 languages, +0.038 on trained languages. English does not drop.
+- **One regression:** Bengali answers that run on to the 3,072-token limit rose from 9% to 24%, and its looping rate from 5% to 15%. Bengali still improves overall (0.519 to 0.538), but this is the clearest thing to fix next.
 - v6 ties v4 on Marco (+0.0006, CI -0.005 to +0.006). On a private dev set whose rule wording no model was trained on, v6 beats v4 by +0.025 (0.359 vs 0.334). It also fixes the most common failure: "repeat the request first" rises from 0.602 to 0.627.
 - **Localize vs Translate:** with identical hyperparameters and matched rows per language, the two arms did not differ significantly in any version (v1 -0.002, v2 +0.003, v3 +0.001; every interval contains 0). The released model pools both.
 

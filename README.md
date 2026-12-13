@@ -42,6 +42,19 @@ The released training set, pooled-v6, has 11,144 rows:
 
 Each of the 12 languages has 806 to 970 rows, and English has 528.
 
+### The dataset in Adaption Visualize
+
+Adaption Visualize drew these charts from a 5,000-row sample of the 11,144 rows. The proportions match the full set; the exact counts are in the table above. The upload is `pipeline/visualize_export.py`.
+
+| | |
+|---|---|
+| ![Rows by language and arm](results/visualize/rows-by-language-arm.png) | ![Rule families](results/visualize/rule-families.png) |
+| Localize and Translate are balanced in every language. | Every rule family is covered. |
+| ![Completion length by language](results/visualize/completion-length.png) | ![v6 answers by rule type](results/visualize/v6-passed-by-rule.png) |
+| No language has stub answers; Japanese and Korean are shorter in characters, as expected for their scripts. | v6 answers kept by rejection sampling, by new rule type. |
+| ![Rows by source](results/visualize/rows-by-source.png) | |
+| Most answers are the model's own samples that passed the checker. | |
+
 Training: AutoScientist SFT, LoRA r16 / alpha 32 on all linear layers, lr 1e-4, batch 8, 3 epochs, chat format.
 
 ## Decisions and negative results

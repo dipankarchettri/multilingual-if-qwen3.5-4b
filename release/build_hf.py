@@ -72,6 +72,7 @@ def clean(r, keep_source):
     if keep_source:
         out["source"] = r["source"]
         out["v6_type"] = r.get("v6_type") or ""
+        out["short_answer"] = len(r["completion"]) < 200  # Visualize audit: some short answers pass the rules but skip the task
     return out
 
 

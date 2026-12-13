@@ -43,6 +43,7 @@ Languages: Swahili, Yoruba, Kazakh, Bengali, Urdu, Korean, Japanese, Polish, Tur
 | `kwargs` | JSON string: one parameter dict per rule, in the same order, as the IFEval checker expects |
 | `source` | Where the answer came from (`default` config only), see below |
 | `v6_type` | For v6 rows, the new rule type the row teaches |
+| `short_answer` | `true` if the answer is under 200 characters. Some of these satisfy the rules but skip the task (see Known limits); filter them out if that matters for your use |
 
 `source` in the `default` config:
 
@@ -63,6 +64,7 @@ Languages: Swahili, Yoruba, Kazakh, Bengali, Urdu, Korean, Japanese, Polish, Tur
 
 ## Known limits
 
+- **Some answers satisfy the rules but skip the task.** An audit with Adaption Visualize found this. Of the 15 shortest answers, 7 meet every formatting rule but don't do what the prompt asks. For example, a Swahili request for a wedding speech in English capitals with a P.S. got *"P.S. THIS IS A TEST MESSAGE TO VERIFY THE SYSTEM CAPABILITIES AND RESPONSE FORMAT."* Short answers make rules easier to meet (fewer commas, fewer letters to count, fewer words to capitalize). So rejection sampling favours them, and more so under harder rules: 6.1 to 6.3% of model-sampled v3 and v6 answers are under 200 characters, against 3.3% of base samples and 2.6% of Adaptive Data answers. Across all 11,144 rows, 499 (4.5%) are under 200 characters and are flagged `short_answer`; not all of them skip the task. The rule checker measures compliance, not helpfulness.
 - Rules are checked mechanically; fluency and factual quality are not verified.
 - Japanese has the fewest rows (lowest re-check yield after translation).
 - `letter_frequency` rules exist only for Latin-script answers, since the checker's letter count is unreliable for other scripts.

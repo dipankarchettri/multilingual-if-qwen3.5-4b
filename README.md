@@ -40,7 +40,7 @@ The method needs no human labels: any rule a program can check can be added this
 - The 17 languages never seen in training also improve (+0.010, CI above 0), so the model learned to follow instructions in general, not just in the training languages.
 - v6 vs base: **+0.022** (CI +0.015 to +0.028) on 29 languages, +0.038 on trained languages. English does not drop.
 - **One regression:** Bengali answers that run on to the 3,072-token limit rose from 9% to 24%, and its looping rate from 5% to 15%. Bengali still improves overall (0.519 to 0.538), but this is the clearest thing to fix next.
-- v6 ties v4 on Marco (+0.0006, CI -0.005 to +0.006). On a private dev set whose rule wording no model was trained on, v6 beats v4 by +0.025 (0.359 vs 0.334). It also fixes the most common failure: "repeat the request first" rises from 0.602 to 0.627.
+- v6 ties v4 on Marco (+0.0006, CI -0.005 to +0.006). On our dev set (`data/dev5/`), whose rule wording no model was trained on, v6 beats v4 by +0.025 (0.359 vs 0.334). It also fixes the most common failure: "repeat the request first" rises from 0.602 to 0.627.
 - **Localize vs Translate:** with identical hyperparameters and matched rows per language, the two arms did not differ significantly in any version (v1 -0.002, v2 +0.003, v3 +0.001; every interval contains 0). The released model pools both.
 
 Full per-language tables are in `results/compare-v6.md` and `results/compare-all.md`. Per-rule pass rates are in `results/qwen35-4b-mif-pooled-v6/failures_by_instruction.txt`.
@@ -76,11 +76,31 @@ Adaption Visualize drew these charts from a 5,000-row sample of the 11,144 rows.
 <tr><td width="50%" valign="top"><img src="results/visualize/rows-by-source.png" alt="Rows by source" width="100%"><br>Most answers are the model's own samples that passed the checker.</td><td width="50%"></td></tr>
 </table>
 
+### What the Visualize audit found: answers that satisfy the rules but skip the task
+
+We asked Visualize to compare answer length by source and to judge the 15 shortest answers. **7 of the 15 meet every formatting rule but don't do what the prompt asks.** For example, a Swahili request for a wedding speech in English capitals with a P.S. was answered with *"P.S. THIS IS A TEST MESSAGE TO VERIFY THE SYSTEM CAPABILITIES AND RESPONSE FORMAT."* That passes every check.
+
+The cause is the method. Rejection sampling keeps whatever passes the checker, and short answers pass more easily: fewer commas to avoid, fewer letters to count, fewer words to capitalize. The harder the rules, the stronger the pull. We confirmed it on the full 11,144 rows:
+
+| Answer source | Under 200 characters |
+|---|---|
+| Adaptive Data answers | 2.6% |
+| Base-model samples | 3.3% |
+| v3-model samples (hard prompts) | 6.1% |
+| v6 samples (new rule types) | 6.3% |
+
+What we did:
+1. The released dataset flags all 499 such rows (4.5%) with `short_answer`, so users can drop them.
+2. The dataset card documents the issue.
+3. The fix for the next version is a helpfulness check next to the rule checker before an answer is kept.
+
+This is a limit of every rule-only verifier, Marco-Bench-MIF included: the benchmark would score that "TEST MESSAGE" answer as correct.
+
 Training: AutoScientist SFT, LoRA r16 / alpha 32 on all linear layers, lr 1e-4, batch 8, 3 epochs, chat format.
 
 ## Decisions and negative results
 
-Each version's ship rule was written down before its result was seen. Models were chosen on private dev sets, and Marco was used only for the final check.
+Each version's ship rule was written down before its result was seen. Models were chosen on our own dev sets (`data/dev/`, `data/dev5/`, never trained on), and Marco was used only for the final check.
 
 - **v1/v2:** training on Adaptive Data answers alone made Marco **worse** (v1 -0.048). Looping answers roughly tripled (3.0% of answers at base, 9.1% after v1).
 - **v3:** rejection sampling the model's own passing answers fixed this (+0.020).

@@ -10,7 +10,7 @@ datasets: [{DATASET}]
 
 # Qwen3.5-4B-MIF-LoRA
 
-A LoRA adapter for [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B). It makes the model follow verifiable instructions more reliably in many languages, such as "answer in 3 paragraphs", "do not use commas", "include the word X at least twice" or "repeat the request first". The adapter was trained with Adaption AutoScientist on data built with Adaption Adaptive Data, and every training answer was checked by the benchmark's rule checker.
+A LoRA adapter for [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B). It makes the model follow verifiable instructions more reliably in many languages, such as "answer in 3 paragraphs", "do not use commas", "include the word X at least twice" or "repeat the request first". It was trained with Adaption AutoScientist in two stages, supervised fine-tuning and then preference optimisation (DPO), on data built with Adaption Adaptive Data. Every training answer was checked by the benchmark's rule checker.
 
 Code, pipeline and every evaluation: [{GITHUB}]({GITHUB_URL}). Training data: [{DATASET}](https://huggingface.co/datasets/{DATASET}).
 
@@ -25,7 +25,7 @@ Prompt-level strict accuracy (all of a prompt's rules must pass) on [Marco-Bench
 | 17 languages never seen in training | {B_HO} | **{V_HO}** | {D_HO} |
 | English | {B_EN} | **{V_EN}** | {D_EN} |
 
-The gains are largest where the base model is weakest: Swahili, Yoruba, Greek, Turkish and Korean. It also improves on languages it never saw in training, such as Malay, German, Hungarian and Nepali.
+The largest changes are in the languages where the base model scores lowest: Swahili, Yoruba and Kazakh. Languages not seen in training also improve.
 
 <details><summary>Per language</summary>
 
@@ -54,21 +54,32 @@ print(out[0].outputs[0].text)
 
 ## Training
 
-- **Data:** 11,144 rows in 12 languages plus English. Every answer passed all of its rules under the Marco/IFEval checker, stopped cleanly, did not loop and was in the right language. See the [dataset card](https://huggingface.co/datasets/{DATASET}).
-  1. Adaptive Data invented the tasks and wrote the English answers.
-  2. Adaptive Data Localize and Translate carried the tasks into 12 languages.
-  3. Most answers are the model's own samples that passed the checker (rejection sampling).
-  4. 2,694 answers teach rule types the earlier versions never saw. Each rule was set so that the model's previous answer failed it.
-- **Method:** AutoScientist SFT, LoRA r=16, alpha=32, all linear layers of the language model, learning rate 1e-4, batch size 8, 3 epochs, chat format, thinking off.
-- **Decontamination:** training tasks share no 8-word sequence with any Marco-Bench-MIF prompt.
+Two stages, both on AutoScientist, with LoRA r=16, alpha=32, on all linear layers of the language model, chat format and thinking off:
+
+1. **Supervised fine-tuning (v6)** on 11,144 rows in 12 languages plus English: learning rate 1e-4, batch size 8, 3 epochs. Every answer passed all of its rules under the Marco/IFEval checker, stopped cleanly, did not loop and was in the right language.
+   - Adaptive Data invented the tasks and wrote the English answers.
+   - Adaptive Data Localize and Translate carried them into 12 languages.
+   - Most answers are the model's own samples that passed the checker (rejection sampling).
+   - 2,694 answers cover rule types that earlier versions had not seen.
+2. **Preference optimisation (v7)**, warm-started from the v6 adapter, on 19,953 pairs from 5,914 prompts. Each pair is a passing and a failing answer to the same prompt; the failing answer broke a rule, ran too long, looped or used the wrong language. Platform-derived settings: learning rate 1e-5, 1 epoch.
+
+Both datasets are in [{DATASET}](https://huggingface.co/datasets/{DATASET}) (`default` and `dpo` configs). Training tasks share no 8-word sequence with any Marco-Bench-MIF prompt. Versions were selected on separate dev sets. Each version's release rule was fixed before its Marco result; see the GitHub repository.
 
 ## Limitations
 
 - The checks measure whether the rules were followed, not fluency or factual quality.
-- The 12 trained languages remain below the 17 unseen ones in absolute terms (0.578 vs 0.695), because the low-resource languages start far lower.
+- The 12 trained languages remain below the 17 unseen ones in absolute terms ({V_TR} vs {V_HO}), because several of them start far lower.
 - Marco's `letter_frequency` check replaces non a-z letters with random ASCII letters, so it is noise for non-Latin scripts.
-- About 3% of answers still loop until the token limit, the same rate as the base model.
+- 2.8% of answers loop until the token limit (base: 3.0%). Bengali is an exception at 15.9% (base: 4.8%).
+- "First word of paragraph n" rules dropped from 0.706 (v6) to 0.611 in v7.
 - AutoScientist recorded the base as `togethercomputer/Qwen3.5-4B`, which is not public. This release sets it to `Qwen/Qwen3.5-4B`, and every evaluation above used that model with this adapter.
+
+## Versions
+
+| Version | Marco-Bench-MIF, 29 languages | Notes |
+|---|---|---|
+| v6 (Hub tag `v6`) | 0.646 | SFT only |
+| v7 (current `main`) | {V_ALL} | SFT + DPO |
 
 ## License and attribution
 

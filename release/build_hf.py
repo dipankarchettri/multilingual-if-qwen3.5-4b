@@ -1,4 +1,4 @@
-"""Stage and upload the Hugging Face release: the v6 adapter (model repo) and the training data (dataset repo).
+"""Stage and upload the Hugging Face release: the released adapter (v7) (model repo) and the training data (dataset repo).
 
   .venv-vllm/bin/python release/build_hf.py stage            -> release/out/{model,dataset}
   .venv-vllm/bin/python release/build_hf.py upload [--public] -> private repos unless --public
@@ -15,9 +15,11 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "release" / "out"
 MODEL, DATASET = "dadodido/Qwen3.5-4B-MIF-LoRA", "dadodido/mif-verified-multilingual"
 RESPONSES = "dadodido/mif-marco-responses"
-RUNS = {"base": "qwen35-4b-base-g035", "pooled-v4": "qwen35-4b-mif-pooled-v4", "pooled-v6": "qwen35-4b-mif-pooled-v6"}
+RUNS = {"base": "qwen35-4b-base-g035", "pooled-v4": "qwen35-4b-mif-pooled-v4", "pooled-v6": "qwen35-4b-mif-pooled-v6",
+        "dpo-v7": "qwen35-4b-mif-dpo-v7"}
+REL, REL_RUN, REL_CMP = "dpo-v7", "qwen35-4b-mif-dpo-v7", "compare-v7.md"  # released adapter and its Marco comparison
 GITHUB, GITHUB_URL = "dipankarchettri/multilingual-if-qwen3.5-4b", "https://github.com/dipankarchettri/multilingual-if-qwen3.5-4b"
-ADAPTER = ROOT / "models" / "qwen35-4b-mif-pooled-v6"
+ADAPTER = ROOT / "models" / REL_RUN
 KEEP = ["adapter_model.safetensors", "chat_template.jinja", "tokenizer.json", "tokenizer_config.json",
         "special_tokens_map.json", "trainer_state.json"]
 TRAINED = {"sw", "yo_local", "kk", "bn", "ur", "ko", "ja", "pl", "tr", "el", "uk", "ar_local"}
@@ -36,20 +38,20 @@ def fill(text, **kv):
 
 
 def model_card():
-    """All Marco numbers come from results/compare-v6.md (eval/compare.py, the same scoring as the README)."""
-    md = (ROOT / "results" / "compare-v6.md").read_text().splitlines()
+    """All Marco numbers come from results/<REL_CMP> (eval/compare.py, the same scoring as the README)."""
+    md = (ROOT / "results" / REL_CMP).read_text().splitlines()
     per = {}
     for l in md:
         c = [x.strip() for x in l.strip("|").split("|")]
         if len(c) > 6 and c[0] not in ("file", "---"):
-            per[c[0]] = (float(c[2]), float(c[5]))  # base, pooled-v6
+            per[c[0]] = (float(c[2]), float(c[5]))  # base, released (last column pair)
     def agg(tag):
-        l = next(x for x in md if x.startswith(f"**{tag}**") and "pooled-v6 " in x)
+        l = next(x for x in md if x.startswith(f"**{tag}**") and f"{REL} " in x)
         base = float(l.split("base ")[1].split(";")[0])
-        v6 = l.split("pooled-v6 ")[1]
+        v6 = l.split(f"{REL} ")[1]
         return base, float(v6.split(" ")[0]), v6.split("delta ")[1].split(",")[0], v6.split("95% CI ")[1].split(")")[0]
     a, t, h = agg("all primary"), agg("trained langs"), agg("held-out langs")
-    b, v = summ("qwen35-4b-base-g035"), summ("qwen35-4b-mif-pooled-v6")
+    b, v = summ("qwen35-4b-base-g035"), summ(REL_RUN)
     be, ve = b["per_file"]["en"]["prompt_strict"], v["per_file"]["en"]["prompt_strict"]
     rows = ["| Language file | Trained | Base | Adapter | Change |", "|---|---|---|---|---|"]
     for f, (x, y) in sorted(per.items(), key=lambda kv: kv[1][1] - kv[1][0], reverse=True):
@@ -89,6 +91,12 @@ def stage():
     (m / "adapter_config.json").write_text(json.dumps(cfg, indent=2))
     (m / "README.md").write_text(model_card())
     n, src = {}, collections.Counter()
+    with open(ds / "dpo.jsonl", "w") as f:  # stage 2 (v7) preference pairs
+        for l in open(ROOT / "data" / "train" / "dpo-v7.jsonl"):
+            x = json.loads(l)
+            f.write(json.dumps({k: x[k] for k in ("lang", "source", "rejected_reason", "prompt", "chosen", "rejected")},
+                               ensure_ascii=False) + "\n")
+    n_dpo = sum(1 for _ in open(ds / "dpo.jsonl"))
     for name, path, keep in (("train", "pooled-v6", True), ("localize", "localize", False), ("translate", "translate", False)):
         rows = [clean(json.loads(l), keep) for l in open(ROOT / "data" / "train" / f"{path}.jsonl")]
         n[name] = len(rows)
@@ -100,7 +108,7 @@ def stage():
     card = fill((ROOT / "release" / "dataset_card.md").read_text(), MODEL=MODEL, GITHUB=GITHUB, GITHUB_URL=GITHUB_URL,
                 N_TRAIN=f"{n['train']:,}", N_LOC=f"{n['localize']:,}", N_TRA=f"{n['translate']:,}",
                 S_BASE=f"{src['base']:,}", S_V6=f"{src['v6_v4_sample']:,}", S_V3=f"{src['v3']:,}",
-                S_AD=f"{src['adaptive_data']:,}")
+                S_AD=f"{src['adaptive_data']:,}", N_DPO=f"{n_dpo:,}")
     (OUT / "dataset" / "README.md").write_text(card)
     print("staged", n, dict(src))
     r = OUT / "responses"

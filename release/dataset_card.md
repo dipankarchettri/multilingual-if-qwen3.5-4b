@@ -12,6 +12,8 @@ configs:
     data_files: [{split: train, path: data/localize.jsonl}]
   - config_name: translate
     data_files: [{split: train, path: data/translate.jsonl}]
+  - config_name: dpo
+    data_files: [{split: train, path: data/dpo.jsonl}]
 ---
 
 # Verified multilingual instruction following
@@ -24,7 +26,8 @@ Languages: Swahili, Yoruba, Kazakh, Bengali, Urdu, Korean, Japanese, Polish, Tur
 
 | Config | Rows | What it is |
 |---|---|---|
-| `default` | {N_TRAIN} | The training set of the released adapter (v6): the model's own checked answers, new-rule-type answers and Adaptive Data answers |
+| `default` | {N_TRAIN} | Stage 1 (supervised) training set of the released adapter: the model's own checked answers, new-rule-type answers and Adaptive Data answers |
+| `dpo` | {N_DPO} | Stage 2 (preference) pairs: for one prompt, a passing answer (`chosen`) and a failing one (`rejected`, with `rejected_reason`) |
 | `localize` | {N_LOC} | Localize arm: verified English pairs carried into each language with Adaptive Data **Localize** (adapted to one country per language), then re-checked |
 | `translate` | {N_TRA} | Translate arm: the same English pairs through Adaptive Data **Translate**, then re-checked |
 

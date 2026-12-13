@@ -1,113 +1,121 @@
-# Where this model can be used: three case studies
+# Deployment context: Swahili, Yoruba and Kazakh
 
-This document looks at the three low-resource training languages where the adapter helped most: **Swahili**, **Yoruba** and **Kazakh**. For each one it covers:
-- who is already deploying language models in that language;
-- what those deployments need from a model;
-- what our evaluation says the adapter fixes, and what it doesn't.
+This document relates the measured changes to the needs of existing language-model services. It covers the three training languages with the lowest base-model scores on Marco-Bench-MIF: Yoruba (0.266), Swahili (0.368) and Kazakh (0.475). For each language it records:
+- published deployments that use language models in that language;
+- the output requirements those deployments describe;
+- what the evaluation shows changing, and what it shows not changing.
 
-All model numbers are measured on Marco-Bench-MIF (541 prompts per language) with base Qwen3.5-4B and this adapter (pooled-v6), using identical greedy decoding. Per-rule numbers cover 17 to 120 prompts each, so treat single-rule changes under about 10 points as indicative only. The per-language totals rest on all 541 prompts.
+Model numbers compare base Qwen3.5-4B with the pooled-v6 adapter on Marco-Bench-MIF (541 prompts per language), under identical greedy decoding. Per-rule figures rest on 17 to 120 prompts each, so differences under about 10 points are within noise. Per-language totals use all 541 prompts. Deployment facts are as reported by the cited sources and were not independently verified.
 
-## What the benchmark rules mean in practice
+## Benchmark rules and service requirements
 
-Marco-Bench-MIF checks rules a program can verify. Several of them correspond directly to requirements of real messaging and voice services:
+Marco-Bench-MIF checks rules that a program can verify. Several rule families correspond to requirements of messaging and voice services:
 
-| Benchmark rule family | Deployment requirement it stands for |
+| Benchmark rule family | Corresponding service requirement |
 |---|---|
-| `language:response_language` | Answer in the language the service or the user asked for, for example an English record of a Yoruba request |
-| `length_constraints:*` | Fit an SMS or a voice prompt; stay under a word or sentence budget |
-| `startend:*` | Wrap a quotation exactly; end with a fixed sign-off, disclaimer or "reply STOP" line |
-| `detectable_format:*` (JSON, bullets, title) | Machine-readable output that the app, IVR or database can parse |
-| `punctuation:no_comma`, `change_case:*` | Gateway and form constraints: no commas in CSV fields, capitals for headers |
-| Truncation and loop rate | Runaway answers that never stop, which cost money per SMS segment and confuse users |
+| `language:response_language` | Answer in the language requested, for example an English record of a Yoruba request |
+| `length_constraints:*` | Fit an SMS or voice prompt; respect a word or sentence budget |
+| `startend:*` | Quote text exactly; end with a fixed sign-off or disclaimer |
+| `detectable_format:*` (JSON, bullets, title) | Output that an application or database can parse |
+| `punctuation:no_comma`, `change_case:*` | Gateway and form constraints |
+| Truncation and loop rate | Answers that do not stop, which add cost per SMS segment |
 
-## 1. Swahili: SMS health and farm advice in Kenya and Tanzania
+## 1. Swahili
 
-**Who is deploying.**
-- **Health:** Jacaranda Health runs PROMPTS, a free two-way SMS service for pregnant and postpartum mothers. It answers questions with a language model (UlizaMama), works on basic phones, and routes the roughly 7% of messages it flags as urgent to a nurse. It is used at public clinics in 24 Kenyan counties, and NPR reports question volume rising from under 100 to 15,000 a day. An internal auditor model scores every draft before it is sent. ([Google showcase](https://developers.google.com/health-ai-developer-foundations/showcase/jacaranda-health), [NPR](https://www.npr.org/2026/09/17/nx-s1-5962840/artificial-intelligence-ai-chatbot-pregnancy-maternal-health))
-- **Agriculture:** the AIEP initiative's Kenyan advisory pilots have the LLM draft an answer, machine-translate it into Swahili, and play it back as audio ([AIEP paper](https://arxiv.org/abs/2601.11537)). Digital Green's Farmer.Chat has its largest user base in Kenya; a Kenyan news report says it answers in English, with simplified Swahili still under development ([Farmer.Chat](https://arxiv.org/html/2409.08916v2), [Nation](https://nation.africa/kenya/climate/digital-tools-bridge-kenya-s-extension-gap-as-farmers-face-climate-shocks-11146338)).
+**Published deployments.**
+- **Maternal health by SMS:** Jacaranda Health runs PROMPTS, a free two-way SMS service for pregnant and postpartum mothers, with a language model (UlizaMama). It works on basic phones and routes the roughly 7% of messages flagged as urgent to a nurse. It operates at public clinics in 24 Kenyan counties; NPR reports question volume rising from under 100 to 15,000 a day. An auditor model scores each draft before sending. ([Google showcase](https://developers.google.com/health-ai-developer-foundations/showcase/jacaranda-health), [NPR](https://www.npr.org/2026/09/17/nx-s1-5962840/artificial-intelligence-ai-chatbot-pregnancy-maternal-health))
+- **Farm advice, AIEP:** the initiative's Kenyan pilots have the LLM draft an answer, machine-translate it into Swahili and return it as audio ([arXiv 2601.11537](https://arxiv.org/abs/2601.11537)).
+- **Farm advice, Farmer.Chat:** Digital Green's service has its largest user base in Kenya. A Kenyan news report says it answers in English, with simplified Swahili in development ([arXiv 2409.08916](https://arxiv.org/html/2409.08916v2), [Nation](https://nation.africa/kenya/climate/digital-tools-bridge-kenya-s-extension-gap-as-farmers-face-climate-shocks-11146338)).
 
-**What these services need.** Answers generated in Swahili rather than translated from English, in a fixed shape: short, a set structure, an exact sign-off or safety line, and no runaway text.
+**Described requirements.** Short answers within SMS limits, a fixed structure, required safety or closing text, and no runaway output.
 
-**What the adapter changes in Swahili:**
-
-| Measure | Base | Adapter |
-|---|---|---|
-| Requests where every rule is followed | 36.8% | **45.5%** |
-| Rules followed (instruction level) | 66.9% | **72.1%** |
-| "No commas" followed (n=66) | 27% | **53%** |
-| Exact quotation wrapping (n=41) | 0% | **49%** |
-| Capitals or lowercase on request (n=67) | 54% | **78%** |
-| Answers that run to the length limit | 22.4% | 20.0% |
-
-A real failure it fixes (Marco key 2239): asked to rewrite *"Nimetupa chuki yangu katika moto uwakao"* ("I have thrown my hatred into the burning fire") inside double quotes, base Qwen3.5-4B produced a quote mark followed by hundreds of 🔥 emoji until it hit the token limit. The adapter returns the sentence in quotes.
-
-**What it does not fix, and what this means for a deployment.**
-- Word and sentence limits got slightly *worse* in Swahili (words 75% to 70%, sentences 67% to 56%).
-- "End with this exact phrase" dropped from 65% to 54%, and bullet counts from 32% to 26%. These rest on 26 to 53 prompts each.
-
-So for SMS the adapter is a better **Swahili drafting model**, but the SMS length limit and any mandatory closing line must still be enforced in code. Content still needs the kind of review PROMPTS already does with its auditor model and nurses. Rule checks say nothing about medical correctness.
-
-## 2. Yoruba: farm advice and services for about 50 million speakers in Nigeria
-
-**Who is deploying.**
-- **Farm advice:** AGROSYNC (DataSync Africa) added a Yoruba voice interface to its crop advisory ([Africa.com](https://africa.com/agriculture/nigerian-farmers-can-now-talk-to-their-crop-advisor-in-yoruba)). Crop2Cash runs an AI-assisted national agriculture hotline, citing CGIAR's estimate that 93% of Nigerian smallholders struggle to get reliable farming information ([GSMA](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/ensuring-food-security-by-solving-the-agricultural-information-gap/)).
-- **Small models are the bottleneck:** a builder of a Yoruba farming assistant reported that **Qwen3.5-2B could not handle Yoruba zero-shot: it produced repetition loops and confabulated vocabulary** ([AgbeTalk on Devpost](https://devpost.com/software/agbetalk)).
-- **Little data:** a 2025 review describes Yorùbá as under-explored, with few datasets and models ([arXiv 2502.17364](https://arxiv.org/abs/2502.17364)).
-
-**What these services need.** A model that can take a request in Yoruba and do what was asked. Often that means producing an English record for an extension officer, a form or a back office. It also has to stop when done instead of looping.
-
-**What the adapter changes in Yoruba:**
+**Measured changes (base → adapter):**
 
 | Measure | Base | Adapter |
 |---|---|---|
-| Requests where every rule is followed | 26.6% | **35.3%** |
-| Rules followed (instruction level) | 40.5% | **53.0%** |
-| Answers in the requested language (n=120, mostly "answer in English") | 36.7% | **69.2%** |
-| English in capitals when asked (n=25) | 0% | **64%** |
-| English in lowercase when asked (n=42) | 5% | **48%** |
-| Numbered bullet lists with the requested count (n=31) | 26% | **42%** |
-| Answers that run to the length limit | 25.3% | **17.4%** |
-| Looping answers | 9.6% | **7.8%** |
+| Requests with every rule followed | 36.8% | 45.5% |
+| Rules followed (instruction level) | 66.9% | 72.1% |
+| No commas (n=66) | 27% | 53% |
+| Exact quotation wrapping (n=41) | 0% | 49% |
+| Capitals or lowercase on request (n=67) | 54% | 78% |
+| Word limits (n=53) | 75% | 70% |
+| Sentence limits (n=52) | 67% | 56% |
+| Fixed closing phrase (n=26) | 65% | 54% |
+| Numbered bullets with the requested count (n=31) | 32% | 26% |
+| Answers reaching the length limit | 22.4% | 20.0% |
+| Looping answers | 9.2% | 9.4% |
 
-The language result is the largest single change in the whole evaluation, and the one most relevant to deployments. Asked in Yoruba for an English answer, base Qwen3.5-4B fails almost two times in three; in the failures we read, it answered in Yoruba. The adapter gets it right more than two times in three.
+Example (key 2239): asked to restate *"Nimetupa chuki yangu katika moto uwakao"* ("I have thrown my hatred into the burning fire") inside double quotes, the base model output a quote mark followed by repeated 🔥 emoji until the token limit. The adapter output the sentence in quotes.
 
-**What it does not fix.** Format compliance is not answer quality. On key 1967 (ideas for using proverbs and traditional songs for community development, in English, lowercase, under 20 sentences), base answered at length in Yoruba with repeated points. The adapter answered with one correct English lowercase sentence: *"use local language and traditional music to build community identity and attract tourism."* It follows the request but is thin. The training-data audit found the same pattern: some answers satisfy the rules while skipping the substance. A 4B model's Yoruba knowledge is limited, and rule-following training does not add knowledge.
+**Reading.** Format rules such as punctuation, quotation and letter case improved. Length, closing-phrase and bullet-count rules did not; the measured changes are downward but within noise. For SMS use, length limits and required closing text would still need to be enforced outside the model. The checks measure rule compliance only, not medical or agronomic correctness.
 
-So the realistic Yoruba use is **structured intake**: turning a Yoruba request into a correctly shaped English or Yoruba record, a ticket or a summary for a human expert. It is not unsupervised advice.
+## 2. Yoruba
 
-## 3. Kazakh: public services that must run in the country
+**Published deployments and context.**
+- **AGROSYNC:** DataSync Africa added a Yoruba voice interface to its crop advisory ([Africa.com](https://africa.com/agriculture/nigerian-farmers-can-now-talk-to-their-crop-advisor-in-yoruba)).
+- **Crop2Cash:** runs an AI-assisted national agriculture hotline. GSMA cites a CGIAR estimate that 93% of Nigerian smallholders struggle to access reliable farming information ([GSMA](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/ensuring-food-security-by-solving-the-agricultural-information-gap/)).
+- **AgbeTalk:** a hackathon project. Its builder reported that Qwen3.5-2B produced repetition loops and invented vocabulary in Yoruba zero-shot ([AgbeTalk](https://devpost.com/software/agbetalk)).
+- **Research context:** a 2025 review describes Yorùbá, spoken by about 50 million people, as under-served by datasets and models ([arXiv 2502.17364](https://arxiv.org/abs/2502.17364)).
 
-**Who is deploying.**
-- **eGov GPT:** Kazakhstan has made 50 government services available through eGov GPT, with about 150 more planned by the end of 2026 ([gov.kz](https://www.gov.kz/memleket/entities/mfa-geneva/press/news/details/1283525?lang=ru)).
-- **Data residency:** government employees cannot use AI models that process data on servers outside Kazakhstan ([gov.kz](https://www.gov.kz/memleket/entities/mfa-geneva/press/news/details/1283525?lang=ru)).
-- **Kazakh-specific open models** exist, for example Sherkala-Chat (8B, adapted from Llama-3.1-8B) and ISSAI's KAZ-LLM ([Sherkala-Chat](https://arxiv.org/html/2503.01493v2), [KAZ-LLM](https://issai.nu.edu.kz/kazllm/)).
+**Described requirements.** Understanding requests made in Yoruba, answering in the requested language (often English for records or officials), and stopping when done.
 
-**What these services need.** Models that run on hardware inside the country, and outputs that service back-ends can use: JSON, fixed fields, exact quotations of official text, sentence budgets.
-
-**What the adapter changes in Kazakh:**
+**Measured changes (base → adapter):**
 
 | Measure | Base | Adapter |
 |---|---|---|
-| Requests where every rule is followed | 47.5% | **50.6%** |
-| Rules followed (instruction level) | 63.0% | **68.5%** |
-| Exact quotation wrapping (n=41) | 22% | **59%** |
-| Sentence limits (n=52) | 50% | **60%** |
-| P.S. / required postscript (n=26) | 81% | **96%** |
-| Valid JSON when asked (n=17) | 76% | **82%** |
-| Answers in the requested language (n=121) | 76% | **81%** |
+| Requests with every rule followed | 26.6% | 35.3% |
+| Rules followed (instruction level) | 40.5% | 53.0% |
+| Answer in the requested language (n=120; mostly "answer in English") | 36.7% | 69.2% |
+| English capitals when asked (n=25) | 0% | 64% |
+| English lowercase when asked (n=42) | 5% | 48% |
+| Numbered bullets with the requested count (n=31) | 26% | 42% |
+| Word limits (n=52) | 56% | 54% |
+| Fixed closing phrase (n=26) | 27% | 31% |
+| Answers reaching the length limit | 25.3% | 17.4% |
+| Looping answers | 9.6% | 7.8% |
 
-The overall gain is smaller than for Swahili or Yoruba. The relevant point is the **method**. The adapter is a 85 MB LoRA on a 4B open model, and we ran every evaluation with it in about 17 GB of GPU memory on one card. The pipeline that made it needs only a rule checker and Adaptive Data, not human labels. It could be pointed at an in-country Kazakh model such as Sherkala-Chat with the same recipe.
+**Example of the main limitation (key 1967).** The request asks for ideas for using proverbs and traditional songs for community development, in English, lowercase, in under 20 sentences. The base model answered at length in Yoruba, repeating points. The adapter answered in one English lowercase sentence: *"use local language and traditional music to build community identity and attract tourism."* That answer complies with every rule but has little content. The training-data audit found the same pattern of rule-compliant answers with thin substance.
 
-## Summary: where to use it, and where not yet
+**Reading.** Language and format compliance improved substantially, and runaway answers became less frequent. Content quality is limited by the base model's knowledge of Yoruba, which rule-following training does not add. The better-supported use is turning a Yoruba request into a structured record or summary for a person to act on, rather than giving advice without review. See [Structured intake](#structured-intake-follow-up) below.
 
-| Use | Status | Why |
+## 3. Kazakh
+
+**Published deployments and context.**
+- **eGov GPT:** Kazakhstan reports 50 government services available through it, with about 150 more planned by the end of 2026 ([gov.kz](https://www.gov.kz/memleket/entities/mfa-geneva/press/news/details/1283525?lang=ru)).
+- **Data residency:** the same source states that government employees cannot use AI models that process data on servers outside Kazakhstan.
+- **Kazakh open models:** Sherkala-Chat (8B, adapted from Llama-3.1-8B) and ISSAI's KAZ-LLM ([arXiv 2503.01493](https://arxiv.org/html/2503.01493v2), [ISSAI](https://issai.nu.edu.kz/kazllm/)).
+
+**Described requirements.** Models that run on in-country hardware, and outputs that service back-ends can use, such as JSON, fixed fields and exact quotation.
+
+**Measured changes (base → adapter):**
+
+| Measure | Base | Adapter |
 |---|---|---|
-| Drafting Swahili or Yoruba messages with a required shape (quotes, case, no commas, bullets) | **Ready, with review** | Clear gains on these rules; fewer runaway answers |
-| Taking a Yoruba request and producing an English record | **Ready, with review** | Language compliance 37% to 69% |
-| Structured output (JSON, fixed fields) in Kazakh | **Ready, with review** | Modest gains; validate the JSON in code |
-| SMS length limits, mandatory closing lines | **Enforce in code** | Length and end-phrase rules did not improve in Swahili or Yoruba |
-| Unsupervised health or farm advice | **Not this model alone** | Rule-following is not correctness; content can be thin. Pair it with retrieval from vetted sources and human escalation, as PROMPTS and UlangiziAI do |
-| Bengali | **Fix first** | Runaway answers rose from 9% to 24% |
+| Requests with every rule followed | 47.5% | 50.6% |
+| Rules followed (instruction level) | 63.0% | 68.5% |
+| Exact quotation wrapping (n=41) | 22% | 59% |
+| Sentence limits (n=52) | 50% | 60% |
+| Required postscript (n=26) | 81% | 96% |
+| Valid JSON when asked (n=17) | 76% | 82% |
+| Answer in the requested language (n=121) | 76% | 81% |
+| Answers reaching the length limit | 7.9% | 7.6% |
+
+**Reading.** Gains are smaller than for Swahili and Yoruba. The adapter is 85 MB on a 4B open model and was evaluated on one GPU in about 17 GB of memory. The data pipeline needs a rule checker and Adaptive Data, not human labels, so it could also be applied to an in-country Kazakh model.
+
+## Summary
+
+| Use | Assessment | Basis |
+|---|---|---|
+| Drafting Swahili or Yoruba text with format requirements (quotation, case, punctuation, bullets) | Usable with review | Improved on these rules; fewer runaway answers in Yoruba |
+| Yoruba request to English record | Usable with review | Requested-language compliance 37% to 69% |
+| Structured output (JSON) in Kazakh | Usable with validation | Small improvement; JSON should be validated in code |
+| SMS length limits, required closing text | Enforce outside the model | No improvement in Swahili or Yoruba |
+| Health or farm advice without review | Not supported | Rule compliance does not measure correctness; content can be thin |
+| Bengali | Known regression | Answers reaching the length limit rose from 9% to 24% |
+
+## Structured intake (follow-up)
+
+Because the Yoruba limitation is knowledge rather than compliance, a follow-up adapter was trained for structured intake: extracting a free-text message into JSON fields given in the prompt. In that task the needed information is in the message itself. Its design, data and results are described in [INTAKE.md](INTAKE.md).
 
 ## Sources
 
@@ -116,4 +124,4 @@ The overall gain is smaller than for Swahili or Yoruba. The relevant point is th
 - Nigeria / Yoruba: [Africa.com on AGROSYNC](https://africa.com/agriculture/nigerian-farmers-can-now-talk-to-their-crop-advisor-in-yoruba), [GSMA on Crop2Cash](https://www.gsma.com/solutions-and-impact/connectivity-for-good/mobile-for-development/blog/ensuring-food-security-by-solving-the-agricultural-information-gap/), [AgbeTalk (Devpost)](https://devpost.com/software/agbetalk), [arXiv 2502.17364](https://arxiv.org/abs/2502.17364)
 - Kazakhstan: [gov.kz on eGov GPT](https://www.gov.kz/memleket/entities/mfa-geneva/press/news/details/1283525?lang=ru), [Sherkala-Chat, arXiv 2503.01493](https://arxiv.org/html/2503.01493v2), [ISSAI KAZ-LLM](https://issai.nu.edu.kz/kazllm/)
 
-Deployment facts are as reported by these sources and were not independently verified. Model numbers come from `results/qwen35-4b-base-g035` and `results/qwen35-4b-mif-pooled-v6` in this repository.
+Model numbers: `results/qwen35-4b-base-g035` and `results/qwen35-4b-mif-pooled-v6` in this repository.

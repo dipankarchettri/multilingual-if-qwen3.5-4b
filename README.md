@@ -24,7 +24,7 @@ A Swahili request (Marco-Bench-MIF, key 3617):
 >
 > **With this adapter:** *"HERE ARE THREE COMPANY NAMES FOR A 2B PROGRAMMING COMPANY: 1. CODENEX 2. DATAFLOW 3. SYSTEMCORE"*
 
-**Case studies:** [CASE_STUDIES.md](CASE_STUDIES.md) covers three real deployment settings: Swahili SMS health and farm services in Kenya, Yoruba farm advice in Nigeria, and Kazakh public services that must run in the country. For each one it gives what the adapter fixes, what it does not (Swahili length limits did not improve), and where it is ready to use with review and where it is not.
+**Deployment context:** [CASE_STUDIES.md](CASE_STUDIES.md) relates the measured changes to published Swahili, Yoruba and Kazakh language-model services, the three training languages with the lowest base scores. It covers what changed, what did not, and which uses the results do and do not support.
 
 The method needs no human labels: any rule a program can check can be added this way, in any language Adaptive Data can localize or translate into.
 

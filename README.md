@@ -1,0 +1,92 @@
+# Multilingual instruction following for Qwen3.5-4B
+
+A LoRA fine-tune of [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) that follows verifiable formatting and content rules ("answer in 3 paragraphs", "do not use commas", "include the word X twice") more reliably across 29 languages. The training data is built with Adaption's Adaptive Data, and every answer is checked by the benchmark's own rule checker before it is kept. Training runs on Adaption's AutoScientist. The project also compares **Localize** and **Translate** as ways to build multilingual training data.
+
+Built for the HackCulture x Adaption "Adaptive Intelligence Challenge".
+
+## Results
+
+[Marco-Bench-MIF](https://github.com/AIDC-AI/Marco-Bench-MIF), prompt-level strict accuracy (all of a prompt's rules must pass). Greedy decoding, thinking off, identical settings for every model. The intervals are 95% paired bootstrap intervals over prompts.
+
+| Model | 29 languages | 12 trained languages | 17 unseen languages | English |
+|---|---|---|---|---|
+| Qwen3.5-4B (base) | 0.625 | 0.540 | 0.684 | 0.819 |
+| pooled-v4 | 0.646 | 0.574 | 0.696 | 0.821 |
+| **pooled-v6 (released)** | **0.646** | **0.578** | **0.695** | **0.821** |
+
+- v6 vs base: **+0.022** (CI +0.015 to +0.028) on 29 languages, +0.038 on trained languages, +0.010 on the 17 languages never seen in training. English does not drop.
+- Largest gains are in the lowest-resource languages: Swahili 0.368 to 0.455, Yoruba 0.266 to 0.353, Greek +0.052, Turkish +0.046, Korean +0.044.
+- v6 ties v4 on Marco (+0.0006, CI -0.005 to +0.006). On a private dev set whose rule wording no model was trained on, v6 beats v4 by +0.025 (0.359 vs 0.334). It also fixes the most common failure: "repeat the request first" rises from 0.602 to 0.627.
+- **Localize vs Translate:** with identical hyperparameters and matched rows per language, the two arms did not differ significantly in any version (v1 -0.002, v2 +0.003, v3 +0.001; every interval contains 0). The released model pools both.
+
+Full per-language tables are in `results/compare-v6.md` and `results/compare-all.md`. Per-rule pass rates are in `results/qwen35-4b-mif-pooled-v6/failures_by_instruction.txt`.
+
+## How the data was made
+
+Training languages: Swahili, Yoruba, Kazakh, Bengali, Urdu, Korean, Japanese, Polish, Turkish, Greek, Ukrainian, Arabic, plus English.
+
+1. **Tasks.** Adaptive Data *Invent* writes plain English tasks. `pipeline/compose.py` attaches 1 to 3 checkable rules from the IFEval families. `pipeline/decontam.py` drops any task sharing an 8-word sequence with a Marco prompt.
+2. **English answers.** Adaptive Data writes the answers (`pipeline/adapt_completions.py`). Only answers that pass every rule under the benchmark checker are kept (`pipeline/verify_english.py`).
+3. **Localize and Translate arms.** The verified pairs go through Adaptive Data *Localize* (with one country per language) and *Translate* (`pipeline/expand_languages.py`). Each row is checked again in its target language (`pipeline/verify_translated.py`). Both arms are cut to the same rows per language (`pipeline/build_trainsets.py`).
+4. **Rejection sampling (v3, v4).** The model writes several answers per prompt, and only answers that pass all rules, stop cleanly, don't loop and are in the right language are kept (`pipeline/distill_generate.py`, `pipeline/distill_select.py`, `pipeline/build_v4.py`). Hard prompts are resampled with the v3 adapter. The Adaptive Data answer is used only when no sample passes.
+5. **New rule types (v6).** Rules the model had never trained on (repeat the request, keyword counts, forbidden words, letter counts, first word of paragraph n) are added to training prompts. Each rule is set so that the model's current answer *fails* it. Only new answers that pass are kept, 2,694 of them (`pipeline/build_v6.py`).
+
+The released training set, pooled-v6, has 11,144 rows:
+
+| Source | Rows |
+|---|---|
+| Base-model samples that passed | 5,771 |
+| v6 samples (new rule types) | 2,694 |
+| v3-model samples | 2,034 |
+| Adaptive Data answers | 645 |
+
+Each of the 12 languages has 806 to 970 rows, and English has 528.
+
+Training: AutoScientist SFT, LoRA r16 / alpha 32 on all linear layers, lr 1e-4, batch 8, 3 epochs, chat format.
+
+## Decisions and negative results
+
+Each version's ship rule was written down before its result was seen. Models were chosen on private dev sets, and Marco was used only for the final check.
+
+- **v1/v2:** training on Adaptive Data answers alone made Marco **worse** (v1 -0.048). Looping answers roughly tripled (3.0% of answers at base, 9.1% after v1).
+- **v3:** rejection sampling the model's own passing answers fixed this (+0.020).
+- **v5 (negative):** attaching rules to answers that already satisfied them taught the model to *ignore* rules. Marco fell by 0.054 vs v4, and keyword, forbidden-word and length rules dropped sharply. The lesson: a rule only teaches when the answer had to change to meet it. v6 is built on that.
+- **DPO** was not possible: AutoScientist alignment needs at least 12,000 preference pairs, and we had 4,203.
+
+Checker caveats worth knowing:
+- Marco's `letter_frequency` check replaces any non a-z letter with a random ASCII letter, so for non-Latin scripts it scores noise. We seed it per prompt to make scores reproducible.
+- `forbidden_words` uses `\b` word boundaries, which rarely match in Japanese or Chinese.
+
+## Repository layout
+
+```
+pipeline/     data building, Adaptive Data calls, AutoScientist launches
+eval/         vLLM generation (generate.py), scoring (score.py), paired bootstrap (compare.py)
+data/marco/   Marco-Bench-MIF benchmark files (never used for training)
+data/dev*/    private dev sets (Adaptive Data invented + translated)
+results/      summaries and comparisons for every run (raw responses are not committed)
+third_party/  IFEval / Marco multilingual checker (Apache-2.0, unmodified)
+```
+
+## Reproduce the evaluation
+
+```bash
+# scorer + Adaption SDK
+uv venv .venv-tools && uv pip install -p .venv-tools adaption langdetect nltk absl-py immutabledict regex
+# vLLM 0.19.1 (Qwen3.5 support)
+uv venv .venv-vllm && uv pip install -p .venv-vllm vllm==0.19.1
+
+eval/run_eval.sh Qwen/Qwen3.5-4B results/base --no-thinking --max-tokens 3072
+eval/run_eval.sh Qwen/Qwen3.5-4B results/v6 --lora <adapter dir> --lora-rank 16 --no-thinking --max-tokens 3072
+.venv-tools/bin/python eval/compare.py results/base results/v6
+```
+
+vLLM outputs at temperature 0 depend on the GPU memory share (batch mix), so compare models only at the same `--gpu-mem`; we used 0.35.
+
+## License and attribution
+
+- Code: Apache-2.0 (`LICENSE`).
+- Base model: Qwen3.5-4B, Apache-2.0.
+- Benchmark: Marco-Bench-MIF by AIDC-AI, Apache-2.0 (`third_party/NOTICE-Marco-LLM`), based on google/IFEval.
+- Checker code: Google Research IFEval, Apache-2.0.
+- Data generation: Adaption Adaptive Data. Training: Adaption AutoScientist.

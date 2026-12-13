@@ -23,3 +23,8 @@ results/**/*.log
 # not part of this project (other idea): keep out of git
 idea-2-cve-cvss4-triage.md
 tools/
+
+# internal planning notes (kept locally, not published)
+PLAN.md
+idea-1-multilingual-instruction-following.md
+results/PLAN.gemma.bak.md

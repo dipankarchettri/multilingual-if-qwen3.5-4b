@@ -17,7 +17,8 @@ from launch_v4 import upload  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 T = ROOT / "data" / "train"
-NAME = "pooled-v6-visualize"
+NAME = "pooled-v6-visualize-tagged"
+# raw uploads keep only prompt/completion, so the labels go in a one-line header at the top of the prompt
 
 
 def as_list(x):
@@ -34,7 +35,9 @@ def main():
             r = json.loads(l)
             ids = as_list(r["instruction_id_list"])
             fams = sorted({i.split(":")[0] for i in ids})
-            w.writerow([r["prompt"], r["completion"], r["lang"], r["arm"], r["kind"], r["source"],
+            tag = (f"[language={r['lang']} arm={r['arm']} source={r['source']} v6_rule_type={r.get('v6_type') or 'none'} "
+                   f"rule_families={'|'.join(fams)} n_rules={len(ids)}]")
+            w.writerow([tag + "\n" + r["prompt"], r["completion"], r["lang"], r["arm"], r["kind"], r["source"],
                         r.get("v6_type", ""), "|".join(fams), "|".join(ids), len(ids),
                         len(r["prompt"]), len(r["completion"])])
     print("wrote", out, flush=True)

@@ -41,6 +41,8 @@ The method needs no human labels. Any rule a program can check can be added the 
 | pooled-v6 (SFT) | 0.646 | 0.578 | 0.695 | 0.821 |
 | **dpo-v7 (released: v6 + DPO)** | **0.684** | **0.623** | **0.727** | **0.839** |
 
+<img src="results/charts/base-vs-v7.png" alt="Marco-Bench-MIF per language, base vs v7" width="640">
+
 - v7 vs base: **+0.060** (CI +0.053 to +0.067) on 29 languages, +0.083 on trained languages, +0.043 on the 17 languages never seen in training. English rises from 0.819 to 0.839.
 - v7 vs v6: +0.038 (CI +0.032 to +0.044). Every one of the 29 language files improves. The largest gains are in the lowest-scoring languages: Swahili 0.455 to 0.545, Yoruba 0.353 to 0.433, Kazakh 0.506 to 0.564.
 - Against base, Swahili goes from 0.368 to 0.545 and Yoruba from 0.266 to 0.433.

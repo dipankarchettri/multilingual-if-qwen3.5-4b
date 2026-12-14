@@ -26,6 +26,8 @@ A Swahili request (Marco-Bench-MIF, key 3617):
 
 **Deployment context:** [CASE_STUDIES.md](CASE_STUDIES.md) relates the measured changes to published Swahili, Yoruba and Kazakh language-model services, the three training languages with the lowest base scores. It covers what changed, what did not, and which uses the results do and do not support.
 
+**Structured intake:** a second adapter, warm-started from this one, extracts Yoruba, Swahili, Kazakh, Bengali and English messages into JSON for a schema given in the prompt. Yoruba field accuracy rose from 0.745 to 0.876 on machine-translated test messages. See [INTAKE.md](INTAKE.md) ([adapter](https://huggingface.co/dadodido/Qwen3.5-4B-Intake-LoRA), [data](https://huggingface.co/datasets/dadodido/structured-intake-multilingual)).
+
 The method needs no human labels. Any rule a program can check can be added the same way, in any language Adaptive Data can localize or translate into.
 
 ## Results

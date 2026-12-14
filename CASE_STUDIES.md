@@ -116,7 +116,7 @@ Example (key 2239): asked to restate *"Nimetupa chuki yangu katika moto uwakao"*
 
 ## Structured intake (follow-up)
 
-Because the Yoruba limitation is knowledge rather than compliance, a follow-up adapter was trained for structured intake: extracting a free-text message into JSON fields given in the prompt. In that task the needed information is in the message itself. Its design, data and results are described in [INTAKE.md](INTAKE.md).
+Because the Yoruba limitation is knowledge rather than compliance, a follow-up adapter was trained for structured intake: extracting a free-text message into JSON fields given in the prompt. In that task the needed information is in the message itself. On 51 Yoruba test messages, field accuracy rose from 0.745 (base) to 0.876 with the intake adapter, and fully correct records from 16% to 43%. The messages are machine-translated, so results on real messages are not measured. The intake adapter is weaker at general instruction following than v7. Details: [INTAKE.md](INTAKE.md).
 
 ## Sources
 

@@ -53,7 +53,7 @@ Code: `pipeline/intake_schemas.py` (schemas, regions, prompt rendering) and `pip
 - **English messages:** 3,638 of 3,640 passed the checks.
 - **Translations:** Translate returned no translation for a large share of rows, even after re-sending the missing rows twice. For Yoruba, 914 of 1,820 messages came back.
 - **Final counts:** after the number and town checks, 1,679 training rows remain (Yoruba 526, English 480, Swahili 338, Kazakh 213, Bengali 122) and 208 test rows (Yoruba 55).
-- **Bias:** the rows that were dropped are more often long messages with several numbers, so the test set leans towards simpler messages.
+- **Bias:** the Yoruba messages kept are somewhat shorter than those dropped (median 85 vs 98 English characters; 1.35 vs 1.59 numbers per message), so the data leans towards simpler messages.
 
 ## Training
 

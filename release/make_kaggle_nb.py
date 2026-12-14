@@ -24,7 +24,7 @@ The last section shows how to run the adapter yourself on a GPU. It is off by de
     ("code", f"""!pip install -q langdetect immutabledict nltk absl-py regex
 !git clone -q --depth 1 {GH}.git repo
 %cd repo"""),
-    ("md", "## 1. Download the published answers (base, v4, v6)"),
+    ("md", "## 1. Download the published answers (base, v4, v6, v7)"),
     ("code", f"""from huggingface_hub import snapshot_download
 snapshot_download("{RESP}", repo_type="dataset", local_dir="results/hub")
 !ls results/hub"""),
@@ -33,26 +33,26 @@ snapshot_download("{RESP}", repo_type="dataset", local_dir="results/hub")
 `eval/compare.py` scores every answer with the vendored Marco/IFEval checker and runs a paired bootstrap over prompts. The metric is prompt-level strict accuracy: all of a prompt's rules must pass. It averages over the 29 non-English files and splits them into the 12 trained and 17 unseen languages. This takes about 2 to 4 minutes."""),
     ("code", """import subprocess
 from IPython.display import Markdown, display
-out = subprocess.run(["python", "eval/compare.py", "results/hub/base", "results/hub/pooled-v6"],
+out = subprocess.run(["python", "eval/compare.py", "results/hub/base", "results/hub/pooled-v6", "results/hub/dpo-v7"],
                      capture_output=True, text=True, check=True).stdout
 display(Markdown(out))"""),
-    ("md", """Expected: 29 languages 0.6245 to 0.6462 (+0.022, CI about +0.015 to +0.028). Trained languages +0.038, unseen languages +0.010. The largest gains are in Swahili and Yoruba."""),
+    ("md", """Expected for the released adapter (v7, SFT + DPO): 29 languages 0.6245 to 0.6841 (+0.060, CI about +0.053 to +0.067). Trained languages +0.083, unseen languages +0.043. The largest gains are in Swahili and Yoruba. v6 (SFT only) reaches 0.6462."""),
     ("code", """import json
 import pandas as pd
 rows = []
-for run in ["base", "pooled-v4", "pooled-v6"]:
+for run in ["base", "pooled-v4", "pooled-v6", "dpo-v7"]:
     s = json.load(open(f"results/hub/{run}/summary.json"))
     for f, v in s["per_file"].items():
         if not f.endswith("_mt"):
             rows.append({"run": run, "file": f, "prompt_strict": v["prompt_strict"], "looped": v["looped"]})
 per = pd.DataFrame(rows).pivot(index="file", columns="run", values="prompt_strict")
-per["v6 - base"] = per["pooled-v6"] - per["base"]
-per.sort_values("v6 - base", ascending=False).round(3)"""),
+per["v7 - base"] = per["dpo-v7"] - per["base"]
+per.sort_values("v7 - base", ascending=False).round(3)"""),
     ("code", """import matplotlib.pyplot as plt
 p = per.drop(index="en").sort_values("base")
 fig, ax = plt.subplots(figsize=(11, 4))
 ax.bar(range(len(p)), p["base"], color="#c9d3df", label="Qwen3.5-4B base")
-ax.scatter(range(len(p)), p["pooled-v6"], color="#1f6feb", zorder=3, label="+ MIF LoRA (v6)")
+ax.scatter(range(len(p)), p["dpo-v7"], color="#1f6feb", zorder=3, label="+ MIF LoRA (v7)")
 ax.set_xticks(range(len(p)), p.index, rotation=60)
 ax.set_ylabel("prompt-level strict accuracy")
 ax.set_title("Marco-Bench-MIF by language (sorted by base score)")
@@ -62,7 +62,7 @@ plt.tight_layout(); plt.show()"""),
 
 The pass rate per rule type over the non-English files. The `letter_frequency` rule is noise for non-Latin scripts, because the checker replaces non a-z letters with random ASCII letters."""),
     ("code", """!python eval/analyze_failures.py results/hub/base > /tmp/base.txt 2>/dev/null
-!python eval/analyze_failures.py results/hub/pooled-v6 > /tmp/v6.txt 2>/dev/null
+!python eval/analyze_failures.py results/hub/dpo-v7 > /tmp/v7.txt 2>/dev/null
 def rates(path):
     r = {}
     for l in open(path):
@@ -70,12 +70,13 @@ def rates(path):
         if len(c) == 5 and ":" in c[0]:
             r[c[0]] = float(c[2])
     return r
-b, v = rates("/tmp/base.txt"), rates("/tmp/v6.txt")
-pd.DataFrame({"base": b, "v6": v}).assign(change=lambda d: d.v6 - d.base).sort_values("change", ascending=False).round(3)"""),
+b, v = rates("/tmp/base.txt"), rates("/tmp/v7.txt")
+pd.DataFrame({"base": b, "v7": v}).assign(change=lambda d: d.v7 - d.base).sort_values("change", ascending=False).round(3)"""),
     ("md", f"""## 4. The training data
 
-[{DATASET}](https://huggingface.co/datasets/{DATASET}) has three configs:
-- `default`: the 11,144 rows the adapter was trained on;
+[{DATASET}](https://huggingface.co/datasets/{DATASET}) has four configs:
+- `default`: the 11,144 rows of stage 1 (SFT);
+- `dpo`: the 19,953 preference pairs of stage 2;
 - `localize` and `translate`: the paired arms built with Adaptive Data Localize and Translate.
 
 Every answer passes all of its rules under the same checker."""),

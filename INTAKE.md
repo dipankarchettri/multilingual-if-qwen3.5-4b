@@ -57,7 +57,7 @@ Code: `pipeline/intake_schemas.py` (schemas, regions, prompt rendering) and `pip
 
 ## Training
 
-AutoScientist SFT, warm-started from the released instruction-following adapter (v7, pinned commit), using the adapter's own LoRA shape (r16/a32). Learning rate 1e-4, batch size 8, 2 epochs. The 1,679 intake rows were mixed with 2,500 rows of the instruction-following training set (answers of 200 characters or more) as replay. Launch: `pipeline/launch_intake.py`; evaluation chain: `pipeline/run_intake_gpu.sh`.
+AutoScientist SFT, warm-started from the released instruction-following adapter (v7, Hub commit `9dc5de3b`), using the adapter's own LoRA shape (r16/a32). Learning rate 1e-4, batch size 8, 2 epochs. The 1,679 intake rows were mixed with 2,500 rows of the instruction-following training set (answers of 200 characters or more) as replay. Launch: `pipeline/launch_intake.py`; evaluation chain: `pipeline/run_intake_gpu.sh`.
 
 ## Results
 
@@ -79,12 +79,14 @@ Field accuracy: the share of fields exactly equal to the label. Every model prod
 - **Remaining Yoruba errors** are mostly vocabulary: market units (9 of 22 wrong), commodities (8 of 16) and symptom lists. Missing values set to `null` fell from 35 to 7, and invented values from 10 to 5.
 - **Instruction following drops:** on dev5, the intake adapter scores 0.358 against 0.427 for v7 (-0.068, CI -0.102 to -0.036), about the level of v6. The 2,500 replay rows did not prevent this. Use the two adapters for their own tasks.
 
+- **Test overlap:** 8 test messages (6 Yoruba, all `market_message`) have an identical message or English source in the training set; short template-like market messages repeat. Without them, Yoruba field accuracy is 0.744 (base), 0.756 (v7) and 0.870 (intake). The gain is +0.126 vs base (CI +0.080 to +0.171) and +0.115 vs v7 (CI +0.077 to +0.154), so the conclusion holds.
+
 Full table: `results/compare-intake.md`.
 
 ## Limitations
 
 - **The messages are machine-written.** They were generated in English and machine-translated, not written by real senders. Real messages vary more in dialect, spelling and code-switching. Before use, test on a sample of real messages.
-- **Translation errors.** The checks cover numbers and place names only, so a mistranslated symptom or commodity word stays in the data. One test message translates "diarrhea" with a Yoruba word closer to "dryness". The model learns the translator's choices, right or wrong.
+- **Translation errors.** The checks cover numbers and place names only, so a mistranslated symptom or commodity word stays in the data. In one test message, the Yoruba translation of "diarrhea" does not use the usual term. The model learns the translator's choices, right or wrong.
 - **Extraction is not triage.** A person should act on the record.
 
 ## Adding a schema or a language

@@ -31,3 +31,4 @@ results/PLAN.gemma.bak.md
 release/out/
 data/intake/*.jsonl
 data/intake/test_gold.json
+release/out-intake/

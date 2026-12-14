@@ -1,5 +1,5 @@
 #!/bin/bash
-# Check that the adapter published on Hugging Face gives the same answers as the local v6 adapter:
+# Check that the adapter published on Hugging Face gives the same answers as the local released adapter (v7):
 # same prompts (2 files x 100), same settings, local copy vs fresh download. Deletes the download afterwards.
 #   setsid nohup eval/check_hf_release.sh > results/check-hf.log 2>&1 < /dev/null & disown
 set -uo pipefail
@@ -9,7 +9,7 @@ ARGS=(--files sw,el --limit 100 --no-thinking --max-tokens 3072 --gpu-mem 0.35 -
 fail() { echo "FAILED: $*"; notify-send "HF release check failed: $*"; rm -rf "$DL"; exit 1; }
 
 .venv-vllm/bin/python -c "from huggingface_hub import snapshot_download as s; s('dadodido/Qwen3.5-4B-MIF-LoRA', local_dir='$DL')" || fail download
-eval/run_eval.sh Qwen/Qwen3.5-4B results/check-hf/local --lora models/qwen35-4b-mif-pooled-v6 "${ARGS[@]}" || fail "local eval"
+eval/run_eval.sh Qwen/Qwen3.5-4B results/check-hf/local --lora models/qwen35-4b-mif-dpo-v7 "${ARGS[@]}" || fail "local eval"
 eval/run_eval.sh Qwen/Qwen3.5-4B results/check-hf/hub --lora "$DL" "${ARGS[@]}" || fail "hub eval"
 .venv-tools/bin/python - <<'EOF'
 import json

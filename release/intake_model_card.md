@@ -16,7 +16,7 @@ The adapter continues training from the instruction-following adapter [{MIF_MODE
 
 ## Results
 
-The test set has 208 messages that were not used in training. Four schemas were used in training; `transport_request` was held out. Greedy decoding, thinking off.
+The test set has 208 messages. 8 of them (6 Yoruba, all `market_message`) match a training message exactly. Without them the Yoruba gain is +0.126 vs base (CI +0.080 to +0.171) and +0.115 vs v7, so the comparison below is not driven by them. Four schemas were used in training; `transport_request` was held out. Greedy decoding, thinking off.
 
 - **Field accuracy:** share of schema fields exactly equal to the label (type-strict; lists compared as sets).
 - **Exact record:** every field correct.
@@ -71,7 +71,7 @@ Validate the output against the schema in code before using it.
 
 - **Data:** {N_TRAIN} extraction examples (Yoruba 526, English 480, Swahili 338, Kazakh 213, Bengali 122), plus 2,500 rows of the instruction-following training set as replay. See [{DATASET}](https://huggingface.co/datasets/{DATASET}).
 - **Labels:** labels are not annotated. A record is sampled first, Adaptive Data writes an English message stating exactly its facts, and Adaptive Data Translate translates it. Messages whose numbers or place names did not survive are dropped.
-- **Method:** AutoScientist SFT, warm-started from {MIF_MODEL} v7 (LoRA r=16, alpha=32), learning rate 1e-4, batch size 8, 2 epochs.
+- **Method:** AutoScientist SFT, warm-started from {MIF_MODEL} v7 (Hub commit `9dc5de3b`, LoRA r=16, alpha=32), learning rate 1e-4, batch size 8, 2 epochs.
 
 ## Continue training
 
@@ -81,7 +81,7 @@ Validate the output against the schema in code before using it.
 ## Limitations
 
 - **The messages are machine-written.** They were generated in English and machine-translated, not written by real senders. Real messages are longer, use dialect and spelling variation, and mix languages. Accuracy on them is not measured here.
-- **The model learned the translator's vocabulary.** Symptom, commodity and unit terms account for most of the remaining Yoruba errors. Where the translator's word choice was itself imprecise, the model may have learned that choice.
+- **The model learned the translator's vocabulary.** Symptom, commodity and unit terms account for most of the remaining Yoruba errors. The checks cover numbers and place names only, so where the translator's word choice was imprecise, the model may have learned that choice.
 - **Small test groups.** Some groups have fewer than 10 messages (Bengali, held-out Yoruba), so their numbers are rough.
 - **Extraction is not triage.** The `danger_sign` field follows the rule stated in the schema, not a clinical assessment. A person should act on the record.
 

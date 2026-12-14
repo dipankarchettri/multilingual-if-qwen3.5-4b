@@ -1,5 +1,5 @@
 """Upload data/train/intake-v1.csv (raw) and launch one AutoScientist SFT run warm-started from the released MIF
-adapter on Hugging Face, pinned to its current commit. LoRA shape follows the warm-start adapter (r16/a32).
+adapter on Hugging Face, pinned to its current commit. LoRA keys are omitted: a warm start must use the adapter's own shape.
 Record: results/train-intake-v1-create.json
 
   ADAPTION_API_KEY="$(cat ~/.adaption_key)" .venv-tools/bin/python pipeline/launch_intake.py
@@ -37,7 +37,8 @@ def main():
     rev = json.load(urllib.request.urlopen(f"https://huggingface.co/api/models/{HF}"))["sha"]
     run = with_retry(c.autoscientist.create, model=MODEL, dataset_id=ids[NAME], training_method="instruction",
                      data_format="chat", column_mapping={"prompt": pick("prompt"), "completion": pick("completion")},
-                     hyperparams=hyperparams(1e-4, 8, 2), warm_start={"hf_repo": HF, "revision": rev},
+                     hyperparams={k: v for k, v in hyperparams(1e-4, 8, 2).items() if not k.startswith("lora_")},  # warm start keeps the adapter's LoRA shape
+                     warm_start={"hf_repo": HF, "revision": rev},
                      augmentation_domain_rows=0, augmentation_general_rows=0, max_iterations=1,
                      idempotency_key=f"mif-train-{NAME}")
     out.write_text(run.model_dump_json(indent=1))

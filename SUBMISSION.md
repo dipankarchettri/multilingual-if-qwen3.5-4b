@@ -8,7 +8,7 @@
 - Training data: https://huggingface.co/datasets/dadodido/mif-verified-multilingual
 - Model answers behind every number: https://huggingface.co/datasets/dadodido/mif-marco-responses
 - Intake adapter: https://huggingface.co/dadodido/Qwen3.5-4B-Intake-LoRA, data: https://huggingface.co/datasets/dadodido/structured-intake-multilingual
-- Kaggle notebook: <link>
+- Kaggle notebook: https://www.kaggle.com/code/dipankarchettri/multilingual-instruction-following-qwen3-5-4b
 
 ## 1. Improvement over the baseline
 

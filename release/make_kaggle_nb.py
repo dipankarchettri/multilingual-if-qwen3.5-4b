@@ -139,10 +139,10 @@ def main():
         nb["cells"].append(c)
     D.mkdir(exist_ok=True)
     (D / "mif-qwen35-4b.ipynb").write_text(json.dumps(nb, indent=1, ensure_ascii=False))
-    meta = {"id": "dadodido/multilingual-instruction-following-qwen3-5-4b",
+    meta = {"id": "dipankarchettri/multilingual-instruction-following-qwen3-5-4b",
             "title": "Multilingual instruction following Qwen3.5-4B",
             "code_file": "mif-qwen35-4b.ipynb", "language": "python", "kernel_type": "notebook",
-            "is_private": True, "enable_gpu": False, "enable_internet": True,
+            "is_private": False, "enable_gpu": False, "enable_internet": True,
             "dataset_sources": [], "competition_sources": [], "kernel_sources": [], "model_sources": []}
     (D / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
     print("wrote", D)

@@ -1,6 +1,20 @@
 # Multilingual instruction following for Qwen3.5-4B
 
-A LoRA fine-tune of [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) ([adapter](https://huggingface.co/dadodido/Qwen3.5-4B-MIF-LoRA), [data](https://huggingface.co/datasets/dadodido/mif-verified-multilingual), [Kaggle notebook](https://www.kaggle.com/code/dipankarchettri/multilingual-instruction-following-qwen3-5-4b)) that follows verifiable formatting and content rules ("answer in 3 paragraphs", "do not use commas", "include the word X twice") more reliably across 29 languages. The training data is built with Adaption's Adaptive Data, and every answer is checked by the benchmark's own rule checker before it is kept. Training runs on Adaption's AutoScientist in two stages: supervised fine-tuning on checked answers, then preference optimisation (DPO) on passing vs failing answers. The project also compares **Localize** and **Translate** as ways to build multilingual training data.
+I fine-tuned [Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) on 12 languages with LoRA, first using supervised fine-tuning (SFT) and then direct preference optimisation (DPO). I evaluated the released adapter on 29 languages with [Marco-Bench-MIF](https://github.com/AIDC-AI/Marco-Bench-MIF). A prompt passes only when the response follows every instruction.
+
+**Cross-lingual transfer.** Across the 17 languages excluded from fine-tuning, the pass rate rose from **68.4% to 72.7%**. This split refers only to fine-tuning. The base model may have encountered these languages during pretraining.
+
+| Evaluation group | Base | Released adapter (dpo-v7) |
+| --- | ---: | ---: |
+| All 29 languages | 62.5% | 68.4% |
+| 12 languages used for fine-tuning | 54.0% | 62.3% |
+| 17 languages excluded from fine-tuning | 68.4% | 72.7% |
+
+The overall gain had a 95% paired bootstrap confidence interval of **5.3 to 6.7 percentage points**. Swahili improved from 36.8% to 54.5% and Yoruba from 26.6% to 43.3%. Bengali improved overall, though repeated loops became more common. See [Results](#results) for the full comparison.
+
+[Adapter](https://huggingface.co/dadodido/Qwen3.5-4B-MIF-LoRA) · [Dataset](https://huggingface.co/datasets/dadodido/mif-verified-multilingual) · [Kaggle notebook](https://www.kaggle.com/code/dipankarchettri/multilingual-instruction-following-qwen3-5-4b)
+
+The training data is built with Adaption's Adaptive Data, and every answer is checked by the benchmark's own rule checker before it is kept. Training runs on Adaption's AutoScientist in two stages: supervised fine-tuning on checked answers, then preference optimisation (DPO) on passing vs failing answers. The project also compares **Localize** and **Translate** as ways to build multilingual training data.
 
 Built for the HackCulture x Adaption "Adaptive Intelligence Challenge".
 
@@ -34,7 +48,7 @@ The method needs no human labels. Any rule a program can check can be added the 
 
 [Marco-Bench-MIF](https://github.com/AIDC-AI/Marco-Bench-MIF), prompt-level strict accuracy (all of a prompt's rules must pass). Greedy decoding, thinking off, identical settings for every model. The intervals are 95% paired bootstrap intervals over prompts.
 
-| Model | 29 languages | 12 trained languages | 17 unseen languages | English |
+| Model | 29 languages | 12 trained languages | 17 languages excluded from fine-tuning | English |
 |---|---|---|---|---|
 | Qwen3.5-4B (base) | 0.625 | 0.540 | 0.684 | 0.819 |
 | pooled-v4 | 0.646 | 0.574 | 0.696 | 0.821 |
@@ -43,7 +57,7 @@ The method needs no human labels. Any rule a program can check can be added the 
 
 <img src="results/charts/base-vs-v7.png" alt="Marco-Bench-MIF per language, base vs v7" width="640">
 
-- v7 vs base: **+0.060** (CI +0.053 to +0.067) on 29 languages, +0.083 on trained languages, +0.043 on the 17 languages never seen in training. English rises from 0.819 to 0.839.
+- v7 vs base: **+0.060** (CI +0.053 to +0.067) on 29 languages, +0.083 on trained languages, +0.043 on the 17 languages excluded from fine-tuning. English rises from 0.819 to 0.839.
 - v7 vs v6: +0.038 (CI +0.032 to +0.044). Every one of the 29 language files improves. The largest gains are in the lowest-scoring languages: Swahili 0.455 to 0.545, Yoruba 0.353 to 0.433, Kazakh 0.506 to 0.564.
 - Against base, Swahili goes from 0.368 to 0.545 and Yoruba from 0.266 to 0.433.
 - **One regression:** Bengali looping answers rose from 4.8% (base) to 15.9% (v7). Bengali still improves overall (0.519 to 0.584). One rule type fell in v7: "first word of paragraph n" from 0.706 (v6) to 0.611.
